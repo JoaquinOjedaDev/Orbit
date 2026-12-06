@@ -5,7 +5,7 @@ import type { Navigate } from '../../app/types'
 
 export function ComingSoon({ title, description, navigate, business }: { title: string; description: string; navigate: Navigate; business?: DemoBusiness }) {
   return <>
-    <div className="page-heading"><div><p className="eyebrow">ORBIT DEMO</p><h1>{title}</h1><p>{description}</p></div></div>
+    <div className="page-heading"><div><p className="eyebrow">Orbit</p><h1>{title}</h1><p>{description}</p></div></div>
     <section className="empty-state">
       <div className="empty-icon"><Icon name="clock" size={36}/></div>
       <span className="soon-pill">Coming soon</span>

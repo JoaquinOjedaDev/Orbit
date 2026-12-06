@@ -6,6 +6,7 @@ import { loadSidebarMode, saveSidebarMode } from './app/shell/sidebarPreference'
 import type { SidebarMode } from './app/shell/sidebarPreference'
 import { businessHref, navigationItems } from './app/navigation'
 import { demoHref, demoPath, isPublicDemo } from './app/demoRouting'
+import { businessIdFromSlug } from './app/businessPaths.ts'
 import { findDemoBusiness, listDemoBusinesses, listDemoCatalog, listDemoSuppliers, listDemoPurchases, listDemoInventoryMovements, listDemoInventoryOperations, listDemoSales, listDemoExpenses, listDemoCashSessions, listDemoFinancialAccounts, listDemoQrIntents, listDemoInvitations, listDemoLocations, listDemoTeamMembers, useDemoSnapshot } from './data/demo/demoStore'
 import { ProfilePage } from './features/profile/ProfilePage'
 import { CreateBusinessPage } from './features/businesses/BusinessPages'
@@ -79,8 +80,15 @@ function DemoApp() {
 
   const match = /^\/b\/([^/]+)\/([^/]+)$/.exec(pathname)
   const hasBusinessPath = pathname.startsWith('/b/')
-  const business = match ? findDemoBusiness(snapshot, match[1]) : undefined
+  const business = match ? findDemoBusiness(snapshot, businessIdFromSlug(match[1])) : undefined
   const section = match?.[2]
+  useEffect(() => {
+    if (!business || !section) return
+    const canonical = businessHref(business.id, section)
+    if (pathname === canonical) return
+    window.history.replaceState(window.history.state, '', demoHref(canonical))
+    setPathname(canonical)
+  }, [business, section, pathname])
   const selectedPage = navigationItems.find((item) => item.segment === section)
   const personal = pathname === '/' || pathname === '/inicio'
   const showBack = !personal && !(business && section === 'inicio')
@@ -98,7 +106,7 @@ function DemoApp() {
   }
   const pageTitle = business ? (selectedPage?.label ?? 'Unknown section') : pathname === '/perfil' ? 'My profile' : pathname === '/empresas/nueva' ? 'Create company' : 'Home'
 
-  useEffect(() => { document.title = pageTitle + ' · Orbit Demo' }, [pageTitle])
+  useEffect(() => { document.title = pageTitle + " · Orbit" }, [pageTitle])
 
   let content: ReactNode
   if (personal) content = <Welcome navigate={navigate} businesses={businesses} />
@@ -153,7 +161,7 @@ function DemoApp() {
     <div className="main-column" inert={menuOpen}>
       <Topbar business={business} businesses={businesses} profile={snapshot.profile} title={pageTitle} navigate={navigate} sidebarMode={sidebarMode} menuOpen={menuOpen} showBack={showBack} onBack={goBack} onToggleSidebar={toggleDesktopSidebar} onHideSidebar={() => setSidebarMode('hidden')} onToggleMenu={() => setMenuOpen((open) => !open)} />
       <main id="main-content" className="main-content">{content}</main>
-      <footer className="app-footer"><span>Orbit Demo</span><span>Sample data · No real payments{!isPublicDemo && <> · <a href="/real/login">Sign in to Orbit</a></>}</span></footer>
+      <footer className="app-footer"><span>Orbit</span><span>Saved in this browser · Payments not connected{!isPublicDemo && <> · <a href="/real/login">Sign in to Orbit</a></>}</span></footer>
     </div>
   </div>
 }

@@ -44,7 +44,7 @@ export function ProfilePage({
     setBusy(true)
     try {
       await demoGateway.saveProfile({ displayName: name, email, avatarInitials, contactPhone })
-      setNotice('DEMO profile updated in this browser.')
+      setNotice("profile updated in this browser.")
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not save profile.')
     } finally {
@@ -60,7 +60,7 @@ export function ProfilePage({
     setJobNotice('')
     try {
       await demoGateway.saveMemberJobTitle(selectedBusinessId, jobDraft)
-      setJobNotice('DEMO function saved only for the selected company.')
+      setJobNotice("function saved only for the selected company.")
     } catch (err) {
       setJobError(err instanceof Error ? err.message : 'Could not save function.')
     } finally {
@@ -76,10 +76,10 @@ export function ProfilePage({
     <div className="form-layout">
       <div className="profile-edit-column">
         <section className="form-panel">
-          <div className="form-panel-header"><span className="feature-icon blue"><Icon name="user" /></span><div><h2>DEMO personal data</h2><p>You can change your name, avatar and test contact means.</p></div></div>
+          <div className="form-panel-header"><span className="feature-icon blue"><Icon name="user" /></span><div><h2>personal data</h2><p>You can change your name, avatar and test contact means.</p></div></div>
           <form onSubmit={savePersonalData} className="demo-form">
             <div className="profile-avatar-editor">
-              <DemoPhoto imageKey={demoImageKey('profile')} alt="Image from your DEMO profile" fallback={previewInitials}
+              <DemoPhoto imageKey={demoImageKey('profile')} alt="Image from your profile" fallback={previewInitials}
                 className="profile-avatar profile-avatar-preview"/>
               <div className="profile-avatar-editor-fields">
                 <label className="form-field">
@@ -89,13 +89,13 @@ export function ProfilePage({
                 <p className="form-hint">Up to 4 letters. If you don't choose photo, we will use the initials of the visible name.</p>
               </div>
             </div>
-            <DemoImagePicker imageKey={demoImageKey('profile')} label="Photo of the personal DEMO profile"/>
+            <DemoImagePicker imageKey={demoImageKey('profile')} label="Photo of the personal profile"/>
             <label className="form-field">
               <span>Visible name <strong>*</strong></span>
-              <input required minLength={2} maxLength={70} autoComplete="off" value={name} onChange={(event) => { setName(event.target.value); setNotice('') }} placeholder="E.g.: DEMO user" />
+              <input required minLength={2} maxLength={70} autoComplete="off" value={name} onChange={(event) => { setName(event.target.value); setNotice('') }} placeholder="E.g.: user" />
             </label>
             <label className="form-field">
-              <span>Demonstration mail (optional)</span>
+              <span>local mail (optional)</span>
               <input type="email" maxLength={120} autoComplete="off" value={email} onChange={(event) => { setEmail(event.target.value); setNotice('') }} placeholder="usuario@demo.invalid" />
             </label>
             <label className="form-field">
@@ -105,7 +105,7 @@ export function ProfilePage({
             <p className="form-hint">This profile is unique to all companies. Don't enter real personal data: the prototype uses local storage without authentication.</p>
             {error && <p className="form-message error" role="alert">{error}</p>}
             {notice && <p className="form-message success" role="status">{notice}</p>}
-            <div className="form-actions"><button type="submit" className="button button-primary" disabled={busy}>{busy ? 'Guardando…' : 'Save my DEMO profile'}</button></div>
+            <div className="form-actions"><button type="submit" className="button button-primary" disabled={busy}>{busy ? 'Guardando…' : "Save my profile"}</button></div>
           </form>
         </section>
 
@@ -113,7 +113,7 @@ export function ProfilePage({
           <div className="form-panel-header"><span className="feature-icon mint"><Icon name="briefcase" /></span><div><h2>Labour role by company</h2><p>Your position may be different in each business; it does not change your administrative role.</p></div></div>
           <form className="demo-form" onSubmit={saveJob}>
             <label className="form-field">
-              <span>Demonstration company</span>
+              <span>local company</span>
               <select value={currentBusiness?.id ?? ''} onChange={(event) => selectBusiness(event.target.value)} disabled={jobBusy}>
                 {businesses.map((business) => <option key={business.id} value={business.id}>{business.name}</option>)}
               </select>
@@ -122,26 +122,26 @@ export function ProfilePage({
               <span>Position/Working position (optional)</span>
               <input maxLength={80} value={jobDraft} onChange={(event) => { setJobDraft(event.target.value); setJobNotice('') }} placeholder="E.g.: Trade coordination" disabled={!currentBusiness || jobBusy} />
             </label>
-            <p className="form-hint">Only a DEMO job description for this membership. It does not grant permissions, cash access or authorization of operations.</p>
+            <p className="form-hint">Only a job description for this membership. It does not grant permissions, cash access or authorization of operations.</p>
             {jobError && <p className="form-message error" role="alert">{jobError}</p>}
             {jobNotice && <p className="form-message success" role="status">{jobNotice}</p>}
-            <div className="form-actions"><button type="submit" className="button button-primary" disabled={!currentBusiness || jobBusy}>{jobBusy ? 'Guardando…' : 'Save DEMO function'}</button></div>
+            <div className="form-actions"><button type="submit" className="button button-primary" disabled={!currentBusiness || jobBusy}>{jobBusy ? 'Guardando…' : "Save function"}</button></div>
           </form>
         </section>
       </div>
 
       <aside className="form-aside">
-        <DemoPhoto imageKey={demoImageKey('profile')} alt="Photo from your DEMO profile"
+        <DemoPhoto imageKey={demoImageKey('profile')} alt="Photo from your profile"
           fallback={profileInitials(profile)} className="profile-avatar"/>
         <h2>{profile.displayName}</h2>
-        <p>Single Profile · DEMO User</p>
+        <p>Single Profile · User</p>
         <div className="form-aside-stat"><Icon name="building" size={19}/><span>Available companies</span><strong>{businesses.length}</strong></div>
         {currentBusiness && <div className="profile-membership-summary">
           <small>EN {currentBusiness.name.toUpperCase()}</small>
           <strong>{memberships[currentBusiness.id]?.jobTitle || 'Function not indicated'}</strong>
           <span>Administrative holder (simulation)</span>
         </div>}
-        <div className="form-aside-note"><Icon name="shield" size={18}/><span>There are no effective roles or permissions in this demonstration. Authorization will be implemented with the backend.</span></div>
+        <div className="form-aside-note"><Icon name="shield" size={18}/><span>Changes stay in this browser. Shared access and server permissions are not connected.</span></div>
       </aside>
     </div>
   </>

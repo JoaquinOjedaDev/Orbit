@@ -1,3 +1,4 @@
+import { englishLabel } from '../../app/labels.ts'
 import { useEffect, useRef, useState } from 'react'
 import { Icon } from '../../app/Icon'
 import { demoGateway } from '../../data/demo/demoStore'
@@ -36,7 +37,7 @@ export function PurchaseDetailDialog({
     setNotice('')
     try {
       await demoGateway.receivePurchase(business.id, purchase.id, locationId)
-      setNotice('DEMO reception confirmed once. Purchase and movements were saved.')
+      setNotice("reception confirmed once. Purchase and movements were saved.")
       setConfirming(false)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'It was not possible to confirm the reception.')
@@ -58,14 +59,14 @@ export function PurchaseDetailDialog({
   >
     <div className="catalog-detail-body">
       <div className="catalog-detail-topline">
-        <p className="eyebrow">BUY REGISTRADA · DEMO</p>
+        <p className="eyebrow">PURCHASE RECORDED</p>
         <button type="button" className="icon-button" onClick={onClose} aria-label="Close purchase detail"><Icon name="close" size={20}/></button>
       </div>
       <header className="purchase-detail-head">
         <div>
-          <div className="purchase-title-line"><h2 id="purchase-detail-title">Purchase details</h2><span className="catalog-state is-active">Registrada</span></div>
+          <div className="purchase-title-line"><h2 id="purchase-detail-title">Purchase details</h2><span className="catalog-state is-active">Recorded</span></div>
           <p>{new Date(purchase.purchasedOn + 'T12:00:00').toLocaleDateString('en-GB')} · {purchase.supplierNameSnapshot || 'No assigned provider'}</p>
-          <p className="purchase-detail-reference">{purchase.reference ? 'Comprobante: ' + purchase.reference : 'No voucher number'}</p>
+          <p className="purchase-detail-reference">{purchase.reference ? 'Receipt: ' + purchase.reference : 'No voucher number'}</p>
         </div>
         <span className="purchase-detail-total">{moneyDisplay(purchase.totalCents)}</span>
       </header>
@@ -73,9 +74,9 @@ export function PurchaseDetailDialog({
         <h3><Icon name="receipt" size={18}/> Lines saved</h3>
         <div className="purchase-table-wrap">
           <table className="purchase-table">
-            <thead><tr><th>Custom item</th><th>Quantity</th><th>Costo unit.</th><th>Subtotal</th></tr></thead>
+            <thead><tr><th>Custom item</th><th>Quantity</th><th>Unit cost</th><th>Subtotal</th></tr></thead>
             <tbody>{purchase.lines.map((line) => <tr key={line.id}>
-              <td><strong>{line.description}</strong><small>{line.kind === 'BIEN' ? 'Physically good catalog' : line.kind === 'SERVICIO' ? 'Service without stock' : 'Custom item'}{line.sku && ' · SKU ' + line.sku}</small></td>
+              <td><strong>{line.description}</strong><small>{line.kind === 'BIEN' ? 'Catalog product' : line.kind === 'SERVICIO' ? 'Service without stock' : 'Custom item'}{line.sku && ' · SKU ' + line.sku}</small></td>
               <td>{quantityText(line.quantityMilli, line.unit)}</td>
               <td>{moneyDisplay(line.unitCostCents)}</td>
               <td>{moneyDisplay(line.totalCents)}</td>
@@ -100,7 +101,7 @@ export function PurchaseDetailDialog({
             <p className="purchase-location-pending"><Icon name="clock" size={17}/><span><strong>Saved purchase · location to be confirmed.</strong> The articles have not yet entered the Inventory. Choose where they were received and confirmed their entry.</span></p>
             <p className="purchase-detail-muted">Received {physical.length} {physical.length === 1 ? 'physical line' : 'physical lines'} Free services and concepts do not enter stock. No conversions of boxes, packages, kilos or other units are made.</p>
             {availableLocations.length === 0 ? <div className="purchase-warning">
-              To receive a location you need <strong>activa</strong> that has the capacity "Can store" enabled. Create or edit it in <strong>Locations</strong>.
+              To receive a location you need <strong>active</strong> that has the capacity "Can store" enabled. Create or edit it in <strong>Locations</strong>.
             </div> : <>
               <div className="purchase-receipt-preview">
                 {physical.map((line) => <div key={line.id}><span>{line.description}</span><strong>+ {quantityText(line.quantityMilli, line.unit)}</strong></div>)}
@@ -108,7 +109,7 @@ export function PurchaseDetailDialog({
               <label className="form-field purchase-location-select"><span>Reception location (to be confirmed) *</span>
                 <select value={locationId} onChange={(event) => { setLocationId(event.target.value); setConfirming(false) }}>
                   <option value="">Select active location with storage...</option>
-                  {availableLocations.map((location) => <option key={location.id} value={location.id}>{location.name} · {location.kind}</option>)}
+                  {availableLocations.map((location) => <option key={location.id} value={location.id}>{location.name} · {englishLabel(location.kind)}</option>)}
                 </select>
               </label>
               {!confirming && <button type="button" className="button button-primary" disabled={!locationId || busy} onClick={() => setConfirming(true)}>
@@ -116,10 +117,10 @@ export function PurchaseDetailDialog({
               </button>}
               {confirming && <div className="purchase-confirm-receipt">
                 <strong>Confirmation of entry</strong>
-                <p>To be registered {physical.length} {physical.length === 1 ? 'entrada' : 'entradas'} en «{availableLocations.find((location) => location.id === locationId)?.name}». This operation cannot be edited or repeated; partial receptions will be incorporated in another increment.</p>
+                <p>Record {physical.length} {physical.length === 1 ? 'entry' : 'entries'} at {availableLocations.find((location) => location.id === locationId)?.name}. This receipt cannot be edited or repeated. Partial receipts are not supported.</p>
                 <div>
                   <button type="button" className="button button-secondary" disabled={busy} onClick={() => setConfirming(false)}>Back</button>
-                  <button type="button" className="button button-primary" disabled={busy || !locationId} onClick={receive}>{busy ? 'Confirmando…' : 'Confirm location and enter Inventory'}</button>
+                  <button type="button" className="button button-primary" disabled={busy || !locationId} onClick={receive}>{busy ? 'Confirming…' : 'Confirm location and enter Inventory'}</button>
                 </div>
               </div>}
             </>}
@@ -128,7 +129,7 @@ export function PurchaseDetailDialog({
         {error && <p className="form-message error purchase-inline-feedback" role="alert">{error}</p>}
       </section>
       <footer className="catalog-detail-footer">
-        <div className="catalog-detail-dates"><span>Company: {business.name}</span><span>Registered in DEMO: {new Date(purchase.createdAt).toLocaleString('en-GB')}</span></div>
+        <div className="catalog-detail-dates"><span>Company: {business.name}</span><span>Registered locally: {new Date(purchase.createdAt).toLocaleString('en-GB')}</span></div>
         <button type="button" className="button button-secondary" disabled={busy} onClick={onClose}>Close detail</button>
       </footer>
     </div>

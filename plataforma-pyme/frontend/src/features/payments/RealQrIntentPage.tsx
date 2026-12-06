@@ -1,3 +1,4 @@
+import { recordReference } from '../../app/businessPaths.ts'
 import { englishLabel } from '../../app/labels.ts'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ApiHttpError, ApiTransportError } from '../../api/httpClient.ts'
@@ -375,11 +376,11 @@ export function RealQrIntentPage({
     } finally { setBusy(false) }
   }
 
-  return <section className="real-auth-card real-business-panel e3-qr-page" aria-label="Payment Market QR DEMO payment">
+  return <section className="real-auth-card real-business-panel e3-qr-page" aria-label="Payment Market QR payment">
     <div className="e3-qr-heading">
       <div>
         <p className="e3-qr-eyebrow">{EXHIBITION_UI ? 'Point of sale · Non-binding display' : 'Point of sale · Individual collection'}</p>
-        <h1>{EXHIBITION_UI ? 'Display QR' : 'Mercado Pago QR'} <span>{EXHIBITION_UI ? 'NOT PAYABLE' : 'DEMO'}</span></h1>
+        <h1>{EXHIBITION_UI ? 'Display QR' : 'Mercado Pago QR'} <span>{EXHIBITION_UI ? 'NOT PAYABLE' : 'TEST'}</span></h1>
         <p>{EXHIBITION_UI ? 'Amount and detail of items only for display. It does not constitute a payment or sale.' : 'Full breakdown of the amount of this sale, stored in PostgreSQL.'}</p>
       </div>
       <div className="e3-qr-heading-actions">
@@ -398,7 +399,7 @@ export function RealQrIntentPage({
           : <><strong>BOX QA SHARE.</strong> Create the order for this sale before displaying the collectable QR.</>
         : officialOrder
           ? <><strong>OFFICE ORDER · ONLY IN THE TEST ENVIRONMENT.</strong> This QR comes from Orders API and can be tested with trial buyer accounts. Do not use it to collect real funds. The QA sale is recorded separately after conciliation.</>
-          : <><strong>SIMULATION · NOT COBRABLE.</strong> The DEMO QR only contains a fictitious reference. It is not a Payment Market order nor does it receive real money.</>}
+          : <><strong>SIMULATION · NOT COBRABLE.</strong> the workspace QR only contains a fictitious reference. It is not a Payment Market order nor does it receive real money.</>}
     </p>
     {!EXHIBITION_UI && !officialOrder && !sharedOrder && !sharedQa?.enabled && presentation && <div className={'e3-qr-explainer e3-qr-tone-'+presentation.tone} role="status">
       <strong>{presentation.title}</strong>
@@ -422,7 +423,7 @@ export function RealQrIntentPage({
               className="e3-qr-image" width="320" height="320"/>
           : !officialOrder && !sharedQa?.enabled
             ? <img src={intent.qr_png_data_uri}
-                alt="Fictificant ID QR DEMO, not collectable"
+                alt="Fictificant ID QR , not collectable"
                 className="e3-qr-image" width="320" height="320"/>
             : <p role="status">No collectable order: prepare a TEST charge for this sale.</p>}
         <strong className="e3-qr-not-payable">
@@ -439,7 +440,7 @@ export function RealQrIntentPage({
               String(secondsRemaining % 60).padStart(2, '0')
             : 'Vencimiento: ' + new Date(intent.expires_at).toLocaleString('en-GB')
         }</p>
-        <p className="e3-qr-reference">Referencia {EXHIBITION_UI ? 'Display' : 'for testing'}: <code>{intent.reference}</code></p>
+        <p className="e3-qr-reference">Reference {EXHIBITION_UI ? 'Display' : 'for testing'}: <code>{intent.reference}</code></p>
         <div className="e3-qr-buttons">
           <button type="button" className="real-auth-secondary" disabled={busy}
             onClick={() => void refresh()}>{busy ? 'Loading...' : EXHIBITION_UI ? 'Update Display' : 'Check Status'}</button>
@@ -504,7 +505,7 @@ export function RealQrIntentPage({
           </div>
           {sharedOrder && <>
             <p><strong>Status:</strong> {englishLabel(sharedOrder.status)} · Importe: {pesos(sharedOrder.total_cents)}</p>
-            <p><strong>Referencia:</strong> <code>{sharedOrder.external_reference}</code></p>
+            <p><strong>Reference:</strong> <code>{sharedOrder.external_reference}</code></p>
             {sharedOrder.provider_order_id &&
               <p><strong>Order ID:</strong> <code>{sharedOrder.provider_order_id}</code></p>}
             {sharedOrder.status==='CREADA' &&
@@ -532,7 +533,7 @@ export function RealQrIntentPage({
           </div>
           <p>Separates the fictitious QR from an official test order. The amount and items remain frozen from the POS; credentials are used exclusively in FastAPI.</p>
           {officialConnection && !officialConnection.enabled &&
-            <p role="note">The backend is not yet configured to connect with the TEST provider. DEMO remains available without that connection.</p>}
+            <p role="note">The backend is not yet configured to connect with the TEST provider. remains available without that connection.</p>}
           {officialConnection?.enabled && officialConnection.status!=='ACTIVA' &&
             <p role="note">First link a Seller TEST account from the Collection media.</p>}
           {officialConnection?.enabled && officialConnection.status==='ACTIVA' &&
@@ -567,7 +568,7 @@ export function RealQrIntentPage({
           </div>
           {officialOrder && <>
             <p><strong>Order status:</strong> {englishLabel(officialOrder.status)}</p>
-            <p><strong>Referencia:</strong> <code>{officialOrder.external_reference}</code></p>
+            <p><strong>Reference:</strong> <code>{officialOrder.external_reference}</code></p>
             {officialOrder.provider_order_id &&
               <p><strong>Order ID:</strong> <code>{officialOrder.provider_order_id}</code></p>}
             {officialOrder.status==='CREADA' &&
@@ -583,7 +584,7 @@ export function RealQrIntentPage({
                 </button>}
               </div>}
             {officialOrder.sale_registered &&
-              <p role="status"><strong>QA sales registered.</strong> Comprobante: <code>{officialOrder.sale_id}</code>. This order will not deduct stock again.</p>}
+              <p role="status"><strong>QA sales registered.</strong> Receipt: <code>{officialOrder.sale_id}</code>. This order will not deduct stock again.</p>}
             {officialOrder.status==='REQUIERE_REVISION' &&
               <p role="alert">The TEST provider reported collection but the commercial registration requires revision. No partial stock was settled.</p>}
             {officialOrder.status==='REEMBOLSADA' &&
@@ -592,7 +593,7 @@ export function RealQrIntentPage({
         </section>}
         {!sharedQa?.enabled && !officialOrder && LAB_UI_ENABLED && isManager && <div className="e3-qr-lab" aria-label="Fiction collection laboratory">
           <h2>QR Laboratory · Tests only</h2>
-          <p><strong>This lab does NOT validate a payment Mercado Pago.</strong> Only changes the DEMO status of the attempt and records an audited event. It does not create sales or modify stock.</p>
+          <p><strong>This lab does NOT validate a payment Mercado Pago.</strong> Only changes the workspace status of the attempt and records an audited event. It does not create sales or modify stock.</p>
           {intent.status === 'ESPERANDO_PAGO' || intent.status === 'INDETERMINADA'
             ? <div className="e3-qr-lab-actions">
               {!uncertain && ACTIONS.filter(row =>
@@ -635,14 +636,14 @@ export function RealQrIntentPage({
           <h2>{EXHIBITION_DECISIONS_UI ? 'Fictificate acceptance registered' : 'Test sale confirmed'}</h2>
           <p><strong>QA registration, not real money.</strong> The voucher is linked to this QR. You cannot register another sale with the same intent.</p>
           {receipt ? <div>
-              <p>Comprobante: <code>{receipt.id}</code></p>
-              <p>Total: <strong>{pesos(receipt.total_cents)}</strong> · Medium: Mercado Pago DEMO QA</p>
+              <p>Receipt: <code>{recordReference(receipt.id)}</code></p>
+              <p>Total: <strong>{pesos(receipt.total_cents)}</strong> · Medium: Mercado Pago QA</p>
               <p>Renglones: {receipt.lines.length} · Inventory movements: {receipt.balances_after.length} updated balances</p>
               <details className="e3-qr-receipt">
                 <summary>See full QA voucher</summary>
                 <div className="e3-qr-receipt-body" aria-label="Detail of the QA voucher">
                   <p><strong>Date:</strong> {new Date(receipt.created_at).toLocaleString('en-GB')}</p>
-                  <p><strong>Sales ID:</strong> <code>{receipt.id}</code></p>
+                  <p><strong>Sales ID:</strong> <code>{recordReference(receipt.id)}</code></p>
                   <p><strong>Fictifical reference:</strong> <code>{receipt.payments[0]?.reference}</code></p>
                   <div className="e3-qr-receipt-lines">
                     {receipt.lines.map(line=><div className="e3-qr-receipt-line" key={line.id}>
@@ -653,7 +654,7 @@ export function RealQrIntentPage({
                   <p>Subtotal <strong>{pesos(receipt.subtotal_cents)}</strong></p>
                   <p>Discount <strong>−{pesos(receipt.discount_cents)}</strong></p>
                   <p className="e3-qr-receipt-grand">Total QA sale <strong>{pesos(receipt.total_cents)}</strong></p>
-                  <p><strong>Medio:</strong> Mercado Pago DEMO QA (without actual accreditation)</p>
+                  <p><strong>Medio:</strong> Mercado Pago QA (without actual accreditation)</p>
                   <button type="button" className="real-auth-secondary" onClick={()=>
                     onNavigate('/real/empresas/'+businessId+'/ventas')}>View sales history</button>
                 </div>

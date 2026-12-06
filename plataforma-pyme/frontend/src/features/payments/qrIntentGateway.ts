@@ -308,7 +308,7 @@ export function qrIntentError(error: unknown): string {
     if (error.status === 401) return 'The session expired. It began again.'
     if (error.status === 403) return 'You don\'t have permission to charge at headquarters or change prices.'
     if (error.status === 404) return 'QR is not available for your company or user.'
-    if (error.status === 409) return 'Could not generate QR: link a DEMO account, check the stock and the validity of the attempt.'
+    if (error.status === 409) return "Could not generate QR: link an account, check the stock and the validity of the attempt."
     if (error.status === 422) return 'Backend rejected the cart data. Check items and quantities.'
   }
   if (error instanceof ApiTransportError) return 'Could not confirm API response (' +

@@ -91,6 +91,7 @@ export type DemoInvitation = {
 export type DemoTeamMember = {
   id: string
   businessId: string
+  displayName?: string
   email: string
   role: InviteRole
   status: 'ACTIVA'
@@ -176,7 +177,7 @@ function membership(id: string): DemoMembership {
 function defaults(): DemoSnapshot {
   return {
     version: 1,
-    profile: { id: 'demo-user', displayName: 'Demo user', email: '', avatarInitials: '', contactPhone: '' },
+    profile: { id: 'demo-user', displayName: 'Avery Morgan', email: 'avery.morgan@orbit.example.invalid', avatarInitials: 'AM', contactPhone: '' },
     businessesById: Object.fromEntries(fixtures.map((item) => [item.id, item])),
     membershipsByBusinessId: Object.fromEntries(fixtures.map((item) => [item.id, membership(item.id)])),
     locationsById: {},
@@ -270,7 +271,7 @@ export function listDemoLocations(snapshot: DemoSnapshot, businessId: string): D
 }
 
 function activeBusiness(businessId: string): void {
-  if (!findDemoBusiness(state, businessId)) throw new Error('DEMO is not available.')
+  if (!findDemoBusiness(state, businessId)) throw new Error("is not available.")
 }
 
 function locationOfBusiness(businessId: string, locationId: string): DemoLocation {
@@ -410,7 +411,7 @@ export function listDemoInventoryMovements(snapshot: DemoSnapshot, businessId: s
         unit: movement.unit, locationId: purchase.receipt!.locationId,
         deltaMilli: movement.quantityMilli, type: 'RECEPCION_COMPRA' as const,
         createdAt: purchase.receipt!.createdAt, reason: 'Merchandise received',
-        reference: purchase.reference || 'DEMO Purchase',
+        reference: purchase.reference || "Purchase",
       }
     }) : [])
   const sold = Object.values(snapshot.salesById)
@@ -436,7 +437,7 @@ function financialAccountOfBusiness(businessId: string, accountId: string): Demo
   activeBusiness(businessId)
   const account = state.financialAccountsById[accountId]
   if (!account || account.businessId !== businessId) {
-    throw new Error('The DEMO account does not belong to the selected company.')
+    throw new Error("the workspace account does not belong to the selected company.")
   }
   return account
 }
@@ -492,7 +493,7 @@ function qrIntentOfBusiness(businessId: string, qrId: string): DemoQrIntent {
   activeBusiness(businessId)
   const intent = state.qrIntentsById[qrId]
   if (!intent || intent.businessId !== businessId) {
-    throw new Error('The intention QR DEMO does not belong to this company.')
+    throw new Error("The intention QR does not belong to this company.")
   }
   return intent
 }
@@ -762,7 +763,7 @@ function validPurchase(raw: unknown, snapshot: DemoSnapshot): raw is DemoPurchas
 function catalogItemOfBusiness(businessId: string, itemId: string): DemoCatalogItem {
   activeBusiness(businessId)
   const item = state.catalogItemsById[itemId]
-  if (!item || item.businessId !== businessId) throw new Error('Item not available for this DEMO company.')
+  if (!item || item.businessId !== businessId) throw new Error("Item not available for this workspace company.")
   return item
 }
 
@@ -803,7 +804,7 @@ export function listDemoTeamMembers(snapshot: DemoSnapshot, businessId: string):
 function invitationInBusiness(businessId: string, invitationId: string): DemoInvitation {
   activeBusiness(businessId)
   const found = state.teamInvitationsById[invitationId]
-  if (!found || found.businessId !== businessId) throw new Error('DEMO invitation not available for this company.')
+  if (!found || found.businessId !== businessId) throw new Error("invitation not available for this company.")
   return found
 }
 
@@ -850,7 +851,7 @@ function load(): DemoSnapshot {
       for (const item of fixtures) {
         const patch = cleanEditable(data.fixtureEdits[item.id])
         // Upgrade old untouched fixture labels without replacing custom company details.
-        if (data.examplesVersion !== 1 && patch.name === previousSampleNames[item.id]) {
+        if (data.examplesVersion !== 2 && previousSampleNames[item.id].includes(patch.name ?? '')) {
           delete patch.name
           if (['Manufacturing', 'Retail', 'Services'].includes(patch.category ?? '')) delete patch.category
           if (!patch.description) delete patch.description
@@ -923,6 +924,8 @@ function load(): DemoSnapshot {
         if (Object.values(state.teamMembersById).some((existing) => existing.businessId === rawMember.businessId && existing.email === rawMember.email)) continue
         state.teamMembersById[rawMember.id] = {
           id: rawMember.id, businessId: rawMember.businessId, email: rawMember.email,
+          ...(typeof rawMember.displayName === 'string' && rawMember.displayName.trim().length >= 2 && rawMember.displayName.length <= 90
+            ? { displayName: rawMember.displayName.trim() } : {}),
           role: rawMember.role, status: 'ACTIVA',
           joinedAt: rawMember.joinedAt, sourceInvitationId: rawMember.sourceInvitationId,
         }
@@ -1209,7 +1212,7 @@ function notify(next: DemoSnapshot) {
   try {
     const saved: Stored = {
       version: 1,
-      examplesVersion: 1,
+      examplesVersion: 2,
       profile: state.profile,
       createdBusinesses: Object.values(state.businessesById).filter((b) => b.source === 'created'),
       fixtureEdits: Object.fromEntries(fixtures.map((item) => [item.id, editableFields(state.businessesById[item.id])])),
@@ -1348,7 +1351,7 @@ export const demoGateway = {
       if (prior.businessId !== businessId) throw new Error('The application is already from another company.')
       return prior
     }
-    if (listDemoCashSessions(state, businessId).length >= 300) throw new Error('The limit of DEMO days per company was reached.')
+    if (listDemoCashSessions(state, businessId).length >= 300) throw new Error("The limit of days per company was reached.")
     cashCents(openingCashCents, 'Initial Fund', true)
     if (locationId !== null) {
       const location = locationOfBusiness(businessId, locationId)
@@ -1377,7 +1380,7 @@ export const demoGateway = {
       if (prior.businessId !== businessId) throw new Error('The application for expenditure is already from another company.')
       return prior
     }
-    if (listDemoExpenses(state, businessId).length >= 500) throw new Error('The DEMO expenditure limit reached.')
+    if (listDemoExpenses(state, businessId).length >= 500) throw new Error("This company has reached its expense limit.")
     const fields = normalizeExpense(input)
     const linkedAccount = accountForDeclaredPayment(businessId, fields.paymentMethod, fields.financialAccountId)
     if (fields.locationId !== null) {
@@ -1444,7 +1447,7 @@ export const demoGateway = {
       return previous
     }
     if (listDemoInventoryOperations(state, businessId).length >= 1500) {
-      throw new Error('The DEMO limit was reached by company.')
+      throw new Error("This company has reached its inventory operation limit.")
     }
     inventoryLocationOfBusiness(businessId, locationId)
     if (!Array.isArray(inputLines) || inputLines.length < 1 || inputLines.length > 200) {
@@ -1489,7 +1492,7 @@ export const demoGateway = {
       return previous
     }
     if (listDemoInventoryOperations(state, businessId).length >= 1500)
-      throw new Error('The DEMO limit was reached by company.')
+      throw new Error("This company has reached its inventory operation limit.")
     const item = inventoryItemOfBusiness(businessId, catalogItemId)
     inventoryLocationOfBusiness(businessId, sourceLocationId)
     inventoryLocationOfBusiness(businessId, destinationLocationId)
@@ -1519,7 +1522,7 @@ export const demoGateway = {
       return previous
     }
     if (listDemoInventoryOperations(state, businessId).length >= 1500)
-      throw new Error('The DEMO limit was reached by company.')
+      throw new Error("This company has reached its inventory operation limit.")
     const item = inventoryItemOfBusiness(businessId, catalogItemId)
     inventoryLocationOfBusiness(businessId, locationId)
     const reason = normalizeStockReason(reasonInput)
@@ -1538,7 +1541,7 @@ export const demoGateway = {
     activeBusiness(businessId)
     if (!/^demo-qr-request-[a-f0-9-]{36}$/.test(requestId) ||
         !/^demo-sale-request-[a-f0-9-]{36}$/.test(saleRequestId)) {
-      throw new Error('Intent ID QR DEMO invalid.')
+      throw new Error("Intent ID QR invalid.")
     }
     const previous = Object.values(state.qrIntentsById).find(i => i.requestId === requestId)
     if (previous) {
@@ -1550,7 +1553,7 @@ export const demoGateway = {
       throw new Error('This sales identifier is already booked.')
     }
     if (listDemoQrIntents(state, businessId).length >= 100) {
-      throw new Error('Limit of 100 QR DEMO intentions per company.')
+      throw new Error("Limit of 100 QR intentions per company.")
     }
     const normalized = normalizeQrSaleInput(input)
     const location = normalized.locationId ? locationOfBusiness(businessId, normalized.locationId) : null
@@ -1624,7 +1627,7 @@ export const demoGateway = {
       return previous
     }
     if (listDemoSales(state, businessId).length >= 500) {
-      throw new Error('This company reached the limit of demonstration sales.')
+      throw new Error("This company reached the limit of local sales.")
     }
     const fields = normalizeSaleInput(input)
     const location = fields.locationId ? locationOfBusiness(businessId, fields.locationId) : null
@@ -1681,7 +1684,7 @@ export const demoGateway = {
       return previous // reintento de un mismo submit, sin duplicar una compra
     }
     if (listDemoPurchases(state, businessId).length >= 500) {
-      throw new Error('DEMO supports up to 500 purchases per company.')
+      throw new Error("This workspace supports up to 500 purchases per company.")
     }
     const fields = normalizePurchaseInput(input)
     const supplier = fields.supplierId ? supplierOfBusiness(businessId, fields.supplierId) : null
@@ -1780,7 +1783,7 @@ export const demoGateway = {
   async createCatalogItem(businessId: string, input: CatalogInput): Promise<DemoCatalogItem> {
     activeBusiness(businessId)
     if (listDemoCatalog(state, businessId).length >= 500) {
-      throw new Error('The DEMO supports up to 500 items per company.')
+      throw new Error("This workspace supports up to 500 items per company.")
     }
     const fields = normalizeCatalogInput(input)
     catalogUniqueness(businessId, fields)
@@ -1827,13 +1830,13 @@ export const demoGateway = {
     activeBusiness(businessId)
     const { email } = normalizeInviteInput(emailInput, role)
     if (state.profile.email && email === state.profile.email.trim().toLowerCase()) {
-      throw new Error('You can\'t invite your own DEMO profile.')
+      throw new Error("You can't invite your own profile.")
     }
     if (Object.values(state.teamMembersById).some((item) => item.businessId === businessId && item.email === email && item.status === 'ACTIVA')) {
-      throw new Error('There is already an active DEMO membership for that email within this company.')
+      throw new Error("There is already an active membership for that email within this company.")
     }
     const existing = Object.values(state.teamInvitationsById).filter((item) => item.businessId === businessId)
-    if (existing.length >= 100) throw new Error('DEMO allows up to 100 historic invitations per company.')
+    if (existing.length >= 100) throw new Error("This workspace allows up to 100 invitations per company.")
     if (existing.some((item) => item.email === email && displayInvitationStatus(item) === 'PENDIENTE')) {
       throw new Error('There\'s already an invitation pending for that mail at this company.')
     }
@@ -1857,7 +1860,7 @@ export const demoGateway = {
 
   async simulateInvitationResponse(businessId: string, invitationId: string, action: 'ACEPTAR' | 'RECHAZAR'): Promise<DemoInvitation> {
     const invitation = invitationInBusiness(businessId, invitationId)
-    if (action !== 'ACEPTAR' && action !== 'RECHAZAR') throw new Error('Invalid DEMO response.')
+    if (action !== 'ACEPTAR' && action !== 'RECHAZAR') throw new Error("Invalid response.")
     if (invitation.status === 'ACEPTADA' && action === 'ACEPTAR' && invitation.memberId && state.teamMembersById[invitation.memberId]) {
       return invitation // doble click/reintento no duplica integrante
     }
@@ -1868,9 +1871,9 @@ export const demoGateway = {
       return rejected
     }
     if (Object.values(state.teamMembersById).some((item) => item.businessId === businessId && item.email === invitation.email)) {
-      throw new Error('That mail already has a DEMO member in this company.')
+      throw new Error("That mail already has a member in this company.")
     }
-    if (listDemoTeamMembers(state, businessId).length >= 50) throw new Error('DEMO supports up to 50 members invited by company.')
+    if (listDemoTeamMembers(state, businessId).length >= 50) throw new Error("This workspace supports up to 50 invited members per company.")
     const member: DemoTeamMember = {
       id: 'demo-team-' + crypto.randomUUID(), businessId, email: invitation.email,
       role: invitation.role, status: 'ACTIVA', joinedAt: new Date().toISOString(),
@@ -1959,7 +1962,7 @@ export const demoGateway = {
     if (category.length > 120) throw new Error('The item can have up to 120 characters.')
     if (description.length > 350) throw new Error('The description can have up to 350 characters.')
     if (!['PRODUCTOS', 'SERVICIOS', 'MIXTO'].includes(input.kind)) throw new Error('Select a valid type of activity.')
-    if (Object.keys(state.businessesById).length >= 53) throw new Error('The demonstration supports up to 50 new companies.')
+    if (Object.keys(state.businessesById).length >= 53) throw new Error('This workspace supports up to 50 new companies.')
     const id = 'demo-business-' + crypto.randomUUID()
     const business: DemoBusiness = {
       id, name, category: category || 'Not specified',
@@ -1978,7 +1981,7 @@ export const demoGateway = {
   async saveMemberJobTitle(businessId: string, jobTitle: string): Promise<DemoMembership> {
     const current = state.membershipsByBusinessId[businessId]
     if (!current || current.status !== 'ACTIVA' || !state.businessesById[businessId]) {
-      throw new Error('DEMO Membership not available for this company.')
+      throw new Error("Membership not available for this company.")
     }
     const title = jobTitle.trim()
     if (title.length > 80) throw new Error('The work function supports up to 80 characters.')
@@ -1993,7 +1996,7 @@ export const demoGateway = {
   /** Edita exclusivamente los campos comerciales de la empresa solicitada. */
   async updateBusinessDetails(businessId: string, patch: BusinessDetailsPatch): Promise<DemoBusiness> {
     const current = findDemoBusiness(state, businessId)
-    if (!current) throw new Error('DEMO company not available.')
+    if (!current) throw new Error("Company not available.")
     if (Object.keys(patch).some((key) => !['name', 'category', 'description', 'slogan', 'taxId'].includes(key))) {
       throw new Error('Company field not allowed.')
     }

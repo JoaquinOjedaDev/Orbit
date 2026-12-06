@@ -454,7 +454,7 @@ export function RealPurchasesPage({token,userId,userDisplayName,businessId,onNav
        <div className="real-auth-actions e3-purchases-receive-actions">
          <button className="real-auth-primary real-supply-confirm-action" type="button"
            disabled={busy||!canReceive||!locationId} onClick={()=>void sendReceipt()}>
-           {busy?'Procesando…':pendingReceipt?'Retry Same Reception':'Confirm Real Reception'}</button>
+           {busy?'Processing…':pendingReceipt?'Retry Same Reception':'Confirm Real Reception'}</button>
          <button className="real-auth-secondary" type="button" disabled={busy} onClick={()=>void checkReceipt()}>Check voucher</button>
          <button className="real-auth-secondary" type="button" disabled={busy||loading} onClick={closeReceiptSubview}>Back to shopping</button>
        </div>
@@ -498,7 +498,7 @@ export function RealPurchasesPage({token,userId,userDisplayName,businessId,onNav
          </select>
        </label>
        {suppliersMore&&<p>There are still unladen suppliers. Load more pages before choosing one.</p>}
-       <label>Referencia<input maxLength={70} value={draft.reference} onChange={e=>setDraft(old=>({...old,reference:e.target.value}))}/></label>
+       <label>Reference<input maxLength={70} value={draft.reference} onChange={e=>setDraft(old=>({...old,reference:e.target.value}))}/></label>
        <label>Notes<textarea rows={2} maxLength={500} value={draft.notes} onChange={e=>setDraft(old=>({...old,notes:e.target.value}))}/></label>
        {draft.lines.map((line,i)=>{const selectedArticle=activeItems.find(x=>x.id===line.catalogId);const calculatedLineTotal=previewLineTotalCents(line.quantity,line.unitCost);return <div className="real-supply-line" key={i}>
          <strong>Line {i+1}</strong>
@@ -552,7 +552,7 @@ export function RealPurchasesPage({token,userId,userDisplayName,businessId,onNav
      {!pending&&<label className="real-ops-check"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/> I agree to temporarily save the data of this purchase in this browser.</label>}
      <p className="e3-purchases-register-explainer">When registering the purchase, it will be pending receipt. To incorporate goods into the inventory, then confirm the receipt at an enabled headquarters. This step does not modify the stock.</p>
      <div className="real-auth-actions">
-       <button type="submit" className="real-auth-primary" disabled={busy||!journalReady||draft.lines.some(x=>x.totalDraft!==null)||(!pending&&!consent)}>{busy?'Procesando…':pending?'Retrying Same Purchase':'Register purchase'}</button>
+       <button type="submit" className="real-auth-primary" disabled={busy||!journalReady||draft.lines.some(x=>x.totalDraft!==null)||(!pending&&!consent)}>{busy?'Processing…':pending?'Retrying Same Purchase':'Register purchase'}</button>
        {pending&&<button type="button" className="real-auth-secondary" disabled={busy} onClick={()=>void discardPurchase()}>Discard after verification</button>}
        <button type="button" className="real-auth-secondary" disabled={busy||!!pending} onClick={closePurchaseForm}>Cancel</button>
      </div>

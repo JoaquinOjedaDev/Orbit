@@ -1,3 +1,4 @@
+import { recordReference } from '../../app/businessPaths.ts'
 import { englishLabel } from '../../app/labels.ts'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
@@ -313,7 +314,7 @@ export function RealSalesPage({ token, userId, userDisplayName, businessId, onNa
       <h2>Recover proof by request</h2>
       <p>If you kept the request_id of a confirmed sale, you can consult it without making another sale. A 404 does not prove that the original POST has never arrived.</p>
       <form className="real-sales-request-form" onSubmit={requestSearch}>
-        <label>Clave original de solicitud (UUID4)
+        <label>Original request key (UUID4)
           <input value={requestInput} onChange={event => setRequestInput(event.target.value)}
             placeholder="xxxxxxxx-xxxx-4xxx-xxxx-xxxxxxxxxxxx" spellCheck={false} maxLength={36}/>
         </label>
@@ -335,7 +336,7 @@ export function RealSalesPage({ token, userId, userDisplayName, businessId, onNa
         </div>
       </header>
       {receipt.payments.some(payment=>['MERCADO_PAGO_DEMO_QA','MERCADO_PAGO_QR_TEST'].includes(payment.method)) &&
-        <p role="note"><strong>SALE QA · Mercado Pago.</strong> Test operation: Fictious DEMO or official QR TEST. It does not represent accredited production money.</p>}
+        <p role="note"><strong>SALE QA · Mercado Pago.</strong> Test operation: Fictious or official QR TEST. It does not represent accredited production money.</p>}
       <section className="real-sales-receipt e3-sales-receipt" aria-label="REAL sales check">
       <div className="real-sales-receipt-head">
         <div><span className="real-auth-eyebrow">REAL Historical Check</span><h2>Confirmed sale</h2></div>
@@ -363,7 +364,7 @@ export function RealSalesPage({ token, userId, userDisplayName, businessId, onNa
       <div className="real-sales-receipt-lines">
         {receipt.payments.map(payment => <div key={payment.id}>
           <div><strong>{payment.method.replaceAll('_', ' ')}</strong>
-            {payment.reference && <small>{['MERCADO_PAGO_DEMO_QA','MERCADO_PAGO_QR_TEST'].includes(payment.method) ? 'QR test reference: ' : 'Referencia declarada: '}{payment.reference}</small>}</div>
+            {payment.reference && <small>{['MERCADO_PAGO_DEMO_QA','MERCADO_PAGO_QR_TEST'].includes(payment.method) ? 'QR test reference: ' : 'Reference declarada: '}{payment.reference}</small>}</div>
           <strong>{cents(payment.amount_cents)}</strong>
         </div>)}
       </div>
@@ -377,11 +378,11 @@ export function RealSalesPage({ token, userId, userDisplayName, businessId, onNa
         </div>
         <p className="real-auth-note">These balances are historical snapshots; to know the current stock, see REAL Inventory.</p>
       </>}
-      {receipt.notes && <p>Observaciones: {receipt.notes}</p>}
+      {receipt.notes && <p>Notes: {receipt.notes}</p>}
       <details className="e3-sales-trace">
         <summary>Traceability identifiers</summary>
         <dl>
-          <div><dt>Sales ID</dt><dd>{receipt.id}</dd></div>
+          <div><dt>Sales ID</dt><dd>{recordReference(receipt.id)}</dd></div>
           <div><dt>Original request</dt><dd>{receipt.request_id}</dd></div>
           <div><dt>Responsible user (ID)</dt><dd>{receipt.created_by_id}</dd></div>
         </dl>

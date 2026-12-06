@@ -45,7 +45,7 @@ const LABELS: Record<QrStatus, QrStatusPresentation> = {
   },
   EXPIRADA: {
     title: 'QR vencido', tone: 'neutral',
-    description: 'The deadline for this DEMO QR ended without a valid approval.',
+    description: "The deadline for this workspace QR ended without a valid approval.",
     nextStep: 'For another operation, create a new QR from the POS.',
   },
 }

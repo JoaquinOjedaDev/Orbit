@@ -59,14 +59,14 @@ export function RealPaymentConnectionsPage({ token, userId, businessId, onNaviga
     && ['TITULAR_ADMINISTRATIVO', 'ADMINISTRADOR'].includes(company.membership.role)
   async function change(action: 'connect' | 'disconnect') {
     if (!canManage || busy || !connection) return
-    if (action === 'disconnect' && !window.confirm('Unlink this company\'s DEMO account?')) return
+    if (action === 'disconnect' && !window.confirm("Unlink this company's account?")) return
     setBusy(true); setError(''); setNotice('')
     try {
       const result = action === 'connect' ? await api.connect() : await api.disconnect()
       if (!mounted.current) return
       setConnection(result)
       setNotice(action === 'connect'
-        ? 'Related DEMO account. You can already generate QR test from the POS: they don\'t charge real money.'
+        ? "Related account. You can already generate QR test from the POS: they don't charge real money."
         : 'Test account untied.')
     } catch (err) {
       if (!mounted.current) return
@@ -135,7 +135,7 @@ export function RealPaymentConnectionsPage({ token, userId, businessId, onNaviga
     {!EXHIBITION_UI && !loading && company && connection && !sharedQa?.enabled && <div className="mp-connection-card">
       <div className="mp-connection-title">
         <span className="mp-symbol" aria-hidden="true">MP</span>
-        <div><h2>Mercado Pago <small>DEMO</small></h2>
+        <div><h2>Mercado Pago <small></small></h2>
           <p>{company.name} · Account associated with this company only</p></div>
         <span className={'mp-state ' + (connection.status === 'ACTIVA' ? 'mp-active' : '')}>
           {connection.status === 'ACTIVA' ? 'Vinculada' : 'No vinculada'}
@@ -144,17 +144,17 @@ export function RealPaymentConnectionsPage({ token, userId, businessId, onNaviga
       <dl className="mp-fields">
         <div><dt>Connection type</dt><dd>Fictific account · no real money</dd></div>
         <div><dt>Test holder</dt><dd>{connection.mock_merchant_name ?? 'Unconfigured'}</dd></div>
-        <div><dt>DEMO reference</dt><dd>{connection.mock_merchant_ref ?? '—'}</dd></div>
+        <div><dt>Reference</dt><dd>{connection.mock_merchant_ref ?? '—'}</dd></div>
         <div><dt>Status</dt><dd>{connection.status === 'ACTIVA' ? 'Active for future QR tests' : 'No active link'}</dd></div>
       </dl>
       <div className="mp-actions">
         {canManage && connection.status !== 'ACTIVA' &&
           <button type="button" disabled={busy} onClick={() => void change('connect')}>
-            {busy ? 'Procesando…' : 'Link demo account'}
+            {busy ? 'Processing…' : "Link account"}
           </button>}
         {canManage && connection.status === 'ACTIVA' &&
           <button type="button" className="mp-outline" disabled={busy} onClick={() => void change('disconnect')}>
-            {busy ? 'Procesando…' : 'Unlink demo account'}
+            {busy ? 'Processing…' : "Unlink account"}
           </button>}
         <button type="button" className="mp-outline" disabled={busy}
           onClick={() => { setLoading(true); setError(''); void api.get().then(setConnection).catch(err => {
@@ -171,7 +171,7 @@ export function RealPaymentConnectionsPage({ token, userId, businessId, onNaviga
         </button>
       </div>
       {!canManage && <p className="mp-footnote">Your role allows you to check this setting, but not modify it.</p>}
-      <p className="mp-footnote">This account is NOT connected to Mercado Pago. It allows generating DEMO ID QR and simulating events, but does not credit funds. On a disposable QA basis, an explicit later closure can register an internal sale and discount stock.</p>
+      <p className="mp-footnote">This account is NOT connected to Mercado Pago. It allows generating ID QR and simulating events, but does not credit funds. On a disposable QA basis, an explicit later closure can register an internal sale and discount stock.</p>
     </div>}
     {!EXHIBITION_UI && !loading && company && sharedQa?.enabled && <div className="mp-official-card"
       aria-label="Shared Mercado Pago QA register">
@@ -217,8 +217,8 @@ export function RealPaymentConnectionsPage({ token, userId, businessId, onNaviga
         <span className="mp-mode-pill">TEST · NON-PRODUCTION</span>
       </div>
       {!officialConnection.enabled&&<p className="mp-official-warning" role="note">
-        The server is not yet configured for official test commands. The DEMO QR still runs without credentials. Do not enter tokens here.
-      </p>}
+ The server is not yet configured for official test commands. the workspace QR still runs without credentials. Do not enter tokens here.
+ </p>}
       <dl className="mp-fields">
         <div><dt>OAuth TEST account</dt><dd>{officialConnection.status==='ACTIVA'?'Vinculada':'No vinculada'}</dd></div>
         <div><dt>Test Seller</dt><dd>{officialConnection.mp_user_id??'No Associated Account'}</dd></div>

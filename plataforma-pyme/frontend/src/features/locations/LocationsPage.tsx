@@ -61,10 +61,10 @@ export function LocationsPage({ business, locations }: { business: DemoBusiness;
     try {
       if (editor === 'new') {
         await demoGateway.createLocation(business.id, draft)
-        setNotice('DEMO location created for "' + business.name + '».')
+        setNotice("location created for \"" + business.name + '».')
       } else {
         await demoGateway.updateLocation(business.id, editor, draft)
-        setNotice('DEMO location updated.')
+        setNotice("location updated.")
       }
       setEditor(null)
     } catch (err) {
@@ -129,7 +129,7 @@ export function LocationsPage({ business, locations }: { business: DemoBusiness;
 
   return <>
     <div className="page-heading">
-      <div><p className="eyebrow">ADMINISTRATION · DEMO COMPANY</p><h1>Locations</h1><p>Premises, warehouses, fairs and workspaces of «{business.name}».</p></div>
+      <div><p className="eyebrow">ADMINISTRATION · company</p><h1>Locations</h1><p>Premises, warehouses, fairs and workspaces of «{business.name}».</p></div>
       {editor === null && <button type="button" className="button button-primary" onClick={startCreate}><Icon name="plus" size={18}/> New location</button>}
     </div>
 
@@ -141,7 +141,7 @@ export function LocationsPage({ business, locations }: { business: DemoBusiness;
 
     <div className="informational-note location-info-note">
       <Icon name="shield" size={20}/>
-      <span>Locations are optional: a service company can operate without premises or deposit. Selling and Store capabilities are independent. The records on this screen are DEMO only.</span>
+      <span>Locations are optional: a service company can operate without premises or deposit. Selling and Store capabilities are independent. The records on this screen are only.</span>
     </div>
 
     {error && <p className="form-message error locations-notice" role="alert">{error}</p>}
@@ -166,7 +166,7 @@ export function LocationsPage({ business, locations }: { business: DemoBusiness;
           </label>
         </div>
         <label className="form-field"><span>Address or reference (optional)</span>
-          <input maxLength={160} autoComplete="off" value={draft.address} onChange={(event) => setDraft((x) => ({ ...x, address: event.target.value }))} placeholder="E.g.: Av. Siemviva 123, City (DEMO data)" />
+          <input maxLength={160} autoComplete="off" value={draft.address} onChange={(event) => setDraft((x) => ({ ...x, address: event.target.value }))} placeholder="E.g.: Av. Siemviva 123, City (Workspace data)" />
         </label>
         <div className="location-map-form">
           <label className="form-field"><span>Google Maps Link (optional)</span>
@@ -185,7 +185,7 @@ export function LocationsPage({ business, locations }: { business: DemoBusiness;
         <p className="form-hint">A location can have both or none of these capabilities. No stock or box is created automatically.</p>
         <div className="form-actions">
           <button type="button" className="button button-secondary" onClick={cancel} disabled={busy}>Cancel</button>
-          <button type="submit" className="button button-primary" disabled={busy}>{busy ? 'Guardando…' : editingLocation ? 'Save changes' : 'Create DEMO Location'}</button>
+          <button type="submit" className="button button-primary" disabled={busy}>{busy ? 'Guardando…' : editingLocation ? 'Save changes' : "Create Location"}</button>
         </div>
       </form>
     </section>}
@@ -238,12 +238,12 @@ export function LocationsPage({ business, locations }: { business: DemoBusiness;
         </div>
         {pendingStatusId === location.id && <div className="location-confirm">
           <p>{location.status === 'ACTIVA'
-            ? 'Pause this location? It will not be removed. In this DEMO there are no stock or box operations yet to review.'
+            ? "Pause this location? It will not be removed. in this workspace there are no stock or box operations yet to review."
             : 'Reactivate this location to continue using it?'}</p>
           {location.isPrimary && <p>Attention: it will no longer be the main location.</p>}
           <div>
             <button type="button" className="button button-secondary" onClick={() => setPendingStatusId(null)} disabled={busy}>Cancel</button>
-            <button type="button" className="button button-primary" onClick={() => changeStatus(location)} disabled={busy}>{busy ? 'Procesando…' : 'Confirm'}</button>
+            <button type="button" className="button button-primary" onClick={() => changeStatus(location)} disabled={busy}>{busy ? 'Processing…' : 'Confirm'}</button>
           </div>
         </div>}
       </article>)}

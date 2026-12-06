@@ -1,3 +1,4 @@
+import { recordReference } from '../../app/businessPaths.ts'
 import { useState } from 'react'
 import { Icon } from '../../app/Icon'
 import { demoGateway } from '../../data/demo/demoStore'
@@ -32,9 +33,9 @@ export function QrDemoPanel({ intent, business, onApproved, onCanceled, onClose 
     } finally { setBusy(false) }
   }
 
-  return <section className="form-panel qr-demo-panel" aria-label="Demonstration QR collection intent">
+  return <section className="form-panel qr-demo-panel" aria-label="local QR collection intent">
     <div className="business-section-heading">
-      <div><Icon name="credit" size={22}/><h2>Demo QR payment</h2></div>
+      <div><Icon name="credit" size={22}/><h2>QR payment</h2></div>
       <button type="button" className="button button-secondary" onClick={onClose}><Icon name="close" size={16}/> Close detail</button>
     </div>
     <div className="qr-demo-content">
@@ -43,7 +44,7 @@ export function QrDemoPanel({ intent, business, onApproved, onCanceled, onClose 
           <rect width="29" height="29" fill="#ffffff"/>
           {cells.map(cell => <rect key={cell.x + '-' + cell.y} x={cell.x} y={cell.y} width="1" height="1" fill="#163b6d"/>)}
         </svg>
-        <strong>DEMO ILLUSTRATION</strong>
+        <strong>ILLUSTRATION</strong>
         <small>Not Scannable · No Transfer of Money</small>
       </div>
       <div className="qr-demo-info">
@@ -52,19 +53,19 @@ export function QrDemoPanel({ intent, business, onApproved, onCanceled, onClose 
         <p>Company: <strong>{business.name}</strong></p>
         <p>Method: <strong>Mercado Pago (recorded only)</strong></p>
         <p>Items or services: <strong>{intent.input.lines.length}</strong></p>
-        <p>Internal reference: <code>{intent.id}</code></p>
+        <p>Internal reference: <code>{recordReference(intent.id)}</code></p>
         <div className="informational-note">
           <Icon name="shield" size={18}/>
-          <span><strong>Only local simulation.</strong> This sample QR cannot accept payments. Pending requests leave sales and stock unchanged. Simulated approval records a demo sale.</span>
+          <span><strong>Only local simulation.</strong> This sample QR cannot accept payments. Pending requests leave sales and stock unchanged. Simulated approval records a sale.</span>
         </div>
         {error && <p className="form-message error" role="alert">{error}</p>}
         {intent.status === 'PENDIENTE' && <div className="form-actions qr-demo-actions">
           <button type="button" className="button button-secondary" disabled={busy} onClick={() => void act('cancel')}>Cancel Intent</button>
           <button type="button" className="button button-primary" disabled={busy} onClick={() => void act('approve')}>
-            <Icon name="shield" size={16}/>{busy ? 'Procesando…' : 'Simulate approval (no actual charge)'}
+            <Icon name="shield" size={16}/>{busy ? 'Processing…' : 'Simulate approval (no actual charge)'}
           </button>
         </div>}
-        {intent.status === 'SIMULADO_APROBADO' && <p className="cash-form-hint linked"><Icon name="receipt" size={17}/> A single DEMO sale was registered. It can be consulted in the sales history.</p>}
+        {intent.status === 'SIMULADO_APROBADO' && <p className="cash-form-hint linked"><Icon name="receipt" size={17}/> A single sale was registered. It can be consulted in the sales history.</p>}
         {intent.status === 'CANCELADO' && <p className="cash-form-hint unlinked"><Icon name="clock" size={17}/> Intention cancelled. No sales were generated; to try again create a new QR.</p>}
       </div>
     </div>

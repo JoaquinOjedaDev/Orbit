@@ -103,7 +103,7 @@ export function normalizeExpense(input: ExpenseInput): ExpenseInput {
   const financialAccountId = input.financialAccountId ?? null
   if (financialAccountId !== null && (typeof financialAccountId !== 'string' ||
       !/^demo-financial-account-[a-f0-9-]{36}$/.test(financialAccountId))) {
-    throw new Error('The source account must be a valid DEMO card.')
+    throw new Error("The source account must be a valid card.")
   }
   return {
     paidOn: input.paidOn, locationId: input.locationId,

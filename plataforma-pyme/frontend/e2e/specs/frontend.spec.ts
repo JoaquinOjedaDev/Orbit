@@ -5,13 +5,13 @@ test('personal navigation, sample businesses, and unavailable companies', async 
   await expect(page.getByRole('heading', { name: 'Welcome to your workspace' })).toBeVisible()
 
   await page.goto('/b/walos-demo/inicio')
-  await expect(page.locator('.business-hero h2')).toHaveText('Harbor Coffee')
+  await expect(page.locator('.business-hero h2')).toHaveText('Harbor & Finch Coffee')
 
   await page.goto('/b/comercio-demo/inicio')
-  await expect(page.locator('.business-hero h2')).toHaveText('Northside Goods')
+  await expect(page.locator('.business-hero h2')).toHaveText('Northline Outfitters')
 
   await page.goto('/b/servicios-demo/inicio')
-  await expect(page.locator('.business-hero h2')).toHaveText('Bright Studio')
+  await expect(page.locator('.business-hero h2')).toHaveText('Juniper & Ink')
 
   await page.goto('/b/walos-demo/analisis')
   await expect(page.getByRole('heading', { name: 'We\'re preparing this section.' })).toBeVisible()
@@ -43,12 +43,16 @@ test('Escape closes the drawer, restores focus, and pages fit the viewport', asy
 test('company isolation and QR persistence, cancellation, and single approval with sample data', async ({ page }) => {
   const service = 'E2E sample service'
   const newQrRows = () => page.locator('.qr-demo-entry').filter({ hasText: /1,500\.00/ })
+  await page.goto('/b/walos-demo/ventas')
+  const salesTotal = () => page.locator('.sales-kpis > div').first().locator('strong')
+  const baselineSales = Number(await salesTotal().textContent())
+  const baselineQr = await page.locator('.qr-demo-entry').count()
   await page.goto('/b/walos-demo/catalogo')
   await page.getByRole('button', { name: 'Add article or service' }).click()
   await page.getByLabel('Name of article or service *').fill(service)
   await page.getByLabel('Type *').selectOption('SERVICIO')
   await page.getByLabel('List price (ARS, optional)').fill('1500,00')
-  await page.getByRole('button', { name: 'Add to DEMO Catalogue' }).click()
+  await page.getByRole('button', { name: 'Add to Catalogue' }).click()
   await expect(page.getByText(service, { exact: true })).toBeVisible()
 
   await page.goto('/b/comercio-demo/catalogo')
@@ -60,32 +64,32 @@ test('company isolation and QR persistence, cancellation, and single approval wi
     await page.getByLabel('Item or service 1').selectOption({ label: service + ' · Service' })
     await page.locator('.sales-payment-row').first().locator('select').first().selectOption('MERCADO_PAGO_DECLARADO')
     await page.getByLabel('Amount applied ARS').fill('1500')
-    await page.getByRole('button', { name: 'Generate QR DEMO' }).click()
-    await expect(page.getByRole('region', { name: 'Demonstration QR collection intent' })).toContainText('Outstanding (no charge)')
+    await page.getByRole('button', { name: 'Generate QR' }).click()
+    await expect(page.getByRole('region', { name: 'local QR collection intent' })).toContainText('Outstanding (no charge)')
   }
 
   await createQr()
-  await expect(page.getByRole('heading', { name: 'DEMO sales check' })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Sales receipt' })).toHaveCount(0)
 
   // The new request survives reload and stays isolated from the other company's sample requests.
   await page.reload()
-  await newQrRows().getByRole('button', { name: 'See QR DEMO' }).click()
-  await expect(page.getByRole('region', { name: 'Demonstration QR collection intent' })).toContainText('Outstanding (no charge)')
+  await newQrRows().getByRole('button', { name: 'See QR' }).click()
+  await expect(page.getByRole('region', { name: 'local QR collection intent' })).toContainText('Outstanding (no charge)')
   await page.goto('/b/comercio-demo/ventas')
-  await expect(page.getByRole('heading', { name: 'Demo QR payments' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'QR payments' })).toBeVisible()
   await expect(newQrRows()).toHaveCount(0)
 
   await page.goto('/b/walos-demo/ventas')
-  await newQrRows().getByRole('button', { name: 'See QR DEMO' }).click()
+  await newQrRows().getByRole('button', { name: 'See QR' }).click()
   await page.getByRole('button', { name: 'Cancel Intent' }).click()
-  await expect(page.getByRole('region', { name: 'Demonstration QR collection intent' })).toContainText('Canceled')
-  await expect(page.locator('.sales-list-row')).toHaveCount(3)
+  await expect(page.getByRole('region', { name: 'local QR collection intent' })).toContainText('Canceled')
+  await expect(salesTotal()).toHaveText(String(baselineSales))
 
   await createQr()
   await page.getByRole('button', { name: 'Simulate approval (no actual charge)' }).click()
-  await expect(page.getByRole('heading', { name: 'DEMO sales check' })).toBeVisible()
-  await expect(page.locator('.sales-list-row')).toHaveCount(4)
+  await expect(page.getByRole('heading', { name: 'Sales receipt' })).toBeVisible()
+  await expect(salesTotal()).toHaveText(String(baselineSales + 1))
   await page.reload()
-  await expect(page.locator('.sales-list-row')).toHaveCount(4)
-  await expect(page.locator('.qr-demo-entry')).toHaveCount(5)
+  await expect(salesTotal()).toHaveText(String(baselineSales + 1))
+  await expect(page.locator('.qr-demo-entry')).toHaveCount(baselineQr + 2)
 })

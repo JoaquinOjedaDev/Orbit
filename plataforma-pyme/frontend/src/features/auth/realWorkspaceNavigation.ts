@@ -50,7 +50,7 @@ export function realWorkspaceBusinessId(path: string): string | null {
 
 export function realWorkspaceTitle(path: string): string {
   if (/^\/real\/empresas\/[^/]+\/qr-cobros\/[^/]+$/.test(path) && realWorkspaceBusinessId(path))
-    return 'Demo QR payment'
+    return "QR payment"
   if (path === '/real/perfil') return 'My profile'
   if (path === '/real/invitaciones/aceptar') return 'Enter invitation code'
   if (path === '/real/empresas/nueva') return 'Create company'

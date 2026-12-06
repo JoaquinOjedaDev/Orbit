@@ -1,5 +1,7 @@
 export type IconName = 'home' | 'building' | 'pin' | 'users' | 'package' | 'boxes' | 'truck' | 'shopping' | 'wallet' | 'book' | 'chart' | 'clock' | 'credit' | 'user' | 'plus' | 'menu' | 'chevron' | 'arrow' | 'shield' | 'close' | 'search' | 'receipt' | 'briefcase' | 'panel' | 'panel-hide' | 'arrow-left'
 
+import { businessSlug } from './businessPaths.ts'
+
 export type NavigationItem = {
   id: string
   label: string
@@ -15,7 +17,7 @@ export const navigationItems: NavigationItem[] = [
   { id: 'empresa', label: 'Company details', segment: 'empresa', icon: 'building', group: 'Administration', description: 'Business information and settings.', phase: 'E1-B' },
   { id: 'ubicaciones', label: 'Locations', segment: 'ubicaciones', icon: 'pin', group: 'Administration', description: 'Branches and other operating locations.', phase: 'E1-B' },
   { id: 'equipo', label: 'Team', segment: 'equipo', icon: 'users', group: 'Administration', description: 'Collaborators, roles and invitations.', phase: 'E1-B' },
-  { id: 'cuentas', label: 'Accounts and payment methods', segment: 'cuentas', icon: 'credit', group: 'Administration', description: 'Bank accounts and reference wallets by company (DEMO).', phase: 'E1-C' },
+  { id: 'cuentas', label: 'Accounts and payment methods', segment: 'cuentas', icon: 'credit', group: 'Administration', description: 'Bank accounts and reference wallets by company.', phase: 'E1-C' },
   { id: 'catalogo', label: 'Catalog', segment: 'catalogo', icon: 'package', group: 'Operations', description: 'Business goods and services.', phase: 'E1-B' },
   { id: 'inventario', label: 'Inventory', segment: 'inventario', icon: 'boxes', group: 'Operations', description: 'Stock by location and item.', phase: 'E1-B' },
   { id: 'movimientos', label: 'Stock movements', segment: 'movimientos', icon: 'truck', group: 'Operations', description: 'Track stock transfers and adjustments.', phase: 'E1-B' },
@@ -33,7 +35,7 @@ export const navigationItems: NavigationItem[] = [
 export const navigationGroups: NavigationItem['group'][] = ['Main', 'Operations', 'Administration', 'More tools']
 
 export function businessHref(businessId: string, segment: string) {
-  return '/b/' + encodeURIComponent(businessId) + '/' + segment
+  return '/b/' + encodeURIComponent(businessSlug(businessId)) + '/' + segment
 }
 
 export type { DemoBusiness } from '../data/demo/demoStore'

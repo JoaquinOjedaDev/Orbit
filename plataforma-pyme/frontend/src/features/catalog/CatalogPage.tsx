@@ -116,10 +116,10 @@ export function CatalogPage({
       const input = toInput(draft)
       if (editingId === 'new') {
         await demoGateway.createCatalogItem(business.id, input)
-        setNotice('Article or DEMO service created for "' + business.name + '». No stock was generated.')
+        setNotice("Article or service created for \"" + business.name + '». No stock was generated.')
       } else {
         await demoGateway.updateCatalogItem(business.id, editingId, input)
-        setNotice('Updated DEMO statement. No inventory quantities were changed.')
+        setNotice("Updated statement. No inventory quantities were changed.")
       }
       setEditingId(null)
       setStatusFilter('TODOS')
@@ -141,7 +141,7 @@ export function CatalogPage({
       setConfirmationId(null)
       setNotice(status === 'INACTIVO'
         ? 'Inactivated article. The file is preserved and appears with the Inactive filter.'
-        : 'Article reactivated in the DEMO catalogue.')
+        : "Article reactivated in the workspace catalogue.")
       setStatusFilter('TODOS')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not update status.')
@@ -157,7 +157,7 @@ export function CatalogPage({
 
   return <>
     <div className="page-heading">
-      <div><p className="eyebrow">OPERATIONS · DEMO COMPANY</p><h1>Product and service catalog</h1><p>Products, inputs and services from "{business.name}».</p></div>
+      <div><p className="eyebrow">OPERATIONS · company</p><h1>Product and service catalog</h1><p>Products, inputs and services from "{business.name}».</p></div>
       <button type="button" className="button button-primary" onClick={editingId === null ? startCreate : cancelEdit} disabled={busy}>
         <Icon name={editingId === null ? 'plus' : 'close'} size={18}/>
         {editingId === null ? 'Add article or service' : 'Close form'}
@@ -172,9 +172,9 @@ export function CatalogPage({
 
     <div className="informational-note catalog-info-note"><Icon name="shield" size={19}/><span>
       The tokens are unique to this company. <strong>service has no physical stock</strong>.
-      Registrar un producto o insumo tampoco crea stock: las existencias se actualizan desde Compras, Inventario y Ventas.
-      Demo prices are shown in Argentine pesos (ARS).
-    </span></div>
+ Adding a product or material does not create stock. Stock is updated through purchases, inventory and sales.
+ prices are shown in Argentine pesos (ARS).
+ </span></div>
 
     {error && <p className="form-message error catalog-feedback" role="alert">{error}</p>}
     {notice && <p className="form-message success catalog-feedback" role="status">{notice}</p>}
@@ -227,12 +227,12 @@ export function CatalogPage({
         </label>
         <label className="form-field"><span>Internal comments (optional)</span>
           <textarea rows={3} maxLength={600} value={draft.observations} onChange={(e) => setDraft((x) => ({ ...x, observations: e.target.value }))} placeholder="Internal indications, care and reminders of the team."/>
-          <small>They are stored in this local DEMO; there is still no permission to read from a server.</small>
+          <small>Notes are stored in this browser.</small>
         </label>
         <p className="form-hint">The SKU is unique within each company, but can be repeated in different businesses. Packages, boxes or kilos are not automatically converted to other units. No price means "To quote".</p>
         <div className="form-actions">
           <button type="button" className="button button-secondary" onClick={cancelEdit} disabled={busy}>Cancel</button>
-          <button type="submit" className="button button-primary" disabled={busy}>{busy ? 'Saving…' : currentlyEditing ? 'Save changes' : 'Add to DEMO Catalogue'}</button>
+          <button type="submit" className="button button-primary" disabled={busy}>{busy ? 'Saving…' : currentlyEditing ? 'Save changes' : "Add to Catalogue"}</button>
         </div>
       </form>
     </section>}
@@ -294,7 +294,7 @@ export function CatalogPage({
           {confirmationId === item.id && <section className="catalog-confirm">
             <p>Do you want to {item.status === 'ACTIVO' ? 'deactivate' : 'reactivate'} Does not delete your registration or change stocks.</p>
             <div><button className="button button-secondary" type="button" onClick={() => setConfirmationId(null)} disabled={busy}>Cancel</button>
-              <button className="button button-primary" type="button" onClick={() => toggleStatus(item)} disabled={busy}>{busy ? 'Procesando…' : 'Confirm'}</button></div>
+              <button className="button button-primary" type="button" onClick={() => toggleStatus(item)} disabled={busy}>{busy ? 'Processing…' : 'Confirm'}</button></div>
           </section>}
         </article>)}
       </div>

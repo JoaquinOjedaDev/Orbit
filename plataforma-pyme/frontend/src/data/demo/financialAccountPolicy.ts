@@ -62,7 +62,7 @@ export function normalizeFinancialAccountInput(input: FinancialAccountInput): Fi
     throw new Error('Select the declared means of collection.')
   }
   if (input.kind === 'BANCARIA' && input.channel !== 'TRANSFERENCIA') {
-    throw new Error('A DEMO bank account uses Transfer as a channel. For wallets, Choose Digital wallet.')
+    throw new Error("A bank account uses Transfer as a channel. For wallets, Choose Digital wallet.")
   }
   const label = safeText(input.label, 'Account identifier name', 80, 2)
   const institution = safeText(input.institution, 'Bank or wallet', 80, 2)
@@ -99,7 +99,7 @@ export function financialAccountShareText(account: Pick<DemoFinancialAccount,
     account.holder ? 'Account holder: ' + account.holder : '',
     account.alias ? 'Alias: ' + account.alias : '',
     account.identifier ? (account.kind === 'BANCARIA' ? 'CBU: ' : 'CVU: ') + account.identifier : '',
-    'DEMO account data: Check the data before sharing.',
+    "account data: Check the data before sharing.",
   ]
   return lines.filter(Boolean).join('\n')
 }

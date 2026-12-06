@@ -1,3 +1,4 @@
+import { recordReference } from '../../app/businessPaths.ts'
 import { englishLabel } from '../../app/labels.ts'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
@@ -251,7 +252,7 @@ export function RealAuthApp() {
         />
       : <header className="real-auth-header">
       <div className="real-auth-brand"><span className="real-auth-logo" aria-hidden="true">▦</span><div><strong>Orbit</strong><small>Connected workspace</small></div></div>
-      <div className="real-auth-header-actions"><span className="real-auth-badge">REAL · Identity</span><a href="/inicio">Enter DEMO</a></div>
+      <div className="real-auth-header-actions"><span className="real-auth-badge">REAL · Identity</span><a href="/inicio">Enter </a></div>
     </header>}
     <main className={'real-auth-main' + (showBusinesses || showOperations ? ' real-business-main' : '')}>
       {showOperations && session
@@ -337,7 +338,7 @@ export function RealAuthApp() {
           <RealPhotoManager token={session.token} owner={{kind:'PROFILE'}} title="Profile Photo" canManage onUnauthorized={onBusinessAuthLost} onChanged={()=>setPhotoRevision(n=>n+1)}/>
           <details className="e3-technical-details">
             <summary>Technical account information</summary>
-            <p>User ID: <code>{session.user.id}</code></p>
+            <p>User ID: <code>{recordReference(session.user.id)}</code></p>
             <p>For security reasons, the session is only held while it is open. After updating with F5, you must log in again.</p>
           </details>
           <div className="real-auth-actions">
@@ -359,7 +360,7 @@ export function RealAuthApp() {
           <button type="button" className="real-auth-link" onClick={() => go('/real/login')}>I already have an account.</button>
         </> : showLogin ? <>
           <h1>Log in real</h1>
-          <p>Log in with a FastAPI registered user. This access does not use DEMO accounts or data.</p>
+          <p>Log in with a FastAPI registered user. This access does not use accounts or data.</p>
           {path === '/real/perfil' && <p className="real-auth-note">The session is only stored in memory: after reloading the page you need to re-enter.</p>}
           <form className="real-auth-form" onSubmit={(event) => void onLogin(event)}>
             <label>Email<input required type="email" autoComplete="username" value={loginInput.email} onChange={(e) => setLoginInput((old) => ({ ...old, email: e.target.value }))}/></label>

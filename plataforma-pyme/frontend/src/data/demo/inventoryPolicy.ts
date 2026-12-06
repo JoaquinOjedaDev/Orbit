@@ -173,13 +173,13 @@ export function inventoryOperationMovements(operation: InventoryOperation): Inve
       catalogItemId: line.catalogItemId, itemNameSnapshot: line.itemNameSnapshot,
       unit: line.unit, locationId: operation.locationId, deltaMilli: line.deltaMilli,
       type: 'AJUSTE_CONTEO' as const, createdAt: operation.createdAt,
-      reason: operation.reason, reference: 'Stock Control DEMO',
+      reason: operation.reason, reference: "Stock Control ",
     }))
   const common = {
     operationId: operation.id, businessId: operation.businessId,
     catalogItemId: operation.catalogItemId, itemNameSnapshot: operation.itemNameSnapshot,
     unit: operation.unit, createdAt: operation.createdAt, reason: operation.reason,
-    reference: operation.kind === 'TRANSFER' ? 'Demo transfer' : 'DEMO physical count',
+    reference: operation.kind === 'TRANSFER' ? "transfer" : "physical count",
   }
   if (operation.kind === 'TRANSFER') return [
     { ...common, id: operation.id + ':out', locationId: operation.sourceLocationId,

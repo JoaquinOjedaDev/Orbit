@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { recordReference } from '../../app/businessPaths.ts'
 import type { FormEvent } from 'react'
 import { Icon } from '../../app/Icon'
 import { demoGateway } from '../../data/demo/demoStore'
@@ -49,7 +50,7 @@ export function CashSessionsPage({ business, locations, sessions, sales, expense
       if (value === null) throw new Error('Enter an initial background in pesos. You can use 0.')
       const session = await demoGateway.openCashSession(business.id, scope || null, value, openId)
       setOpenId('demo-cash-open-' + crypto.randomUUID())
-      setNotice('Open DEMO Day for ' + scopeLabel(session.locationId) + '. New cash sales and expenses will be linked to this cash session.')
+      setNotice("Open Day for " + scopeLabel(session.locationId) + '. New cash sales and expenses will be linked to this cash session.')
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Could not open the box.')
     } finally { setBusy(false) }
@@ -64,7 +65,7 @@ export function CashSessionsPage({ business, locations, sessions, sales, expense
       const closed = await demoGateway.closeCashSession(business.id, closing.id, {
         countedCashCents: value, notes: closeNotes,
       }, closeId)
-      setNotice('DEMO closure saved with immutable snapshot: ' + scopeLabel(closed.locationId) + '.')
+      setNotice("closure saved with immutable snapshot: " + scopeLabel(closed.locationId) + '.')
       setToCloseId(null); setDetailId(closed.id); setCountedAmount(''); setCloseNotes('')
       setCloseId('demo-cash-close-' + crypto.randomUUID())
     } catch (caught) {
@@ -74,7 +75,7 @@ export function CashSessionsPage({ business, locations, sessions, sales, expense
 
   return <>
     <div className="page-heading"><div>
-      <p className="eyebrow">BOX · DEMO COMPANY</p><h1>Cash sessions</h1>
+      <p className="eyebrow">BOX · company</p><h1>Cash sessions</h1>
       <p>Control the cash of the days of {business.name}, by location and with obligatory cash count.</p>
     </div></div>
     <section className="sales-kpis">
@@ -82,7 +83,7 @@ export function CashSessionsPage({ business, locations, sessions, sales, expense
       <div><span className="feature-icon blue"><Icon name="receipt"/></span><small>Saved closures</small><strong>{closedSessions.length}</strong></div>
       <div><span className="feature-icon violet"><Icon name="building"/></span><small>Locations enabled to sell</small><strong>{eligibleLocations.length}</strong></div>
     </section>
-    <div className="informational-note"><Icon name="shield" size={18}/><span><strong>DEMO physical box.</strong>
+    <div className="informational-note"><Icon name="shield" size={18}/><span><strong>physical box.</strong>
       Only cash sales payments and cash expenses recorded while this day was open are included. Pre-opening sales, unpaid purchases and digital media are not cash cash. Closings do not move inventory or bank balances.
     </span></div>
     {notice && <p className="form-message success" role="status">{notice}</p>}
@@ -108,7 +109,7 @@ export function CashSessionsPage({ business, locations, sessions, sales, expense
             : 'The opening records the initial physical background. Digital media is independent.'}
         </p>
         <div className="form-actions"><button type="submit" disabled={busy || Boolean(openAtSelected)} className="button button-primary">
-          <Icon name="plus" size={17}/>{busy ? 'Guardando…' : 'Open DEMO Box'}
+          <Icon name="plus" size={17}/>{busy ? 'Guardando…' : "Open Box"}
         </button></div>
       </form>
     </section>
@@ -140,7 +141,7 @@ export function CashSessionsPage({ business, locations, sessions, sales, expense
 
     {closing && <section className="form-panel cash-close-panel" aria-label="Cash count and closing of the day">
       <div className="business-section-heading">
-        <div><Icon name="wallet" size={21}/><h2>Arqueo · {scopeLabel(closing.locationId)}</h2></div>
+        <div><Icon name="wallet" size={21}/><h2>Cash count · {scopeLabel(closing.locationId)}</h2></div>
         <button type="button" className="button button-secondary" onClick={() => { setToCloseId(null); setError('') }}>
           <Icon name="close" size={16}/> Cancel Cash count
         </button>
@@ -170,14 +171,14 @@ export function CashSessionsPage({ business, locations, sessions, sales, expense
             const difference = cents - totals(closing).expectedCashCents
             return <p className={'cash-form-hint ' + (difference === 0 ? 'linked' : 'unlinked')}>
               <Icon name="receipt" size={17}/>
-              Estimated variance: {moneyDisplay(difference)}. {difference === 0 ? 'Arqueo coincidente.' : 'If you make a difference, explain the reason.'}
+              Estimated variance: {moneyDisplay(difference)}. {difference === 0 ? 'Cash count matches.' : 'Explain any difference before closing.'}
             </p>
           } catch {
             return <p className="cash-form-hint unlinked">Check the amount counted: do not use thousands separators.</p>
           }
         })()}
         <div className="form-actions"><button type="submit" className="button button-primary" disabled={busy}>
-          <Icon name="shield" size={17}/>{busy ? 'Cerrando…' : 'Confirm closing and saving DEMO cash count'}
+          <Icon name="shield" size={17}/>{busy ? 'Cerrando…' : "Confirm closing and saving cash count"}
         </button></div>
       </form>
     </section>}
@@ -190,7 +191,7 @@ export function CashSessionsPage({ business, locations, sessions, sales, expense
         return <div className="cash-entry" key={session.id}>
           <span className="feature-icon blue"><Icon name="shield"/></span>
           <div><strong>{scopeLabel(session.locationId)}</strong>
-            <small>{new Date(closed.closedAt).toLocaleString('en-GB')} · CERRADA · {closed.saleIds.length} ventas · {closed.expenseIds.length} cash costs</small>
+            <small>{new Date(closed.closedAt).toLocaleString('en-GB')} · CERRADA · {closed.saleIds.length} sales · {closed.expenseIds.length} cash costs</small>
             <small>Difference of cash count: {moneyDisplay(closed.differenceCents)}</small>
           </div>
           <strong>{moneyDisplay(closed.expectedCashCents)}</strong>
@@ -204,23 +205,23 @@ export function CashSessionsPage({ business, locations, sessions, sales, expense
         <div><Icon name="shield" size={21}/><h2>Saved closure · {scopeLabel(selectedDetail.locationId)}</h2></div>
         <button className="button button-secondary" type="button" onClick={() => setDetailId(null)}><Icon name="close" size={16}/> Close detail</button>
       </div>
-      <p className="cash-quiet">Unchangeable snapshot of the {new Date(selectedDetail.closeSnapshot.closedAt).toLocaleString('en-GB')} · Responsible: DEMO User</p>
+      <p className="cash-quiet">Saved cash count · {new Date(selectedDetail.closeSnapshot.closedAt).toLocaleString('en-GB')}</p>
       <div className="cash-close-preview">
         <div><small>Initial Fund</small><strong>{moneyDisplay(selectedDetail.closeSnapshot.openingCashCents)}</strong></div>
         <div><small>Cash sales</small><strong>{moneyDisplay(selectedDetail.closeSnapshot.cashSalesCents)}</strong></div>
         <div><small>Cash expenses</small><strong>{moneyDisplay(selectedDetail.closeSnapshot.cashExpensesCents)}</strong></div>
         <div><small>Expected cash</small><strong>{moneyDisplay(selectedDetail.closeSnapshot.expectedCashCents)}</strong></div>
         <div><small>Cash counted</small><strong>{moneyDisplay(selectedDetail.closeSnapshot.countedCashCents)}</strong></div>
-        <div><small>Diferencia</small><strong>{moneyDisplay(selectedDetail.closeSnapshot.differenceCents)}</strong></div>
+        <div><small>Difference</small><strong>{moneyDisplay(selectedDetail.closeSnapshot.differenceCents)}</strong></div>
       </div>
-      <p>Observaciones: {selectedDetail.closeSnapshot.notes || 'No informed difference.'}</p>
-      <details className="cash-detail-refs"><summary>Operations included in the tonnage</summary>
-        <strong>Ventas: {selectedDetail.closeSnapshot.saleIds.length}</strong>
-        <div>{selectedDetail.closeSnapshot.saleIds.length ? selectedDetail.closeSnapshot.saleIds.map(id => <code key={id}>{id} </code>) : 'No cash sales'}</div>
-        <strong>Gastos: {selectedDetail.closeSnapshot.expenseIds.length}</strong>
-        <div>{selectedDetail.closeSnapshot.expenseIds.length ? selectedDetail.closeSnapshot.expenseIds.map(id => <code key={id}>{id} </code>) : 'No cash charges'}</div>
+      <p>Notes: {selectedDetail.closeSnapshot.notes || 'No difference reported.'}</p>
+      <details className="cash-detail-refs"><summary>Transactions included in this cash count</summary>
+        <strong>Sales: {selectedDetail.closeSnapshot.saleIds.length}</strong>
+        <div>{selectedDetail.closeSnapshot.saleIds.length ? selectedDetail.closeSnapshot.saleIds.map(id => <code key={id}>{recordReference(id)} </code>) : 'No cash sales'}</div>
+        <strong>Expenses: {selectedDetail.closeSnapshot.expenseIds.length}</strong>
+        <div>{selectedDetail.closeSnapshot.expenseIds.length ? selectedDetail.closeSnapshot.expenseIds.map(id => <code key={id}>{recordReference(id)} </code>) : 'No cash expenses'}</div>
       </details>
-      <div className="informational-note"><Icon name="shield" size={18}/><span>This closure cannot be reopened or edited from DEMO. It does not involve deposits or transfers to bank accounts.</span></div>
+      <div className="informational-note"><Icon name="shield" size={18}/><span>This closure cannot be reopened or edited from this workspace. It does not involve deposits or transfers to bank accounts.</span></div>
     </section>}
   </>
 }

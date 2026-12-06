@@ -153,7 +153,7 @@ export function PurchaseForm({
           <label className="form-field"><span>Number of vouchers or reference (optional)</span>
             <input maxLength={70} value={draft.reference} onChange={(e) => setDraft((d) => ({ ...d, reference: e.target.value }))} placeholder="Ej.: FACT-A-001 / ticket"/>
           </label>
-          <label className="form-field"><span>Moneda</span><input readOnly value="ARS · Pesos argentinos (DEMO)"/></label>
+          <label className="form-field"><span>Moneda</span><input readOnly value="ARS · Pesos argentinos "/></label>
         </div>
       </section>
 
@@ -237,7 +237,7 @@ export function PurchaseForm({
       <div className="form-actions">
         <button type="button" className="button button-secondary" disabled={saving} onClick={onCancel}>Cancel</button>
         <button type="submit" className="button button-primary" disabled={saving}>
-          <Icon name="receipt" size={17}/> {saving ? 'Guardando…' : containsPhysicalGoods ? 'Save purchase and choose location' : 'Register purchase DEMO'}
+          <Icon name="receipt" size={17}/> {saving ? 'Guardando…' : containsPhysicalGoods ? 'Save purchase and choose location' : "Register purchase "}
         </button>
       </div>
     </form>

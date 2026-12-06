@@ -42,7 +42,7 @@ export function FinancialAccountsPage({ business, accounts }: {
     if (!editingId) return
     if (editingId === 'nueva') {
       const created = await demoGateway.createFinancialAccount(business.id, input)
-      setNotice('DEMO account \'' + created.label + '» registered for ' + business.name + '. No real bank account was connected.')
+      setNotice("account '" + created.label + '» registered for ' + business.name + '. No real bank account was connected.')
     } else {
       await demoGateway.updateFinancialAccount(business.id, editingId, input)
       setNotice('Updated reference data. No previous sales, expenses or archeoies were altered.')
@@ -58,7 +58,7 @@ export function FinancialAccountsPage({ business, accounts }: {
       await demoGateway.setFinancialAccountStatus(business.id, account.id, next)
       setNotice(next === 'INACTIVA'
         ? 'Account disabled only on the platform: no longer appears for new payments or collections. Previous records remain, and the external bank is not modified.'
-        : 'Reactivated account. Your data is still only DEMO reference.')
+        : "Reactivated account. Your data is still only Reference.")
       setConfirmId(null)
       setStatusFilter('TODAS')
     } catch (caught) {
@@ -79,7 +79,7 @@ export function FinancialAccountsPage({ business, accounts }: {
     setError(''); setNotice('')
     try {
       await navigator.clipboard.writeText(financialAccountShareText(account))
-      setNotice('DEMO data copied to the clipboard. Check them before sharing.')
+      setNotice("Workspace data copied to the clipboard. Check them before sharing.")
     } catch {
       setError('Could not be copied automatically. Try from localhost in a browser with clipboard permissions.')
     }
@@ -87,7 +87,7 @@ export function FinancialAccountsPage({ business, accounts }: {
 
   return <>
     <div className="page-heading">
-      <div><p className="eyebrow">ADMINISTRATION · DEMO COMPANY</p>
+      <div><p className="eyebrow">ADMINISTRATION · company</p>
         <h1>Accounts and means of payment</h1>
         <p>Organises bank accounts and reference wallets for «{business.name}».</p>
       </div>
@@ -162,8 +162,8 @@ export function FinancialAccountsPage({ business, accounts }: {
           {account.status === 'INACTIVA' && <p className="financial-warning">Inactive reference: not used for new collections.</p>}
           <div className="financial-card-actions">
             <button type="button" className="button button-secondary" onClick={() => void copy(account)}>
-              <Icon name="receipt" size={16}/> Copy DEMO data
-            </button>
+              <Icon name="receipt" size={16}/> Copy Workspace data
+ </button>
             {account.status === 'ACTIVA' && <>
               <button type="button" className="button button-secondary" onClick={() => showForm(account.id)}>
                 Edit</button>
@@ -178,7 +178,7 @@ export function FinancialAccountsPage({ business, accounts }: {
           {confirmId === account.id && <div className="financial-confirm" role="group" aria-label="Confirm Status Change">
             <p>{account.status === 'ACTIVA'
               ? 'Deactivate this account? Your file will not be deleted or historical records altered.'
-              : 'Reactivate this DEMO reference account?'}</p>
+              : "Reactivate this workspace reference account?"}</p>
             <button type="button" className="button button-secondary" disabled={busy}
               onClick={() => setConfirmId(null)}>Cancel</button>
             <button type="button" className="button button-primary" disabled={busy}
@@ -187,7 +187,7 @@ export function FinancialAccountsPage({ business, accounts }: {
         </article>)}</div> :
         <div className="sales-empty"><Icon name="credit" size={31}/>
           <h3>{accounts.length ? 'No accounts with these filters' : 'No associated accounts yet'}</h3>
-          <p>Add a DEMO account or wallet to organize your business references.</p>
+          <p>Add an account or wallet to organize your business references.</p>
           {!accounts.length && <button type="button" className="button button-primary"
             onClick={() => showForm('nueva')}><Icon name="plus" size={17}/> Add First Account</button>}
         </div>}
@@ -226,7 +226,7 @@ function FinancialAccountForm({ account, onSave, onCancel }: {
     } finally { setBusy(false) }
   }
 
-  return <section className="form-panel financial-form" aria-label={account ? 'Edit DEMO Account' : 'Add DEMO account'}>
+  return <section className="form-panel financial-form" aria-label={account ? "Edit Account" : "Add account"}>
     <div className="business-section-heading"><div><Icon name="credit" size={21}/>
       <h2>{account ? 'Edit Reference Account' : 'Add account or wallet'}</h2></div>
       <span>No banking connection</span>
@@ -256,27 +256,27 @@ function FinancialAccountForm({ account, onSave, onCancel }: {
         </select></label>
         <label className="form-field"><span>Reference holder (optional)</span>
           <input maxLength={90} value={holder} onChange={e => setHolder(e.target.value)}
-            placeholder="Only fictitious name for DEMO"/></label>
+            placeholder="Only fictitious name for "/></label>
         <label className="form-field"><span>Fictional alias (optional)</span>
           <input maxLength={20} value={alias} onChange={e => setAlias(e.target.value)}
-            placeholder="E.g.: shop.cobros.demo" autoComplete="off"/></label>
+            placeholder="E.g.: shop.cobros." autoComplete="off"/></label>
         <label className="form-field"><span>{kind === 'BANCARIA' ? 'CBU' : 'CVU'} fictitious (optional)</span>
           <input inputMode="numeric" maxLength={22} value={identifier} autoComplete="off"
             onChange={e => setIdentifier(e.target.value)} placeholder="22 digits invented"/></label>
         <label className="form-field"><span>Moneda</span>
-          <input value="Pesos argentinos (ARS) · DEMO" disabled readOnly/></label>
+          <input value="Pesos argentinos (ARS)" disabled readOnly/></label>
       </div>
       <label className="form-field"><span>Internal comments (optional)</span>
         <textarea rows={2} maxLength={350} value={notes} onChange={e => setNotes(e.target.value)}
           placeholder="Administrative reference without passwords or private data"/></label>
       <p className="cash-form-hint"><Icon name="shield" size={17}/>
-        Enter an example alias (6 to 20 characters) or a {kind === 'BANCARIA' ? 'CBU' : 'CVU'} invented 22 digits. This DEMO validates only the format: does not confirm that there is an account or that it belongs to the company.
-      </p>
+        Enter an example alias (6 to 20 characters) or a {kind === 'BANCARIA' ? 'CBU' : 'CVU'} invented 22 digits. this workspace validates only the format: does not confirm that there is an account or that it belongs to the company.
+ </p>
       {error && <p className="form-message error" role="alert">{error}</p>}
       <div className="form-actions"><button type="button" className="button button-secondary"
         onClick={onCancel} disabled={busy}>Cancel</button>
         <button type="submit" className="button button-primary" disabled={busy}>
-          <Icon name="shield" size={17}/>{busy ? 'Guardando…' : (account ? 'Save DEMO Changes' : 'Register DEMO account')}
+          <Icon name="shield" size={17}/>{busy ? 'Guardando…' : (account ? "Save Changes" : "Register account")}
         </button>
       </div>
     </form>

@@ -116,7 +116,7 @@ export function validateSaleCommand(raw: unknown): { body: SaleCommand; totals: 
       typeof payment.method !== 'string' || !PAYMENT_METHODS.has(payment.method) ||
       !cents(payment.amount_cents, 1))
       throw new RangeError('Payment declared invalid.')
-    const reference = normalizedText(payment.reference, 120, 'Referencia')
+    const reference = normalizedText(payment.reference, 120, 'Reference')
     paid += BigInt(payment.amount_cents)
     payments.push({
       method: payment.method as SalePaymentMethod,

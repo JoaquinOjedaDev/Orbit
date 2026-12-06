@@ -63,10 +63,10 @@ export function InventoryActionForm({
         await demoGateway.transferInventory(
           business.id, item.id, sourceId, destinationId, amount, reason, requestId,
         )
-        onDone('Registered DEMO transfer. The output and input are reflected together, without altering the total between locations.')
+        onDone("Registered transfer. The output and input are reflected together, without altering the total between locations.")
       } else {
         await demoGateway.countInventory(business.id, item.id, sourceId, amount, reason, requestId)
-        onDone('Recorded DEMO count: the balance of that location was adjusted to the value counted.')
+        onDone("Recorded count: the balance of that location was adjusted to the value counted.")
       }
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Could not register movement.')
@@ -123,13 +123,13 @@ export function InventoryActionForm({
           placeholder={kind === 'TRANSFER' ? 'E.g.: Replacement of the premises from warehouse' : 'E.g.: Weekly count, difference detected on shelf'}
           onChange={(event) => setReason(event.target.value)}/>
       </label>
-      <p className="form-hint">This operation will be saved in the DEMO history. Movements are not edited or deleted; corrections are made with a new count.</p>
+      <p className="form-hint">This operation will be saved in the workspace history. Movements are not edited or deleted; corrections are made with a new count.</p>
       {error && <p className="form-message error" role="alert">{error}</p>}
       <div className="form-actions">
         <button type="button" className="button button-secondary" onClick={onCancel} disabled={busy}>Cancel</button>
         <button type="submit" className="button button-primary" disabled={busy || physical.length === 0 || allowedLocations.length < (kind === 'TRANSFER' ? 2 : 1)}>
           <Icon name="shield" size={16}/>
-          {busy ? 'Saving...' : kind === 'TRANSFER' ? 'Register Demo Transfer' : 'Save DEMO Count'}
+          {busy ? 'Saving...' : kind === 'TRANSFER' ? "Register Transfer" : "Save Count"}
         </button>
       </div>
     </form>

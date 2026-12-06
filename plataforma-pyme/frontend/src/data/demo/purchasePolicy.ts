@@ -71,7 +71,7 @@ export function lineTotalCents(quantityMilli: number, unitCostCents: number): nu
     throw new Error('Amount or cost of unit outside range.')
   }
   const cents = (BigInt(quantityMilli) * BigInt(unitCostCents) + 500n) / 1000n
-  if (cents > BigInt(MAX_CENTS)) throw new Error('Line amount exceeds the DEMO limit.')
+  if (cents > BigInt(MAX_CENTS)) throw new Error("Line amount exceeds the workspace limit.")
   return Number(cents)
 }
 

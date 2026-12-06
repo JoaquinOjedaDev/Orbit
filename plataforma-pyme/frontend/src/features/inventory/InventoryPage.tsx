@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { recordReference } from '../../app/businessPaths.ts'
 import { Icon } from '../../app/Icon'
 import type { DemoBusiness, DemoCatalogItem, DemoLocation } from '../../data/demo/demoStore'
 import type { InventoryMovement, InventoryOperation } from '../../data/demo/inventoryPolicy'
@@ -37,6 +38,7 @@ export function InventoryPage({
   const [typeFilter, setTypeFilter] = useState('')
   const [notice, setNotice] = useState('')
   const [showEmpty, setShowEmpty] = useState(false)
+  const [historyLimit, setHistoryLimit] = useState(90)
   const physical = catalog.filter((item) => item.kind !== 'SERVICIO')
   const locById = new Map(locations.map((loc) => [loc.id, loc]))
   const itemById = new Map(physical.map((item) => [item.id, item]))
@@ -99,7 +101,7 @@ export function InventoryPage({
     return [...searchable, ...places.map((place) => locById.get(place)?.name ?? '')]
       .some((value) => value.toLocaleLowerCase('es-AR').includes(term))
   })
-  const shownHistory = filteredHistory.slice(0, 90)
+  const shownHistory = filteredHistory.slice(0, historyLimit)
   const canMove = locations.filter((loc) => loc.status === 'ACTIVA' && loc.canStore).length >= 2
   const canCount = locations.some((loc) => loc.status === 'ACTIVA' && loc.canStore)
   const canAct = physical.some((item) => item.status === 'ACTIVO')
@@ -119,13 +121,13 @@ export function InventoryPage({
   return <>
     <div className="page-heading">
       <div>
-        <p className="eyebrow">OPERATIONS · DEMO COMPANY</p>
+        <p className="eyebrow">OPERATIONS · company</p>
         <h1>{initialTab === 'movements' ? 'Inventory movements' : 'Inventory'}</h1>
         <p>Location stocks derived from receptions, transfers, counting and sales in "{business.name}».</p>
       </div>
       <div className="inventory-heading-actions">
         <button type="button" className="button button-secondary" disabled={!canAct || !canMove}
-          onClick={() => startAction('TRANSFER')}><Icon name="truck" size={17}/> Trasladar</button>
+          onClick={() => startAction('TRANSFER')}><Icon name="truck" size={17}/> Transfer stock</button>
         <button type="button" className="button button-secondary" disabled={!canAct || !canCount}
           onClick={() => startAction('COUNT')}><Icon name="plus" size={17}/> Quick adjustment</button>
         <button type="button" className="button button-primary" disabled={!canAct || !canCount}
@@ -133,7 +135,7 @@ export function InventoryPage({
       </div>
     </div>
 
-    <section className="inventory-summary" aria-label="DEMO inventory indicators">
+    <section className="inventory-summary" aria-label="inventory indicators">
       <div><span className="feature-icon blue"><Icon name="package" size={20}/></span><small>Stocked items</small><strong>{stockedArticles}</strong></div>
       <div><span className="feature-icon mint"><Icon name="pin" size={20}/></span><small>Item/Location combinations with stock</small><strong>{positivePairs}</strong></div>
       <div><span className="feature-icon violet"><Icon name="receipt" size={20}/></span><small>Tickets by reception</small><strong>{receipts}</strong></div>
@@ -142,7 +144,7 @@ export function InventoryPage({
 
     <div className="informational-note inventory-note">
       <Icon name="shield" size={20}/>
-      <span>The balances are derived from receptions, transfers, counts and sales recorded in the <strong>unit of each article</strong>; no boxes with units or kilograms of grams are added. This DEMO does not include reserves, lots, production or actual concurrence between devices.</span>
+      <span>The balances are derived from receptions, transfers, counts and sales recorded in the <strong>unit of each article</strong>; no boxes with units or kilograms of grams are added. this workspace does not include reserves, lots, production or actual concurrence between devices.</span>
     </div>
     {!canCount && <div className="inventory-attention">To register a count or transfer, first set at least one active location with "Can store" in Locations. For transfers you need two.</div>}
     {!canAct && <div className="inventory-attention">To operate, first add an active physical item (not a service) in Catalogue.</div>}
@@ -161,13 +163,13 @@ export function InventoryPage({
     <section className="form-panel inventory-main-panel">
       <div className="inventory-tabs" role="tablist" aria-label="Inventory views">
         <button type="button" role="tab" aria-selected={tab === 'stock'} className={tab === 'stock' ? 'active' : ''}
-          onClick={() => setTab('stock')}><Icon name="boxes" size={17}/> Existencias</button>
+          onClick={() => setTab('stock')}><Icon name="boxes" size={17}/> Stock</button>
         <button type="button" role="tab" aria-selected={tab === 'movements'} className={tab === 'movements' ? 'active' : ''}
           onClick={() => setTab('movements')}><Icon name="truck" size={17}/> History of movements</button>
       </div>
       <div className="inventory-filters">
         <label className="form-field"><span>Search for article, SKU, location or motif</span>
-          <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar…"/>
+          <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search…"/>
         </label>
         <label className="form-field"><span>Location</span>
           <select value={locationFilter} onChange={(event) => setLocationFilter(event.target.value)}>
@@ -227,7 +229,7 @@ export function InventoryPage({
                 <div className="inventory-movement-info">
                   <strong>{entry.itemNameSnapshot}</strong>
                   <span><b>Transfer</b> · {locById.get(entry.sourceLocationId)?.name ?? 'Historical location'} → {locById.get(entry.destinationLocationId)?.name ?? 'Historical location'}</span>
-                  <small>{entry.reason}{entry.reference ? ' · ' + entry.reference : ''}</small>
+                  <small>{entry.reason}{entry.reference ? ' · ' + recordReference(entry.reference) : ''}</small>
                 </div>
                 <div className="inventory-movement-aside">
                   <strong className="transfer-quantity">{quantityText(entry.quantityMilli, entry.unit)}</strong>
@@ -268,7 +270,7 @@ export function InventoryPage({
                 <div className="inventory-movement-info">
                   <strong>{entry.movement.itemNameSnapshot}</strong>
                   <span>{inventoryMovementLabels[entry.movement.type]} · {locById.get(entry.movement.locationId)?.name ?? 'Historical location'}</span>
-                  <small>{entry.movement.reason}{entry.movement.reference ? ' · ' + entry.movement.reference : ''}</small>
+                  <small>{entry.movement.reason}{entry.movement.reference ? ' · ' + recordReference(entry.movement.reference) : ''}</small>
                 </div>
                 <div className="inventory-movement-aside">
                   <strong className={entry.movement.deltaMilli >= 0 ? 'positive' : 'negative'}>
@@ -279,7 +281,7 @@ export function InventoryPage({
               </article>
             ))}
           </div>
-          {filteredHistory.length > shownHistory.length && <p className="inventory-limit">Showing the {shownHistory.length} more recent operations. Refin the search to consult others.</p>}
+          {filteredHistory.length > shownHistory.length && <button type="button" className="button button-secondary" onClick={() => setHistoryLimit(limit => limit + 90)}>Show older movements</button>}
         </>}
       </>}
     </section>

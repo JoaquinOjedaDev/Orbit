@@ -44,7 +44,7 @@ export function RealQrHistoryPage({ token, businessId, onNavigate, onUnauthorize
   return <section className="e3-qr-history-page" aria-label={EXHIBITION_UI ? "Company QR Exhibitions" : "QR collections from the company"}>
     <header className="e3-qr-history-head">
       <div>
-        <span className="e3-qr-history-eyebrow">{EXHIBITION_UI ? 'Operations · QR not payable' : 'Operations · Mercado Pago DEMO'}</span>
+        <span className="e3-qr-history-eyebrow">{EXHIBITION_UI ? 'Operations · QR not payable' : "Operations · Mercado Pago "}</span>
         <h1>{EXHIBITION_UI ? 'Exhibiciones QR' : 'QR collections'}</h1>
         <p>{EXHIBITION_UI ? 'See the exhibition references saved in PostgreSQL. They are not collections or sales. Permissions apply by company and user.' : 'Check attempts saved in PostgreSQL, its status and test vouchers. Permissions are applied from your company\'s API.'}</p>
       </div>
@@ -56,7 +56,7 @@ export function RealQrHistoryPage({ token, businessId, onNavigate, onUnauthorize
       </div>
     </header>
     <p className="e3-qr-history-disclaimer" role="note">
-      {EXHIBITION_UI ? <><strong>NOT PAYABLE EXHIBITION.</strong> These codes do not generate payment market orders, nor accreditations, nor sales, nor stock movements.</> : <><strong>DEMO mode.</strong> These QRs do not allow paying or accrediting real money. An "Approved" state only reflects the laboratory; the QA sale is confirmed separately.</>}
+      {EXHIBITION_UI ? <><strong>NOT PAYABLE EXHIBITION.</strong> These codes do not generate payment market orders, nor accreditations, nor sales, nor stock movements.</> : <><strong>mode.</strong> These QRs do not allow paying or accrediting real money. An "Approved" state only reflects the laboratory; the QA sale is confirmed separately.</>}
     </p>
     <div className="e3-qr-history-toolbar">
       <h2>{EXHIBITION_UI ? 'History of exhibitions' : 'History of attempts'}</h2>
@@ -77,7 +77,7 @@ export function RealQrHistoryPage({ token, businessId, onNavigate, onUnauthorize
       </button>
     </div>}
     {!loading && !error && rows.length>0 &&
-      <div className="e3-qr-history-list" aria-label={EXHIBITION_UI ? "List of non-payable exhibits" : "List of collections QR DEMO"}>
+      <div className="e3-qr-history-list" aria-label={EXHIBITION_UI ? "List of non-payable exhibits" : "List of collections QR "}>
         {rows.map(qr=>{
           const state=qrStatusPresentation(qr.status)
           return <article key={qr.id} className="e3-qr-history-card">

@@ -2,27 +2,28 @@ import type { DemoBusiness, DemoCatalogItem, DemoPurchase, DemoSale, DemoSnapsho
 import type { DemoCashSession, DemoExpense } from './cashPolicy.ts'
 import type { SaleInput, SalePayment } from './salePolicy.ts'
 import { lineTotalCents } from './purchasePolicy.ts'
+import { withMonthlyHistory } from './monthlyHistory.ts'
 
 // Keep these IDs stable so existing browser data and bookmarks remain usable.
 export const sampleBusinesses: DemoBusiness[] = [
-  { id: 'walos-demo', name: 'Harbor Coffee', category: 'Coffee roasting and café', kind: 'PRODUCTOS',
+  { id: 'walos-demo', name: 'Harbor & Finch Coffee', category: 'Coffee roasting and café', kind: 'PRODUCTOS',
     description: 'A fictional neighborhood café selling roasted coffee, pastries, and brewing supplies.',
-    slogan: 'Good coffee, every day.', taxId: '', initials: 'HC', accent: 'mint', source: 'fixture',
+    slogan: 'Good coffee, every day.', taxId: '', initials: 'HF', accent: 'mint', source: 'fixture',
     founderUserId: 'demo-user', administrativeOwnerUserId: 'demo-user' },
-  { id: 'comercio-demo', name: 'Northside Goods', category: 'Home and outdoor retail', kind: 'PRODUCTOS',
+  { id: 'comercio-demo', name: 'Northline Outfitters', category: 'Home and outdoor retail', kind: 'PRODUCTOS',
     description: 'A fictional independent shop with everyday homewares and outdoor essentials.',
-    slogan: 'Useful things, thoughtfully chosen.', taxId: '', initials: 'NG', accent: 'blue', source: 'fixture',
+    slogan: 'Useful things, thoughtfully chosen.', taxId: '', initials: 'NO', accent: 'blue', source: 'fixture',
     founderUserId: 'demo-user', administrativeOwnerUserId: 'demo-user' },
-  { id: 'servicios-demo', name: 'Bright Studio', category: 'Design and print services', kind: 'MIXTO',
+  { id: 'servicios-demo', name: 'Juniper & Ink', category: 'Design and print services', kind: 'MIXTO',
     description: 'A fictional creative studio combining design services with printed products.',
-    slogan: 'From first idea to finished print.', taxId: '', initials: 'BS', accent: 'violet', source: 'fixture',
+    slogan: 'From first idea to finished print.', taxId: '', initials: 'JI', accent: 'violet', source: 'fixture',
     founderUserId: 'demo-user', administrativeOwnerUserId: 'demo-user' },
 ]
 
-export const previousSampleNames: Record<string, string> = {
-  'walos-demo': 'WALOS',
-  'comercio-demo': 'Sample Retail Business',
-  'servicios-demo': 'Sample Services Business',
+export const previousSampleNames: Record<string, string[]> = {
+  'walos-demo': ['WALOS', 'Harbor Coffee'],
+  'comercio-demo': ['Sample Retail Business', 'Northside Goods'],
+  'servicios-demo': ['Sample Services Business', 'Bright Studio'],
 }
 
 type Product = [name: string, priceCents: number, costCents: number, kind?: 'SERVICIO' | 'INSUMO']
@@ -47,7 +48,7 @@ const maps = ['locationsById', 'catalogItemsById', 'suppliersById', 'purchasesBy
   'financialAccountsById', 'teamInvitationsById', 'teamMembersById', 'qrIntentsById'] as const
 
 /** Seed only untouched sample businesses. Existing records are never replaced. */
-export function withDemoExamples(snapshot: DemoSnapshot, now = new Date()): DemoSnapshot {
+function withStarterRecords(snapshot: DemoSnapshot, now: Date): DemoSnapshot {
   const empty = sampleBusinesses.filter(business => !maps.some(key =>
     Object.values(snapshot[key]).some(record => record.businessId === business.id)))
   if (!empty.length) return snapshot
@@ -204,5 +205,9 @@ export function withDemoExamples(snapshot: DemoSnapshot, now = new Date()): Demo
     }
   }
   return next
+}
+
+export function withDemoExamples(snapshot: DemoSnapshot, now = new Date()): DemoSnapshot {
+  return withMonthlyHistory(withStarterRecords(snapshot, now), sampleBusinesses, now)
 }
 

@@ -1,3 +1,4 @@
+import { recordReference } from '../../app/businessPaths.ts'
 import { englishLabel } from '../../app/labels.ts'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
@@ -38,6 +39,7 @@ export function SalesPage({ business, items, locations, movements, sales, sessio
   const [detailId, setDetailId] = useState<string | null>(null)
   const [qrDetailId, setQrDetailId] = useState<string | null>(null)
   const [query, setQuery] = useState('')
+  const [visibleCount, setVisibleCount] = useState(100)
   const [notice, setNotice] = useState('')
   const [formVersion, setFormVersion] = useState(0)
   const selected = sales.find((sale) => sale.id === detailId)
@@ -53,20 +55,20 @@ export function SalesPage({ business, items, locations, movements, sales, sessio
     setQrDetailId(null)
     setDetailId(id)
     setFormVersion((version) => version + 1)
-    setNotice('Recorded DEMO sales. Physical product stocks were updated; payments are internal declarations, not external accreditations.')
+    setNotice("Recorded sales. Physical product stocks were updated; payments are internal declarations, not external accreditations.")
   }
 
   function qrCreated(id: string) {
     setCreating(false)
     setDetailId(null)
     setQrDetailId(id)
-    setNotice('A pending QR DEMO intent was created: no registered sale, actual collection or stock outing.')
+    setNotice("A pending QR intent was created: no registered sale, actual collection or stock outing.")
   }
 
   return <>
     <div className="page-heading">
       <div>
-        <p className="eyebrow">OPERATIONS · DEMO COMPANY</p>
+        <p className="eyebrow">OPERATIONS · company</p>
         <h1>Sales</h1>
         <p>Quick sale, discounts, split payments and history of {business.name}.</p>
       </div>
@@ -76,7 +78,7 @@ export function SalesPage({ business, items, locations, movements, sales, sessio
     </div>
 
     <section className="sales-kpis">
-      <div><span className="feature-icon blue"><Icon name="receipt"/></span><small>DEMO sales</small><strong>{sales.length}</strong></div>
+      <div><span className="feature-icon blue"><Icon name="receipt"/></span><small>sales</small><strong>{sales.length}</strong></div>
       <div><span className="feature-icon mint"><Icon name="chart"/></span><small>Total sales declared</small><strong>{moneyDisplay(sold)}</strong></div>
       <div><span className="feature-icon violet"><Icon name="shopping"/></span><small>Products and services available</small><strong>{items.filter((item) => item.status === 'ACTIVO' && item.sellable).length}</strong></div>
     </section>
@@ -94,16 +96,16 @@ export function SalesPage({ business, items, locations, movements, sales, sessio
       onApproved={(saleId) => {
         setQrDetailId(null)
         setDetailId(saleId)
-        setNotice('SIMULATE approval completed. A single DEMO sale was created; no real money was received.')
+        setNotice("SIMULATE approval completed. A single sale was created; no real money was received.")
       }}
       onCanceled={() => {
-        setNotice('QR DEMO intent cancelled. No sale or stock was recorded.')
+        setNotice("QR intent cancelled. No sale or stock was recorded.")
       }}
       onClose={() => setQrDetailId(null)}
     />}
     {qrIntents.length > 0 && <section className="form-panel qr-demo-list">
       <div className="business-section-heading">
-        <div><Icon name="credit" size={20}/><h2>Demo QR payments</h2></div>
+        <div><Icon name="credit" size={20}/><h2>QR payments</h2></div>
         <span>{qrIntents.filter(intent => intent.status === 'PENDIENTE').length} pending</span>
       </div>
       <div className="qr-demo-entries">
@@ -114,7 +116,7 @@ export function SalesPage({ business, items, locations, movements, sales, sessio
           </div>
           <button type="button" className="button button-secondary"
             onClick={() => { setQrDetailId(intent.id); setDetailId(null); setCreating(false) }}>
-            {intent.status === 'PENDIENTE' ? 'See QR DEMO' : 'View details'}
+            {intent.status === 'PENDIENTE' ? "See QR " : 'View details'}
           </button>
         </div>)}
       </div>
@@ -124,7 +126,7 @@ export function SalesPage({ business, items, locations, movements, sales, sessio
     <section className="form-panel sales-history">
       <div className="business-section-heading">
         <div><Icon name="receipt" size={21}/><h2>Sales history</h2></div>
-        <span>{shown.length} visible from {sales.length}</span>
+        <span>{Math.min(shown.length, visibleCount)} shown of {shown.length}</span>
       </div>
       <label className="form-field sales-search"><span>Search for article, SKU or reference</span>
         <input type="search" placeholder="Search sales..." value={query} onChange={(event) => setQuery(event.target.value)}/>
@@ -134,27 +136,27 @@ export function SalesPage({ business, items, locations, movements, sales, sessio
         <h3>{sales.length ? 'No results for that search' : 'No registered sales yet'}</h3>
         <p>{sales.length ? 'Try another search.' : 'Register a test sale of goods or services from the "New Sale" button.'}</p>
       </div> : <div className="sales-list">
-        {shown.slice(0, 100).map((sale) => <article className="sales-list-row" key={sale.id}>
+        {shown.slice(0, visibleCount).map((sale) => <article className="sales-list-row" key={sale.id}>
           <span className="feature-icon blue"><Icon name="receipt" size={20}/></span>
           <div>
-            <strong>Sale DEMO · {sale.lines.length} {sale.lines.length === 1 ? 'line' : 'lines'}</strong>
+            <strong>Sale - {sale.lines.length} {sale.lines.length === 1 ? 'line' : 'lines'}</strong>
             <small>{new Date(sale.createdAt).toLocaleString('en-GB')} · {sale.lines.map((line) => line.name).join(', ')}</small>
           </div>
           <strong>{moneyDisplay(sale.totalCents)}</strong>
           <button type="button" className="button button-secondary" onClick={() => { setQrDetailId(null); setDetailId(sale.id) }}>View receipt</button>
         </article>)}
       </div>}
-      {shown.length > 100 && <p className="inventory-limit">Showing the first 100 sales. Use the search engine to refine.</p>}
+      {shown.length > visibleCount && <button type="button" className="button button-secondary" onClick={() => setVisibleCount(count => count + 100)}>Show older sales</button>}
     </section>
 
-    {selected && <section className="form-panel sales-detail" aria-label="Demo retail details">
+    {selected && <section className="form-panel sales-detail" aria-label="retail details">
       <div className="business-section-heading">
-        <div><Icon name="receipt" size={22}/><h2>DEMO sales check</h2></div>
+        <div><Icon name="receipt" size={22}/><h2>Sales receipt</h2></div>
         <button type="button" className="button button-secondary" onClick={() => setDetailId(null)}><Icon name="close" size={17}/> Close</button>
       </div>
-      <p><strong>{business.name}</strong> · {new Date(selected.createdAt).toLocaleString('en-GB')} · <code>{selected.id}</code></p>
+      <p><strong>{business.name}</strong> · {new Date(selected.createdAt).toLocaleString('en-GB')} · <code>{recordReference(selected.id)}</code></p>
       <p>Location: {locations.find((location) => location.id === selected.locationId)?.name ?? 'No physical location (services)'}</p>
-      <p>Cashier day: {selected.cashSessionId ? 'Linked to a DEMO day (only adds cash payments).' : 'No linked day; no box archeos.'}</p>
+      <p>Cash session: {selected.cashSessionId ? 'Linked to a session for cash payments.' : 'No cash payment linked to a session.'}</p>
       <div className="sales-receipt-list">
         {selected.lines.map((line) => <div key={line.id}>
           <strong>{line.name}</strong><span>{quantityText(line.quantityMilli, line.unit)} × {moneyDisplay(line.unitPriceCents)}</span>
@@ -169,8 +171,8 @@ export function SalesPage({ business, items, locations, movements, sales, sessio
       <h3>Declared payments</h3>
       {selected.payments.map((payment, index) => <p key={index}>{salePaymentLabels[payment.method]}: <strong>{moneyDisplay(payment.amountCents)}</strong>
         {payment.financialAccountLabelSnapshot && <small> · Account declared: {payment.financialAccountLabelSnapshot}</small>}</p>)}
-      {selected.notes && <p>Observaciones: {selected.notes}</p>}
-      <div className="informational-note"><Icon name="shield" size={17}/><span>Internal DEMO check. It does not prove actual collection nor does it represent tax proof.</span></div>
+      {selected.notes && <p>Notes: {selected.notes}</p>}
+      <div className="informational-note"><Icon name="shield" size={17}/><span>Internal check. It does not prove actual collection nor does it represent tax proof.</span></div>
     </section>}
   </>
 }
@@ -308,7 +310,7 @@ function SaleForm({ business, items, locations, movements, sessions, accounts, o
       const intent = await demoGateway.createQrDemoIntent(business.id, makeInput(), qrRequestId, qrSaleRequestId)
       onQrCreated(intent.id)
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not create the intention QR DEMO.')
+      setError(caught instanceof Error ? caught.message : "Could not create the intention QR .")
     } finally { setBusy(false) }
   }
 
@@ -326,7 +328,7 @@ function SaleForm({ business, items, locations, movements, sessions, accounts, o
   }
 
   return <section className="form-panel sales-form">
-    <div className="business-section-heading"><div><Icon name="shopping" size={22}/><h2>Quick sale DEMO</h2></div><span>No real payments</span></div>
+    <div className="business-section-heading"><div><Icon name="shopping" size={22}/><h2>Quick sale </h2></div><span>No real payments</span></div>
     <form className="demo-form" onSubmit={(event) => void submit(event)}>
       <div className="sales-form-top">
         <label className="form-field"><span>Location of sale {physicalSelected ? '*' : '(optional for services)'}</span>
@@ -399,7 +401,7 @@ function SaleForm({ business, items, locations, movements, sessions, accounts, o
         <button type="button" className="button button-secondary" disabled={payments.length >= 6}
           onClick={() => setPayments((old) => [...old, newPayment()])}><Icon name="plus" size={16}/> Add payment method</button>
       </div>
-      <div className="informational-note"><Icon name="shield" size={17}/><span>Payments must match the total. To try a demo QR, select Mercado Pago as the only method. No real payments are processed. Cash is counted only in an open cash session.</span></div>
+      <div className="informational-note"><Icon name="shield" size={17}/><span>Payments must match the total. To try a QR, select Mercado Pago as the only method. No real payments are processed. Cash is counted only in an open cash session.</span></div>
       {hasCash && <p className={'cash-form-hint ' + (linkedCashSession ? 'linked' : 'unlinked')}>
         <Icon name={linkedCashSession ? 'shield' : 'clock'} size={17}/>
         {linkedCashSession
@@ -443,10 +445,10 @@ function SaleForm({ business, items, locations, movements, sessions, accounts, o
         <button type="button" className="button button-secondary" disabled={busy} onClick={onCancel}>Cancel</button>
         <button type="button" className="button button-secondary" disabled={busy || !totals || (physicalSelected && !locationId)}
           onClick={() => void generateQr()}>
-          <Icon name="credit" size={17}/> Generate QR DEMO
-        </button>
+          <Icon name="credit" size={17}/> Generate QR
+ </button>
         <button type="submit" className="button button-primary" disabled={busy || !totals || (physicalSelected && !locationId)}>
-          <Icon name="receipt" size={17}/>{busy ? 'Saving...' : 'Confirm sale DEMO'}
+          <Icon name="receipt" size={17}/>{busy ? 'Saving...' : "Confirm sale "}
         </button>
       </div>
     </form>

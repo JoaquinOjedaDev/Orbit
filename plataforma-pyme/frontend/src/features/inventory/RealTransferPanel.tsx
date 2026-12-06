@@ -1,3 +1,4 @@
+import { recordReference } from '../../app/businessPaths.ts'
 import { englishLabel } from '../../app/labels.ts'
 import { useEffect, useMemo, useState } from 'react'
 import { ApiHttpError } from '../../api/httpClient.ts'
@@ -128,11 +129,11 @@ export function RealTransferPanel({token,actorId,business,locations,assignedLoca
    const cmd=command()
    if(cmd.quantity_milli>balance){setError('The balance consulted is insufficient. Update before continuing.');return}
    const label=selectedItem?.name??'Item'
-   const sourceName=selectedSource?.name??'Origen'
-   const destName=selectedDestination?.name??'Destino'
+   const sourceName=selectedSource?.name??'Source'
+   const destName=selectedDestination?.name??'Destination'
    if(!window.confirm(
      'Confirm Real transfer of '+formatMilli(cmd.quantity_milli)+' '+(selectedItem?.unit??'')+
-     ' de '+label+' desde '+sourceName+' hacia '+destName+'? The backend will deduct stock in origin and add it to destination in a single operation.'
+     ' of '+label+' from '+sourceName+' to '+destName+'? The backend will deduct stock in origin and add it to destination in a single operation.'
    ))return
    setBusy(true) // Block a second click while IndexedDB reserves identity before POST.
    const row=newTransferIntent(actorId,business.id,cmd)
@@ -183,8 +184,8 @@ export function RealTransferPanel({token,actorId,business,locations,assignedLoca
     <strong className={m.delta_milli<0?'real-inventory-negative':'real-inventory-positive'}>{formatDelta(m.delta_milli)} {confirmed.unit_snapshot}</strong>
    </div>)}</div>
    <details><summary>See transfer identifiers</summary>
-    <p>Operation ID: <code>{confirmed.id}</code></p>
-    {confirmed.movements.map(x=><p key={x.id}>{x.event_type}: <code>{x.id}</code></p>)}
+    <p>Operation ID: <code>{recordReference(confirmed.id)}</code></p>
+    {confirmed.movements.map(x=><p key={x.id}>{x.event_type}: <code>{recordReference(x.id)}</code></p>)}
    </details>
    <button type="button" className="real-auth-primary" onClick={onReview}>Review updated balances and history</button>
   </div>}
@@ -200,7 +201,7 @@ export function RealTransferPanel({token,actorId,business,locations,assignedLoca
     <button type="button" className="real-auth-secondary" disabled={busy} onClick={onReview}>Checking for balances and history</button>
     <button type="button" className="real-auth-primary" disabled={busy} onClick={()=>{
      if(window.confirm('To forward the same transfer with the same key idempotent? The inventory status was verified before.'))void sendIntent(pending)
-    }}>{busy?'Procesando…':'Retry Same Transfer'}</button>
+    }}>{busy?'Processing…':'Retry Same Transfer'}</button>
    </div>
    <label className="real-transfer-accept"><input type="checkbox" checked={checkedBeforeDiscard}
     disabled={busy} onChange={e=>setCheckedBeforeDiscard(e.target.checked)}/>
@@ -250,7 +251,7 @@ export function RealTransferPanel({token,actorId,business,locations,assignedLoca
     onChange={e=>setConsent(e.target.checked)}/>
     I agree to keep this attempt in this browser to recover it from connection cuts or F5.</label>
    <button type="button" className="real-auth-primary" disabled={!canSubmit}
-     onClick={()=>void create()}>{busy?'Confirmando…':'Confirm Real Transfer'}</button>
+     onClick={()=>void create()}>{busy?'Confirming…':'Confirm Real Transfer'}</button>
   </div>}
  </section>
 }

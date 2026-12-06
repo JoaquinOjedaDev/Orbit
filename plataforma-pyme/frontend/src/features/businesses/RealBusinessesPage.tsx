@@ -1,3 +1,4 @@
+import { recordReference } from '../../app/businessPaths.ts'
 import { englishLabel } from '../../app/labels.ts'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
@@ -288,7 +289,7 @@ export function RealBusinessesPage({
           {fields(draft, (field, value) => setDraft((old) => ({ ...old, [field]: value })))}
         </fieldset>
         {!pendingCreation && <label className="real-ops-check"><input type="checkbox" checked={acknowledged} onChange={e => setAcknowledged(e.target.checked)}/> I agree to keep the data of this request in this browser until it is resolved. Do not use on shared devices.</label>}
-        <button className="real-auth-primary" type="submit" disabled={busy || journalState !== 'ready' || (!pendingCreation && !acknowledged)}>{busy ? 'Procesando…' : pendingCreation ? 'Retrying Same Try' : 'Create company'}</button>
+        <button className="real-auth-primary" type="submit" disabled={busy || journalState !== 'ready' || (!pendingCreation && !acknowledged)}>{busy ? 'Processing…' : pendingCreation ? 'Retrying Same Try' : 'Create company'}</button>
       </form>
       {pendingCreation && <div className="real-business-uncertain">
         <strong>There is an attempt to create saved for this account.</strong>
@@ -338,7 +339,7 @@ export function RealBusinessesPage({
           <details className="e3-detail-technical">
             <summary>Technical information</summary>
             <dl>
-              <div><dt>Business identifier</dt><dd><code>{selected.id}</code></dd></div>
+              <div><dt>Business identifier</dt><dd><code>{recordReference(selected.id)}</code></dd></div>
               <div><dt>Date of registration</dt><dd>{selected.created_at}</dd></div>
             </dl>
           </details>

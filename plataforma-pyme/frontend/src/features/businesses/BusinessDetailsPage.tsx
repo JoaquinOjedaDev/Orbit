@@ -1,3 +1,4 @@
+import { recordReference } from '../../app/businessPaths.ts'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Icon } from '../../app/Icon'
@@ -67,7 +68,7 @@ export function BusinessDetailsPage({
       await demoGateway.updateBusinessDetails(business.id, patch)
       setEditing(null)
       setDraft('')
-      setNotice('Change saved in the selected DEMO company. It is maintained when reloading if browser allows local storage.')
+      setNotice("Change saved in the selected company. It is maintained when reloading if browser allows local storage.")
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not save change.')
     } finally {
@@ -77,14 +78,14 @@ export function BusinessDetailsPage({
 
   return <>
     <div className="page-heading">
-      <div><p className="eyebrow">ADMINISTRATION · DEMO COMPANY</p><h1>Company Data</h1><p>Commercial information from «{business.name}», separated from the personal profile.</p></div>
+      <div><p className="eyebrow">ADMINISTRATION · company</p><h1>Company Data</h1><p>Commercial information from «{business.name}», separated from the personal profile.</p></div>
     </div>
 
     <section className="company-summary">
       <DemoPhoto imageKey={demoImageKey('business', business.id, 'logo')} alt={'Logo of ' + business.name}
         fallback={business.initials} className={'company-emblem ' + business.accent}/>
       <div className="company-summary-copy">
-        <div className="company-summary-title"><h2>{business.name}</h2><span className="small-pill">{business.source === 'created' ? 'Created in DEMO' : 'Sample company'}</span></div>
+        <div className="company-summary-title"><h2>{business.name}</h2><span className="small-pill">{business.source === 'created' ? "Created locally" : 'Sample company'}</span></div>
         <p>{business.slogan || business.description || business.category}</p>
         <span className="company-summary-category"><Icon name="briefcase" size={16}/>{kindLabels[business.kind]}</span>
       </div>
@@ -126,7 +127,7 @@ export function BusinessDetailsPage({
                   ? <textarea id={'business-edit-' + field.key} value={draft} onChange={(event) => setDraft(event.target.value)} maxLength={field.max} rows={4} autoFocus />
                   : <input id={'business-edit-' + field.key} value={draft} onChange={(event) => setDraft(event.target.value)} maxLength={field.max} required={field.key === 'name'} minLength={field.key === 'name' ? 2 : undefined} autoFocus placeholder={field.key === 'taxId' ? '11 fictitious digits (optional)' : 'Enter a value'} />}
                 <span className="business-char-count">{draft.length} / {field.max}</span>
-                {field.key === 'taxId' && <p className="form-hint">Only DEMO. Do not carry a real CUIT; the format is validated, not the fiscal identity.</p>}
+                {field.key === 'taxId' && <p className="form-hint">Only . Do not carry a real CUIT; the format is validated, not the fiscal identity.</p>}
                 {error && <p className="form-message error" role="alert">{error}</p>}
                 <div className="business-edit-actions">
                   <button type="button" className="button button-secondary" onClick={cancelEdit} disabled={busy}>Cancel</button>
@@ -149,8 +150,8 @@ export function BusinessDetailsPage({
           <dl className="business-owner-facts">
             <div><dt>Personal profile</dt><dd>{profile.displayName}</dd></div>
             <div><dt>Work in this company</dt><dd>{jobTitle || 'Not provided'}</dd></div>
-            <div><dt>Administrative liability (DEMO)</dt><dd>Company owner</dd></div>
-            <div><dt>Internal ID</dt><dd>{business.id}</dd></div>
+            <div><dt>Administrative liability </dt><dd>Company owner</dd></div>
+            <div><dt>Internal ID</dt><dd>{recordReference(business.id)}</dd></div>
           </dl>
           <p className="business-aside-description">The job function describes your position; it does not change your administrative responsibility. None of these values sets actual server permissions.</p>
         </section>
@@ -163,7 +164,7 @@ export function BusinessDetailsPage({
     </section>
 
     <div className="business-footer-actions">
-      <p>Changes to this screen are saved field by field, immediately, only in the local DEMO.</p>
+      <p>Each change is saved immediately in this browser.</p>
       <button type="button" className="button button-secondary" onClick={() => navigate(businessHref(business.id, 'inicio'))}><Icon name="arrow-left" size={17}/> Return to Business Start</button>
     </div>
   </>

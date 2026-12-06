@@ -348,7 +348,7 @@ export function RealInventoryPage({token,userId,userDisplayName,businessId,onNav
       </div>}
       <div className="real-inventory-tabs e3-inventory-tabs" role="group" aria-label="Inventory view">
         <button type="button" className={tab==='balances'?'real-auth-primary':'real-auth-secondary'}
-          aria-pressed={tab==='balances'} onClick={()=>{setTab('balances');setPageError('')}}>Existencias</button>
+          aria-pressed={tab==='balances'} onClick={()=>{setTab('balances');setPageError('')}}>Stock</button>
         <button type="button" className={tab==='movements'?'real-auth-primary':'real-auth-secondary'}
           aria-pressed={tab==='movements'} onClick={()=>{setTab('movements');setPageError('')}}>History of movements</button>
       </div>
@@ -394,7 +394,7 @@ export function RealInventoryPage({token,userId,userDisplayName,businessId,onNav
           :<div className="real-inventory-movements e3-inventory-movement-list">{filteredMovements.map(x=><article className="real-inventory-movement" key={x.id}>
             <div className="real-inventory-movement-info"><h3>{itemName(x.catalog_item_id)}</h3>
               <p>{INVENTORY_EVENTS[x.event_type]} · {siteName(x.location_id)}</p>
-              <small>{formatDate(x.occurred_at)} · {unitName(x.catalog_item_id)} · Movimiento {shortId(x.id)}</small>
+              <small>{formatDate(x.occurred_at)} · {unitName(x.catalog_item_id)} · Movement {shortId(x.id)}</small>
               <p className="e3-inventory-actor">He made the move:
                 <strong>{movementActorName(x.actor_id,{id:userId,displayName:userDisplayName},permittedActors)}</strong>
               </p>

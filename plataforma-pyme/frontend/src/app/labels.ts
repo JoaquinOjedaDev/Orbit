@@ -3,7 +3,7 @@ const labels: Record<string, string> = {
   ACTIVO: 'Active', ACTIVA: 'Active', INACTIVO: 'Inactive', INACTIVA: 'Inactive', PAUSADA: 'Paused',
   ABIERTA: 'Open', CERRADA: 'Closed', PENDIENTE: 'Pending', ACEPTADA: 'Accepted', EXPIRADA: 'Expired',
   RECHAZADA: 'Rejected', RECHAZADO: 'Rejected', CANCELADA: 'Canceled', CANCELADO: 'Canceled',
-  REGISTRADA: 'Recorded', REGISTRADA_DEMO: 'Recorded in demo', RECIBIDA: 'Received',
+  REGISTRADA: 'Recorded', REGISTRADA_DEMO: "Recorded locally", RECIBIDA: 'Received',
   CONFIRMADA: 'Confirmed', CERRADA_SIN_RECEPCION: 'Closed without receipt', SUSPENDIDA: 'Suspended',
   TITULAR_ADMINISTRATIVO: 'Owner', ADMINISTRADOR: 'Administrator', ENCARGADO: 'Manager', TRABAJADOR: 'Staff member',
   LOCAL: 'Shop or branch', FERIA: 'Market or pop-up', DEPOSITO: 'Warehouse', OFICINA: 'Office',

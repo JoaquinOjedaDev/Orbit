@@ -15,7 +15,7 @@ const kindIcon: Record<DemoCatalogItem['kind'], IconName> = {
 
 const formatDate = (value: string) => {
   const date = new Date(value)
-  if (Number.isNaN(date.getTime())) return 'No disponible'
+  if (Number.isNaN(date.getTime())) return 'Not available'
   return date.toLocaleString('en-GB', {
     day: '2-digit', month: '2-digit', year: 'numeric',
     hour: '2-digit', minute: '2-digit',
@@ -61,7 +61,7 @@ export function CatalogDetailDialog({
   >
     <div className="catalog-detail-body">
       <header className="catalog-detail-topline">
-        <div className="catalog-detail-return"><span className="eyebrow">CATALOGUE SHEET · DEMO</span></div>
+        <div className="catalog-detail-return"><span className="eyebrow">CATALOGUE SHEET</span></div>
         <button type="button" className="icon-button" aria-label="Close article sheet" onClick={onClose}>
           <Icon name="close" size={21} />
         </button>
@@ -103,7 +103,7 @@ export function CatalogDetailDialog({
         <section className="catalog-detail-section catalog-detail-private">
           <h3><Icon name="receipt" size={18}/> Internal comments</h3>
           <p>{item.observations || 'No internal observations.'}</p>
-          <small>Internal field of use in this local DEMO. Reading permissions will be validated from the backend.</small>
+          <small>Notes are stored in this browser.</small>
         </section>
 
         <section className="catalog-detail-section">
@@ -123,7 +123,7 @@ export function CatalogDetailDialog({
       <footer className="catalog-detail-footer">
         <div className="catalog-detail-dates">
           <span>Created: {formatDate(item.createdAt)}</span>
-          <span>Last edition DEMO: {formatDate(item.updatedAt)}</span>
+          <span>Last edition : {formatDate(item.updatedAt)}</span>
         </div>
         <button type="button" className="button button-secondary" onClick={onClose}>Close tab</button>
       </footer>

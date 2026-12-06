@@ -28,7 +28,7 @@ export const qrStatusLabels: Record<QrDemoStatus, string> = {
 export function normalizeQrSaleInput(input: SaleInput): SaleInput {
   const normalized = normalizeSaleInput(input)
   if (normalized.payments.length !== 1 || normalized.payments[0].method !== 'MERCADO_PAGO_DECLARADO') {
-    throw new Error('Select Mercado Pago as the only declared payment method for the full demo QR amount.')
+    throw new Error("Select Mercado Pago as the only declared payment method for the full QR amount.")
   }
   return normalized
 }

@@ -1,3 +1,4 @@
+import { recordReference } from '../../app/businessPaths.ts'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { RealPhotoPreview } from '../photos/RealPhotos.tsx'
 import { ApiHttpError, ApiTransportError } from '../../api/httpClient.ts'
@@ -445,14 +446,14 @@ export function RealPosCheckout({
         <span>Total receivable <strong>{pesos(draft.totals.total_cents)}</strong></span>
         <small>The discount changes the total to pay; it does not alter the unit prices of catalog.</small>
       </div>}
-      <div className="e3-pos-qr-action" aria-label={EXHIBITION_UI ? "Unpayable display QR" : "Alternative payment with QR DEMO"}>
-        <h3>{EXHIBITION_UI ? 'Display QR · NOT PAYABLE' : 'Mercado Pago QR (demo)'}</h3>
+      <div className="e3-pos-qr-action" aria-label={EXHIBITION_UI ? "Unpayable display QR" : "Alternative payment with QR "}>
+        <h3>{EXHIBITION_UI ? 'Display QR · NOT PAYABLE' : "Mercado Pago QR "}</h3>
         <p>{EXHIBITION_UI
           ? 'Only display: will show items, quantities, discounts and total of the cart. The code does not open Mercado Pago, neither creates orders nor records sales or payments. To register a real sale you will use declared means.'
           : 'Alternative to declared payments: generates an attempt for the complete total of the cart, without registering sale or charging money. You can see items, quantities and discounts next to the QR.'}</p>
         {qrConnection === 'loading' && <p role="status">Checking the Linking Mercado Pago...</p>}
         {qrConnection === 'error' && <p role="alert">I opened up the means of collection and tried again.</p>}
-        {qrConnection === 'inactive' && <p role="status">Before generating a QR, link the DEMO Payment Market account of this company.</p>}
+        {qrConnection === 'inactive' && <p role="status">Before generating a QR, link the workspace Payment Market account of this company.</p>}
         {qrUnknown && <p role="alert" className="real-auth-message real-ops-warning">
           There is a previous QR request pending. We are checking your status to avoid duplicates.
         </p>}
@@ -460,7 +461,7 @@ export function RealPosCheckout({
           {qrConnection === 'active' && <button type="button" className="real-auth-primary"
             disabled={!draft.totals || qrBusy || qrUnknown}
             onClick={() => void beginQrIntent()}>
-              {qrBusy ? 'Generating QR…' : EXHIBITION_UI ? 'Generate Display QR' : 'Generate collection QR (DEMO)'}
+              {qrBusy ? 'Generating QR…' : EXHIBITION_UI ? 'Generate Display QR' : "Generate collection QR "}
           </button>}
           {qrUnknown && <button type="button" className="real-auth-secondary"
             disabled={qrBusy} onClick={() => void recoverQrAttempt()}>
@@ -587,13 +588,13 @@ export function RealPosCheckout({
       </div>
     </>}
 
-    {stage === 'sending' && <p role="status">{qrBusy ? 'Generating a DEMO QR and saving your detail in PostgreSQL...' : 'Checking and sending the original request for sale... Do not close the session until you see the result.'}</p>}
+    {stage === 'sending' && <p role="status">{qrBusy ? "Generating a QR and saving your detail in PostgreSQL..." : 'Checking and sending the original request for sale... Do not close the session until you see the result.'}</p>}
 
     {stage === 'pending' && pending && <>
       <p role="alert" className="real-auth-message real-ops-warning">
         There is a saved sale request that requires recovery. Do NOT create another sale or change its content.
       </p>
-      <p><strong>Clave original:</strong> <code>{pending.key}</code></p>
+      <p><strong>Original key:</strong> <code>{pending.key}</code></p>
       <p><strong>Original total:</strong> {pesos(
         pending.body.lines.reduce((total, line) =>
           total + Number((BigInt(line.quantity_milli) * BigInt(line.unit_price_cents) + 500n) / 1000n), 0)
@@ -618,7 +619,7 @@ export function RealPosCheckout({
     </>}
 
     {stage === 'confirmed' && confirmed && <>
-      <p role="status" className="real-auth-message real-ops-success">Confirmed sale at PostgreSQL. REAL Checker: {confirmed.receipt.id}</p>
+      <p role="status" className="real-auth-message real-ops-success">Confirmed sale at PostgreSQL. REAL Checker: {recordReference(confirmed.receipt.id)}</p>
       <p><strong>Application key:</strong> <code>{confirmed.receipt.request_id}</code></p>
       <p><strong>Total confirmed:</strong> {pesos(confirmed.receipt.total_cents)}</p>
       <p><strong>Pagos:</strong> declared, without external accreditation.</p>

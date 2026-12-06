@@ -1,3 +1,4 @@
+import { recordReference } from '../../app/businessPaths.ts'
 import { englishLabel } from '../../app/labels.ts'
 import { useEffect, useMemo, useState } from 'react'
 import { ApiHttpError } from '../../api/httpClient.ts'
@@ -217,9 +218,9 @@ export function RealAdjustmentPanel({
     <span>{m.event_type.replaceAll('_',' ')}</span>
     <strong className={m.delta_milli<0?'real-inventory-negative':'real-inventory-positive'}>{formatDelta(m.delta_milli)} {confirmed.unit_snapshot}</strong>
    </div>)}</div>
-   <p>Responsable: <code>{confirmed.actor_id}</code> · {date(confirmed.created_at)}</p>
-   <details><summary>Audit identifiers</summary><p>Operation: <code>{confirmed.id}</code></p>
-    <p>Movimiento: <code>{confirmed.movements[0].id}</code></p></details>
+   <p>Recorded by: <code>{confirmed.actor_id}</code> · {date(confirmed.created_at)}</p>
+   <details><summary>Audit identifiers</summary><p>Operation: <code>{recordReference(confirmed.id)}</code></p>
+    <p>Movement: <code>{recordReference(confirmed.movements[0].id)}</code></p></details>
    <button type="button" className="real-auth-primary" onClick={onReview}>Review balances and history from API</button>
   </div>}
   {!loading&&!confirmed&&pending&&<div className="real-transfer-pending">
@@ -293,7 +294,7 @@ export function RealAdjustmentPanel({
    <label className="real-transfer-accept"><input type="checkbox" disabled={busy} checked={consent}
     onChange={e=>setConsent(e.target.checked)}/>I agree to keep this unencrypted attempt in this browser until it is resolved.</label>
    <button type="button" className="real-auth-primary" disabled={!canSubmit} onClick={()=>void submit()}>
-    {busy?'Confirmando…':'Confirm REAL operation'}
+    {busy?'Confirming…':'Confirm REAL operation'}
    </button>
   </div>}
  </section>

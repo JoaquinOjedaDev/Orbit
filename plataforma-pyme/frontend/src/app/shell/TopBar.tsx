@@ -103,10 +103,9 @@ export function Topbar({
         <Icon name="building" size={16} />
         <select aria-label="Switch companies" value={business?.id ?? ''} onChange={(event) => navigate(event.target.value ? businessHref(event.target.value, 'inicio') : '/inicio')}>
           <option value="">My personal space</option>
-          {businesses.map((item) => <option key={item.id} value={item.id}>{item.name} · DEMO</option>)}
+          {businesses.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
         </select>
       </label>
-      <span className="demo-chip">DEMO</span>
       <AppLink navigate={navigate} to="/perfil" className="user-avatar" ariaLabel="Go to my profile">
         <DemoPhoto imageKey={demoImageKey('profile')} alt="Profile Photo" fallback={profileInitials(profile)} className="demo-photo-avatar"/>
       </AppLink>

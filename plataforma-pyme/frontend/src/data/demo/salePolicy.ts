@@ -48,7 +48,7 @@ export function saleInventoryMovements(sale: {
     businessId: sale.businessId, catalogItemId: line.catalogItemId,
     itemNameSnapshot: line.name, unit: line.unit, locationId: sale.locationId!,
     deltaMilli: -line.quantityMilli, type: 'VENTA_SALIDA' as const,
-    createdAt: sale.createdAt, reason: 'DEMO registered sale', reference: sale.id,
+    createdAt: sale.createdAt, reason: "registered sale", reference: sale.id,
   }))
 }
 
@@ -71,7 +71,7 @@ export function saleAmounts(lines: { quantityMilli: number; unitPriceCents: numb
       throw new Error('Enter a valid unit price for each item.')
     }
     subtotal += BigInt(lineTotalCents(line.quantityMilli, line.unitPriceCents))
-    if (subtotal > BigInt(MAX_SALE_CENTS)) throw new Error('The total exceeds the DEMO limit.')
+    if (subtotal > BigInt(MAX_SALE_CENTS)) throw new Error("The total exceeds the workspace limit.")
   }
   if (subtotal === 0n) throw new Error('The sale must have a total of more than zero.')
   if (!Number.isSafeInteger(discountCents) || discountCents < 0 ||
@@ -135,7 +135,7 @@ export function normalizeSaleInput(input: SaleInput): SaleInput {
       const accountId = financialAccountId ?? null
       if (accountId !== null && (typeof accountId !== 'string' ||
           !/^demo-financial-account-[a-f0-9-]{36}$/.test(accountId))) {
-        throw new Error('Select a valid DEMO account or leave it unassociated.')
+        throw new Error("Select a valid account or leave it unassociated.")
       }
       return { method, amountCents, financialAccountId: accountId }
     }),

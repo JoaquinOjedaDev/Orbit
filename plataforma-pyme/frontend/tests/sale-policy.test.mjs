@@ -128,7 +128,7 @@ test('cuenta opcional por pago se valida sin modificar el total de venta', () =>
   assert.equal(normalized.payments[0].financialAccountId, 'demo-financial-account-11111111-1111-4111-8111-111111111111')
   assert.throws(() => normalizeSaleInput({ ...input, payments: [
     { method: 'TRANSFERENCIA', amountCents: 125050, financialAccountId: 'otro-negocio' },
-  ] }), /valid DEMO account/i)
+  ] }), /valid account/i)
   assert.equal(normalizeSaleInput({ ...input, payments: [
     { method: 'TRANSFERENCIA', amountCents: 125050 },
   ] }).payments[0].financialAccountId, null)

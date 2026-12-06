@@ -386,7 +386,7 @@ export function RealPosPage({ token, userId, businessId, onNavigate, onUnauthori
           }}
             aria-label="Place of sale" disabled={!canWork}>
             <option value="">{manager ? 'No headquarters (services only)' : 'Select assigned venue'}</option>
-            {saleSites.map(site => <option key={site.id} value={site.id}>{site.name} {site.can_store ? '· sales and stock' : '· solo servicios'}</option>)}
+            {saleSites.map(site => <option key={site.id} value={site.id}>{site.name} {site.can_store ? '· sales and stock' : '· services only'}</option>)}
           </select>
         </label>
         {!manager && <p className="real-auth-note">You can only sell at locations where you have active assignment. FastAPI checks the assignment when confirming; choosing a location here does not grant permissions.</p>}
@@ -438,7 +438,7 @@ export function RealPosPage({ token, userId, businessId, onNavigate, onUnauthori
                   aria-label={missingPrice?'Define price of '+item.name:'Add Unit of '+item.name+' to the retail details'}
                   onClick={()=>addProductFromCatalog(item)}>
                   <Icon name="plus" size={15}/>
-                  {missingPrice?'Definir precio':'Add units'}
+                  {missingPrice?'Set price':'Add units'}
                 </button>
               </div>
               {requiresStock&&siteReady&&available===null&&<button
@@ -465,7 +465,7 @@ export function RealPosPage({ token, userId, businessId, onNavigate, onUnauthori
           return <article key={row.catalog_item_id} className="real-pos-cart-row">
             <span className="e3-pos-line-number" aria-hidden="true">{index+1}</span>
             <div className="e3-pos-cart-line-info"><strong>{item?.name ?? 'Article not available'}</strong>
-              <small>Cantidad: {posQuantityText(row.quantity_milli)} {item?.unit || ''} × Unit price: {money(row.unit_price_cents)}</small>
+              <small>Quantity: {posQuantityText(row.quantity_milli)} {item?.unit || ''} × Unit price: {money(row.unit_price_cents)}</small>
               <strong className="real-pos-line-total">Subtotal output: {money(posLineTotalCents(row.quantity_milli, row.unit_price_cents))}</strong>
             </div>
             <div className="real-pos-cart-actions e3-pos-cart-actions">
@@ -494,7 +494,7 @@ export function RealPosPage({ token, userId, businessId, onNavigate, onUnauthori
                 onClick={()=>setSelectedId('')}>Close Edit</button>
             </div>
           <div className="real-pos-fields">
-            <label>Cantidad ({englishLabel(selected.unit)})
+            <label>Quantity ({englishLabel(selected.unit)})
               <input inputMode="decimal" aria-label="Quantity of the item" value={quantityText}
                 onChange={e => setQuantityText(e.target.value)}/>
             </label>

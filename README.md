@@ -2,13 +2,13 @@
 
 Orbit helps small businesses manage purchasing, inventory, and sales across companies and locations. It uses React, TypeScript, FastAPI, and PostgreSQL.
 
-## Live demo
+## Browser workspace
 
-[Open Orbit](https://joaquinojedadev.github.io/Orbit/) and choose a sample business. The demo runs in your browser.
+[Open Orbit](https://joaquinojedadev.github.io/Orbit/) and choose a business. Records are saved in your browser.
 
 ## Run locally
 
-[Start the browser demo or full app](docs/getting-started.md).
+[Start the browser workspace or full app](docs/getting-started.md).
 
 ## Project layout
 

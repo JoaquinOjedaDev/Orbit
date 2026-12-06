@@ -23,7 +23,7 @@ export function CreateBusinessPage({ navigate, profile }: { navigate: Navigate; 
       const business = await demoGateway.createBusiness({ name, category, kind, description })
       navigate(businessHref(business.id, 'inicio'))
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not create DEMO.')
+      setError(err instanceof Error ? err.message : "Could not create .")
     } finally {
       setBusy(false)
     }
@@ -56,10 +56,10 @@ export function CreateBusinessPage({ navigate, profile }: { navigate: Navigate; 
             <textarea rows={3} maxLength={350} value={description} onChange={(event) => setDescription(event.target.value)} placeholder="Tell us briefly what this business is about" />
           </label>
           {error && <p className="form-message error" role="alert">{error}</p>}
-          <p className="form-hint">Only a demonstration company is created in this browser. You do not request CUIT, bank account, branches or real information.</p>
+          <p className="form-hint">Only a local company is created in this browser. You do not request CUIT, bank account, branches or real information.</p>
           <div className="form-actions">
             <button type="button" className="button button-secondary" onClick={() => navigate('/inicio')} disabled={busy}>Cancel</button>
-            <button type="submit" className="button button-primary" disabled={busy}>{busy ? 'Creando…' : 'Create a DEMO company'}</button>
+            <button type="submit" className="button button-primary" disabled={busy}>{busy ? 'Creando…' : "Create a company"}</button>
           </div>
         </form>
       </section>
@@ -67,7 +67,7 @@ export function CreateBusinessPage({ navigate, profile }: { navigate: Navigate; 
         <span className="feature-icon mint"><Icon name="shield" size={25}/></span>
         <h2>Initial liability</h2>
         <p>In the prototype, the profile "{profile.displayName}» will be the historical founder and initial administrative holder of this company.</p>
-        <div className="form-aside-note"><Icon name="users" size={19}/><span>Only one active DEMO membership is generated. Invitation to collaborators and transfer of title remain pending.</span></div>
+        <div className="form-aside-note"><Icon name="users" size={19}/><span>Only one active membership is generated. Invitation to collaborators and transfer of title remain pending.</span></div>
       </aside>
     </div>
   </>

@@ -82,7 +82,7 @@ export function createTransferGateway(token:string,businessId:string,fetchImpl?:
   return {
     async create(body:TransferCommand,key:string):Promise<TransferRecord>{
       validateTransfer(body)
-      if(!UUID_V4_PATTERN.test(key))throw new TypeError('La Idempotency-Key debe ser UUID v4.')
+      if(!UUID_V4_PATTERN.test(key))throw new TypeError('The Idempotency-Key must be a UUID v4.')
       try{
         return parseTransfer(await api.request<unknown>(root,{method:'POST',body,idempotencyKey:key}),businessId)
       }catch(err){

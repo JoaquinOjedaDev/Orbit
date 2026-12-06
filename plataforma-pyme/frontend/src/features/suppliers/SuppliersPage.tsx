@@ -51,7 +51,7 @@ export function SuppliersPage({
     if (editingId === null) return
     if (editingId === 'new') {
       await demoGateway.createSupplier(business.id, input)
-      setNotice('DEMO Provider created for only "' + business.name + '».')
+      setNotice("Provider created for only \"" + business.name + '».')
     } else {
       await demoGateway.updateSupplier(business.id, editingId, input)
       setNotice('Updated supplier\'s statement. No actual purchases or payment terms were modified.')
@@ -71,7 +71,7 @@ export function SuppliersPage({
       setStatusFilter('TODOS')
       setNotice(next === 'INACTIVO'
         ? 'Supplier disabled without deleting your tab. Historical purchases will be linked later.'
-        : 'Supplier reactivated in this company DEMO.')
+        : 'Supplier reactivated in this company.')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not update status.')
     } finally {
@@ -82,7 +82,7 @@ export function SuppliersPage({
   return <>
     <div className="page-heading">
       <div>
-        <p className="eyebrow">OPERATIONS · DEMO COMPANY</p>
+        <p className="eyebrow">OPERATIONS · company</p>
         <h1>Suppliers</h1>
         <p>Contacts and trading conditions of "{business.name}».</p>
       </div>
@@ -101,7 +101,7 @@ export function SuppliersPage({
 
     <div className="informational-note supplier-info-note">
       <Icon name="shield" size={19}/>
-      <span>Independent suppliers per company. No purchases or vouchers linked yet. The informed promotions do not generate automatic discounts and contacts are only demonstration.</span>
+      <span>Independent suppliers per company. No purchases or vouchers linked yet. The informed promotions do not generate automatic discounts and contacts are only local.</span>
     </div>
 
     {notice && <p className="form-message success supplier-message" role="status">{notice}</p>}
@@ -171,7 +171,7 @@ export function SuppliersPage({
             <p>- You're sure? {supplier.status === 'ACTIVO' ? 'deactivate' : 'reactivate'} «{supplier.name}»? The file will not be deleted. Historical relations will be preserved when there are purchases.</p>
             <div>
               <button className="button button-secondary" type="button" disabled={busy} onClick={() => setConfirmationId(null)}>Cancel</button>
-              <button className="button button-primary" type="button" disabled={busy} onClick={() => changeStatus(supplier)}>{busy ? 'Procesando…' : 'Confirm'}</button>
+              <button className="button button-primary" type="button" disabled={busy} onClick={() => changeStatus(supplier)}>{busy ? 'Processing…' : 'Confirm'}</button>
             </div>
           </div>}
         </article>)}

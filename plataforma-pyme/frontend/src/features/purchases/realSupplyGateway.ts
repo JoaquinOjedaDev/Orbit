@@ -142,7 +142,7 @@ export function purchaseStatusPresentation(status:Purchase['status']):{
   label:string; tone:'pending'|'confirmed'|'neutral'
 } {
   switch(status){
-    case 'REGISTRADA': return {label:'REGISTRADA · PENDING RECEPTION',tone:'pending'}
+    case 'REGISTRADA': return {label:'RECORDED · PENDING RECEIPT',tone:'pending'}
     case 'RECIBIDA': return {label:'RECIBIDA',tone:'confirmed'}
     case 'CERRADA_SIN_RECEPCION': return {label:'CLOSED WITHOUT RECEPTION',tone:'neutral'}
     case 'CANCELADA': return {label:'CANCELADA',tone:'neutral'}
@@ -327,7 +327,7 @@ export async function inspectReceipt(
   }
 }
 export function missingReceiptMessage(status:Purchase['status']):string {
-  if(status==='REGISTRADA')return 'There is not yet a confirmed receipt voucher for this purchase. The purchase follows REGISTRADA. If you have an outstanding attempt saved, the same key is retained: no new receipt was sent. Before retrying check your assignment to headquarters and their permits.'
+  if(status==='REGISTRADA')return 'There is not yet a confirmed receipt voucher for this purchase. The purchase remains recorded. If you have an outstanding attempt saved, the same key is retained: no new receipt was sent. Before retrying check your assignment to headquarters and their permits.'
   if(status==='RECIBIDA')return 'The purchase is RECEIVED, but the API did not allow you to check the voucher. Do not receive the purchase again. Update and review the access with the administrator.'
   return 'No additional receipts were received.'
 }

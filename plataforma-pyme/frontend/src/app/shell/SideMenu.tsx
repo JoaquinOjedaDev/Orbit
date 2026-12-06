@@ -99,11 +99,11 @@ export function Sidebar({
           )}
         </div>
         <div className="sidebar-foot">
-          <div className="sidebar-foot-card" title={compact ? 'Demonstration environment. No actual operations or payments.' : undefined}>
+          <div className="sidebar-foot-card" title={compact ? "Local workspace. No actual operations or payments." : undefined}>
             <div className="sidebar-foot-icon"><Icon name="shield" size={17}/></div>
-            <div className="sidebar-foot-copy"><strong>Demonstration environment</strong><span>No real operations, no payments.</span></div>
+            <div className="sidebar-foot-copy"><strong>Local workspace</strong><span>No real operations, no payments.</span></div>
           </div>
-          <span className="sidebar-version">Orbit Demo</span>
+          <span className="sidebar-version">Orbit</span>
         </div>
       </aside>
     </>

@@ -1,6 +1,6 @@
 # Run Orbit locally
 
-## Demo
+## Browser workspace
 
 From the repo root, run with Node.js 24:
 
@@ -12,7 +12,7 @@ npm run dev
 
 Open `http://localhost:5173/inicio` on the machine running the frontend. Sample data stays in your browser.
 
-Harbor Coffee, Northside Goods, and Bright Studio include sample purchases, inventory, sales, expenses, cash sessions, and team records. The public demo uses browser storage only. It does not connect to the API, a database, or payment providers.
+Harbor & Finch Coffee, Northline Outfitters, and Juniper & Ink include 30 days of purchases, inventory, sales, expenses, cash sessions, and named team records. These are fictional businesses with realistic activity. The public workspace uses browser storage only. It does not connect to the API, a database, or payment providers.
 
 ## Full app
 

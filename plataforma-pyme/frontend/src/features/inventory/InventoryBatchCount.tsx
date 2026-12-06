@@ -99,7 +99,7 @@ export function InventoryBatchCount({
       )
       if (operation.kind !== 'BATCH_COUNT') throw new Error('Unexpected count response.')
       const modified = operation.lines.filter((line) => line.deltaMilli !== 0).length
-      onDone('Saved DEMO control: ' + operation.lines.length + ' revised articles and ' + modified +
+      onDone("Saved control: " + operation.lines.length + ' revised articles and ' + modified +
         ' stock adjustments. Items not counted were not modified.')
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Could not confirm session.')
@@ -114,7 +114,7 @@ export function InventoryBatchCount({
       <span className="feature-icon blue"><Icon name="boxes" size={24}/></span>
       <div>
         <h2>Stock Control · Counting by Location</h2>
-        <p>Count several items, review differences and apply all adjustments to a single DEMO operation.</p>
+        <p>Count several items, review differences and apply all adjustments to a single operation.</p>
       </div>
     </div>
     <div className="informational-note inventory-note">
@@ -164,7 +164,7 @@ export function InventoryBatchCount({
                   {input.trim() && <button type="button" onClick={() => write(item.id, '')}>Not counting</button>}
                 </div>
               </div>
-              <div className="inventory-audit-difference"><small>Diferencia</small>
+              <div className="inventory-audit-difference"><small>Difference</small>
                 <strong className={delta === null ? 'muted' : delta > 0 ? 'positive' : delta < 0 ? 'negative' : 'muted'}>
                   {delta === null ? 'Not counting' : delta === 0 ? 'No difference' : (delta > 0 ? '+ ' : '− ') + quantityText(Math.abs(delta), item.unit)}
                 </strong>
@@ -207,7 +207,7 @@ export function InventoryBatchCount({
       <div className="form-actions">
         <button type="button" className="button button-secondary" disabled={busy} onClick={() => setStage('count')}>Re-amend</button>
         <button type="button" className="button button-primary" disabled={busy} onClick={() => void confirm()}>
-          <Icon name="shield" size={17}/>{busy ? 'Confirmando…' : 'Confirm DEMO control'}
+          <Icon name="shield" size={17}/>{busy ? 'Confirming…' : "Confirm control"}
         </button>
       </div>
     </div>}

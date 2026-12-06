@@ -172,11 +172,11 @@ export function SupplierForm({
         </label>
       </div>
 
-      <p className="form-hint supplier-form-warning">Registration is local DEMO. Do not enter real personal contacts or confidential business information. Messages are not sent or promotions validated.</p>
+      <p className="form-hint supplier-form-warning">Supplier records are saved in this browser. Messages are not sent and promotions are not verified.</p>
       {error && <p className="form-message error" role="alert">{error}</p>}
       <div className="form-actions">
         <button type="button" className="button button-secondary" onClick={onCancel} disabled={saving}>Cancel</button>
-        <button type="submit" className="button button-primary" disabled={saving}>{saving ? 'Guardando…' : supplier ? 'Save Provider' : 'Add DEMO Provider'}</button>
+        <button type="submit" className="button button-primary" disabled={saving}>{saving ? 'Guardando…' : supplier ? 'Save Provider' : "Add Provider"}</button>
       </div>
     </form>
   </section>

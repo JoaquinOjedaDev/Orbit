@@ -55,7 +55,7 @@ export function SupplierDetailDialog({
   >
     <div className="catalog-detail-body">
       <div className="catalog-detail-topline">
-        <p className="eyebrow">PROVEDER SHEET · DEMO</p>
+        <p className="eyebrow">PROVEDER SHEET</p>
         <button type="button" className="icon-button" onClick={onClose} aria-label="Close supplier"><Icon name="close" size={20}/></button>
       </div>
       <header className="supplier-detail-header">
@@ -120,7 +120,7 @@ export function SupplierDetailDialog({
       <section className="supplier-detail-box supplier-detail-notes">
         <h3><Icon name="book" size={19}/> Trade observations</h3>
         <p>{supplier.notes || 'No comment.'}</p>
-        <small>Internal information saved only in this demo browser.</small>
+        <small>Internal information saved only in this workspace browser.</small>
       </section>
       <section className="supplier-detail-box supplier-detail-related">
         <h3><Icon name="shopping" size={19}/> Purchases and related products</h3>

@@ -55,8 +55,8 @@ export function ExpensesPage({ business, locations, expenses, snapshot }: {
         financialAccountId: financialAccountId || null,
         locationId: locationId || null, notes,
       }, requestId)
-      setNotice('DEMO expenditure registered: ' + record.description +
-        (record.cashSessionId ? '. Efectivo vinculado a la jornada abierta.' :
+      setNotice("expenditure registered: " + record.description +
+        (record.cashSessionId ? '. Cash linked to the open session.' :
           '. No real bank account or cash balance outside a session was changed.'))
       setFormOpen(false)
       setRequestId('demo-expense-request-' + crypto.randomUUID())
@@ -68,11 +68,11 @@ export function ExpensesPage({ business, locations, expenses, snapshot }: {
 
   return <>
     <div className="page-heading">
-      <div><p className="eyebrow">FINANCES · DEMO COMPANY</p><h1>Expenses</h1>
+      <div><p className="eyebrow">FINANCES · company</p><h1>Expenses</h1>
         <p>Operational discharges of {business.name} and its means of payment declared.</p>
       </div>
       <button className="button button-primary" type="button" onClick={() => { setFormOpen((open) => !open); setError(''); setNotice('') }}>
-        <Icon name={formOpen ? 'close' : 'plus'} size={18}/>{formOpen ? 'Close form' : 'Registrar gasto'}
+        <Icon name={formOpen ? 'close' : 'plus'} size={18}/>{formOpen ? 'Close form' : 'Record expense'}
       </button>
     </div>
     <section className="sales-kpis">
@@ -81,7 +81,7 @@ export function ExpensesPage({ business, locations, expenses, snapshot }: {
       <div><span className="feature-icon mint"><Icon name="credit"/></span><small>Declared cash payments</small><strong>{moneyDisplay(cash)}</strong></div>
     </section>
     <div className="informational-note"><Icon name="shield" size={18}/><span>
-      <strong>DEMO registration, not bank reconciliation.</strong> A purchase in Purchases does not automatically represent a paid expense. The outflows are recorded only once here; only the cash expenses associated with an open day make up the cash count of that box.
+      <strong>Local record, not bank reconciliation.</strong> A purchase in Purchases does not automatically represent a paid expense. The outflows are recorded only once here; only the cash expenses associated with an open day make up the cash count of that box.
     </span></div>
     {notice && <p className="form-message success" role="status">{notice}</p>}
     {formOpen && <section className="form-panel cash-form">
@@ -131,7 +131,7 @@ export function ExpensesPage({ business, locations, expenses, snapshot }: {
         <div className="form-actions"><button type="button" disabled={busy} className="button button-secondary"
           onClick={() => setFormOpen(false)}>Cancel</button>
           <button type="submit" className="button button-primary" disabled={busy}>
-            <Icon name="receipt" size={17}/>{busy ? 'Guardando…' : 'Register DEMO expenditure'}
+            <Icon name="receipt" size={17}/>{busy ? 'Guardando…' : "Register expenditure"}
           </button>
         </div>
       </form>

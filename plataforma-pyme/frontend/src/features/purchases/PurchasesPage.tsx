@@ -54,7 +54,7 @@ export function PurchasesPage({
 
   return <>
     <div className="page-heading">
-      <div><p className="eyebrow">OPERATIONS · DEMO COMPANY</p><h1>Purchases</h1>
+      <div><p className="eyebrow">OPERATIONS · company</p><h1>Purchases</h1>
         <p>Purchases and receptions of "{business.name}», linked to your Catalog and Suppliers.</p></div>
       <button className="button button-primary" type="button" onClick={() => { setCreating((x) => !x); setNotice('') }}>
         <Icon name={creating ? 'close' : 'plus'} size={17}/>
@@ -62,7 +62,7 @@ export function PurchasesPage({
       </button>
     </div>
 
-    <section className="purchase-summary" aria-label="DEMO purchasing indicators">
+    <section className="purchase-summary" aria-label="purchasing indicators">
       <div><span className="feature-icon blue"><Icon name="receipt"/></span><small>Registered purchases</small><strong>{purchases.length}</strong></div>
       <div><span className="feature-icon orange"><Icon name="clock"/></span><small>Pending receipt</small><strong>{pending}</strong></div>
       <div><span className="feature-icon mint"><Icon name="shield"/></span><small>With confirmed reception</small><strong>{received}</strong></div>
@@ -105,7 +105,7 @@ export function PurchasesPage({
         <span className="feature-icon blue"><Icon name="shopping" size={25}/></span>
         <h3>You haven't registered purchases yet.</h3>
         <p>You can start with a directory provider or a free concept. To enter physical items, they must first exist in Catalog and a location suitable for storing.</p>
-        {!creating && <button type="button" className="button button-primary" onClick={() => setCreating(true)}><Icon name="plus" size={16}/> First purchase DEMO</button>}
+        {!creating && <button type="button" className="button button-primary" onClick={() => setCreating(true)}><Icon name="plus" size={16}/> First purchase </button>}
       </div>}
 
       {purchases.length > 0 && filtered.length === 0 && <div className="catalog-empty">

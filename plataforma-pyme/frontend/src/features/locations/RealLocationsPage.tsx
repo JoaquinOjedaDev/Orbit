@@ -223,7 +223,7 @@ export function RealLocationsPage({ token, userId, businessId, onNavigate, onUna
     </header> : <header className="e3-ops-heading e3-location-subview-header">
       <div className="e3-ops-heading-icon"><Icon name={locationView === 'editor' ? 'pin' : 'users'} size={29}/></div>
       <div className="e3-ops-heading-copy">
-        <span className="e3-ops-kicker">{business?.name ?? 'Company'} · Ubicaciones</span>
+        <span className="e3-ops-kicker">{business?.name ?? 'Company'} · Locations</span>
         <h1>{locationView === 'editor' ? (editingId ? 'Edit Location' : 'New location') : 'Headquarters allocations'}</h1>
         <p>{locationView === 'editor' ? (focusLocation?.name ?? 'New headquarters') : (selected?.name ?? 'Sede seleccionada')}</p>
       </div>

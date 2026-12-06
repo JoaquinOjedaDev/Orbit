@@ -294,7 +294,7 @@ test('la conversión por total solo construye unit_cost_cents, sin cambiar catá
 
 test('REGISTRADA muestra recepción pendiente ámbar y RECIBIDA confirmación verde',()=>{
   assert.deepEqual(purchaseStatusPresentation('REGISTRADA'),{
-    label:'REGISTRADA · PENDING RECEPTION',tone:'pending'
+    label:'RECORDED · PENDING RECEIPT',tone:'pending'
   })
   assert.deepEqual(purchaseStatusPresentation('RECIBIDA'),{
     label:'RECIBIDA',tone:'confirmed'

@@ -141,7 +141,7 @@ export function RealWorkspaceShell({ token, userId, userName, path, businessId,
       </div>
       <div className="rw-topbar-actions">
         <span className="rw-real-badge">REAL</span>
-        <a className="rw-demo-link rw-demo-topbar" href="/inicio">Enter DEMO</a>
+        <a className="rw-demo-link rw-demo-topbar" href="/inicio">Enter </a>
         <label className="rw-company-select-label">Company
           <select aria-label="Change of company REAL" value={active?.id ?? ''}
             disabled={state !== 'ready' || companies.length === 0}
