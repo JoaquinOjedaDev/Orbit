@@ -16,8 +16,8 @@ test('convierte importes ARS a centavos sin decimales binarios', () => {
   assert.equal(parseMoneyCents('0,01'), 1)
   assert.equal(parseMoneyCents('100'), 10000)
   assert.equal(parseMoneyCents(''), null)
-  assert.equal(moneyInput(125050), '1250,50')
-  assert.match(moneyDisplay(125050), /1\.250,50/)
+  assert.equal(moneyInput(125050), '1250.50')
+  assert.match(moneyDisplay(125050), /ARS\s*1,250\.50/)
 })
 test('rechaza formatos ambiguos, montos negativos y más de dos decimales', () => {
   for (const input of ['1.250,50', '-1', '1,234', '1e5', 'NaN', '1.2.3', '1234567890', ' 1 2 ']) {

@@ -38,7 +38,7 @@ export function SaleCatalogPicker({
 
   return <section className="sales-picker" aria-label="Visual Article Selector">
     <div className="sales-subheading">
-      <div><h3>Select articles</h3><p>I chose products or services from the catalog. You can also load them from the form below.</p></div>
+      <div><h3>Select articles</h3><p>Choose products or services from the catalog. You can also load them from the form below.</p></div>
       <span className="small-pill">{visible.length} Articles</span>
     </div>
     <div className="sales-picker-filters">
@@ -63,22 +63,22 @@ export function SaleCatalogPicker({
           const atLimit = !selectedIds.has(item.id) && selectedIds.size >= 30
           return <article key={item.id} className={'salts-product-card' + (outOfStock ? ' is-out' : '')}>
             <div className="sales-product-card-top">
-              <DemoPhoto imageKey={demoImageKey('catalog', business.id, item.id)} alt={'Imagen de ' + item.name}
+              <DemoPhoto imageKey={demoImageKey('catalog', business.id, item.id)} alt={'Image of ' + item.name}
                 fallback={<Icon name={service ? 'briefcase' : 'package'} size={23}/>} className="sales-product-photo feature-icon blue"/>
               <span className="sales-product-category">{item.category}</span>
             </div>
             <strong className="sales-product-name">{item.name}</strong>
-            <span className="sales-product-sku">{item.sku ? 'SKU: ' + item.sku : 'Sin SKU'}</span>
+            <span className="sales-product-sku">{item.sku ? 'SKU: ' + item.sku : 'No SKU'}</span>
             <span className={'sales-product-stock' + (outOfStock ? ' is-out' : '')}>
-              {service ? 'Service · no physical stock' : noLocation ? 'I chose a location to check stock' :
-                outOfStock ? 'Stockless available' : quantityText(available - selected, item.unit) + ' disponibles'}
+              {service ? 'Service · no physical stock' : noLocation ? 'Choose a location to check stock' :
+                outOfStock ? 'Out of stock' : quantityText(available - selected, item.unit) + ' available'}
             </span>
             <div className="sales-product-footer">
               <strong>{moneyDisplay(item.priceCents)}</strong>
               <button type="button" className="button button-primary" disabled={noLocation || outOfStock || atLimit}
                 onClick={() => onAdd(item.id)}>
                 <Icon name="plus" size={15}/>
-                {selected > 0 ? 'Agregar otro' : 'Add'}
+                {selected > 0 ? 'Add another' : 'Add'}
               </button>
             </div>
             {selected > 0 && <small className="sales-product-selected">In the cart: {quantityText(selected, item.unit)}</small>}

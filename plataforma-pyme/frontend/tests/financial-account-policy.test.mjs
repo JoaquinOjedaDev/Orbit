@@ -53,7 +53,7 @@ test('rechaza alias demasiado corto, con espacios internos o caracteres inseguro
 
 test('valida 22 dígitos del CBU/CVU sólo por sintaxis, no por acreditación real', () => {
   for (const identifier of ['123456789', 'ab'.repeat(11), '0'.repeat(23)]) {
-    assert.throws(() => normalizeFinancialAccountInput({ ...bank, identifier }), /22 dígitos|CBU/)
+    assert.throws(() => normalizeFinancialAccountInput({ ...bank, identifier }), /22 digits|22 characters|CBU/)
   }
   assert.equal(normalizeFinancialAccountInput({
     ...wallet, identifier: '0'.repeat(22),
@@ -74,7 +74,7 @@ test('bloquea texto excesivo o saltos de línea en nombre, alias e institución'
 
 test('en lista se oculta el CBU/CVU salvo sus últimos cuatro caracteres', () => {
   assert.equal(maskedAccountIdentifier('0000000000000000000123').endsWith('0123'), true)
-  assert.equal(maskedAccountIdentifier(''), 'No informado')
+  assert.equal(maskedAccountIdentifier(''), 'Not provided')
   assert.ok(!maskedAccountIdentifier('0000000000000000000123').includes('0000000000000000000123'))
 })
 

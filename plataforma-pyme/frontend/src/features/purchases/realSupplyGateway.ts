@@ -43,7 +43,7 @@ export function validateSupplierContact(input:SupplierContactDraft):SupplierCont
   if(values.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email))
     throw new RangeError('Email: Invalid address.')
   if(values.instagram&&!/^@?[a-zA-Z0-9._]{1,30}$/.test(values.instagram))
-    throw new RangeError('Instagram: usá un nombre de usuario, por ejemplo @proveedor.')
+    throw new RangeError('Enter an Instagram username, for example @samplesupplier.')
   for(const field of ['maps_url','website'] as const){
     if(!values[field])continue
     let url:URL
@@ -71,11 +71,11 @@ export const SUPPLIER_PAYMENT_METHODS=[
 ] as const
 export type SupplierPaymentMethod=typeof SUPPLIER_PAYMENT_METHODS[number]
 export const SUPPLIER_PAYMENT_LABELS:Record<SupplierPaymentMethod,string>={
-  EFECTIVO:'Cash',TRANSFERENCIA:'Transferencia',MERCADO_PAGO:'Mercado Pago',
-  CUENTA_DNI:'ID account',TARJETA:'Tarjeta',CHEQUE:'Cheque',
+  EFECTIVO:'Cash',TRANSFERENCIA:'Bank transfer',MERCADO_PAGO:'Mercado Pago',
+  CUENTA_DNI:'Cuenta DNI',TARJETA:'Card',CHEQUE:'Cheque',
   CUENTA_CORRIENTE:'Current account',
 }
-export const SUPPLIER_WEEKDAYS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'] as const
+export const SUPPLIER_WEEKDAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'] as const
 export type SupplierPromotionRule={
   id:string
   days:number[] // 0=Lunes ... 6=Domingo; []=sin días específicos

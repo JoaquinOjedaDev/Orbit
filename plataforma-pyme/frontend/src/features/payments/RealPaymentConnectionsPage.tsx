@@ -114,7 +114,7 @@ export function RealPaymentConnectionsPage({ token, userId, businessId, onNaviga
         <h1>Means of collection</h1>
         <p>{EXHIBITION_UI ? 'The QR exhibit does not link accounts or charge money. Real sales continue to use stated payments.' : 'Set up how you want to collect from your company. Integration with Mercado Pago starts in trial mode.'}</p>
       </div>
-      <span className="mp-mode-pill">{EXHIBITION_UI ? 'QR NOT PAYABLE' : 'SIMULACIÓN'}</span>
+      <span className="mp-mode-pill">{EXHIBITION_UI ? 'QR NOT PAYABLE' : 'SIMULATION'}</span>
     </div>
     {loading && <p role="status">Consulting company and means of collection...</p>}
     {error && <p className="mp-message mp-error" role="alert">{error}</p>}
@@ -125,7 +125,7 @@ export function RealPaymentConnectionsPage({ token, userId, businessId, onNaviga
           <p>{company.name} · No linked account or cash register</p></div>
         <span className="mp-state mp-active">Available</span>
       </div>
-      <p>The point of sale can generate a synthetic QR with the amount and detail of each transaction. It does not connect to Pay Market, does not create external orders or confirm payments.</p>
+      <p>The point of sale can generate a synthetic QR with the amount and detail of each transaction. It does not connect to Mercado Pago, does not create external orders or confirm payments.</p>
       <div className="mp-actions">
         <button type="button" className="mp-outline" onClick={() => onNavigate('/real/empresas/'+businessId+'/pos')}>Go to the point of sale</button>
         <button type="button" className="mp-outline" onClick={() => onNavigate('/real/empresas/'+businessId+'/cobros-qr')}>See previous exhibitions</button>
@@ -171,10 +171,10 @@ export function RealPaymentConnectionsPage({ token, userId, businessId, onNaviga
         </button>
       </div>
       {!canManage && <p className="mp-footnote">Your role allows you to check this setting, but not modify it.</p>}
-      <p className="mp-footnote">This account is NOT connected to Pay Market. It allows generating DEMO ID QR and simulating events, but does not credit funds. On a disposable QA basis, an explicit later closure can register an internal sale and discount stock.</p>
+      <p className="mp-footnote">This account is NOT connected to Mercado Pago. It allows generating DEMO ID QR and simulating events, but does not credit funds. On a disposable QA basis, an explicit later closure can register an internal sale and discount stock.</p>
     </div>}
     {!EXHIBITION_UI && !loading && company && sharedQa?.enabled && <div className="mp-official-card"
-      aria-label="Caja Mercado Pago QA compartido">
+      aria-label="Shared Mercado Pago QA register">
       <div className="mp-connection-head">
         <div>
           <span className="mp-eyebrow">QA · Automatic Association</span>
@@ -222,7 +222,7 @@ export function RealPaymentConnectionsPage({ token, userId, businessId, onNaviga
       <dl className="mp-fields">
         <div><dt>OAuth TEST account</dt><dd>{officialConnection.status==='ACTIVA'?'Vinculada':'No vinculada'}</dd></div>
         <div><dt>Test Seller</dt><dd>{officialConnection.mp_user_id??'No Associated Account'}</dd></div>
-        <div><dt>Caja Mercado Pago</dt><dd>{officialConnection.external_pos_id??'Pending Setup'}</dd></div>
+        <div><dt>Mercado Pago register</dt><dd>{officialConnection.external_pos_id??'Pending Setup'}</dd></div>
         <div><dt>Modo</dt><dd>Dynamic QR commands · test environment</dd></div>
       </dl>
       <p className="mp-footnote">Before generating official QRs, create a Payment Market app for testing, a Seller Test account and your branch/box in Developers. Cash IDs are checked when creating the order on the provider.</p>

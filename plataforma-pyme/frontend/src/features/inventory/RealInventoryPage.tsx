@@ -1,3 +1,4 @@
+import { englishLabel } from '../../app/labels.ts'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ApiHttpError } from '../../api/httpClient.ts'
 import type { RealBusiness } from '../businesses/businessGateway.ts'
@@ -29,7 +30,7 @@ type Props = {
 }
 type Tab = 'balances'|'movements'
 function formatDate(v:string):string {
-  return new Intl.DateTimeFormat('es-AR',{dateStyle:'short',timeStyle:'short'}).format(new Date(v))
+  return new Intl.DateTimeFormat('en-AR',{dateStyle:'short',timeStyle:'short'}).format(new Date(v))
 }
 function shortId(v:string):string { return v.slice(0,8)+'…' }
 
@@ -319,13 +320,13 @@ export function RealInventoryPage({token,userId,userDisplayName,businessId,onNav
         <label>Location
           <select aria-label="Location" value={locationId} disabled={dataLoading||balancesMoreLoading||movementsMoreLoading} onChange={e=>{resetRead();setLocationId(e.target.value)}}>
             <option value="">All locations</option>
-            {locations.map(x=><option key={x.id} value={x.id}>{x.name} · {x.status}</option>)}
+            {locations.map(x=><option key={x.id} value={x.id}>{x.name} · {englishLabel(x.status)}</option>)}
           </select>
         </label>
         <label>Catalogue article loaded
           <select aria-label="Catalogue article loaded" value={catalogItemId} disabled={dataLoading||balancesMoreLoading||movementsMoreLoading} onChange={e=>{resetRead();setCatalogItemId(e.target.value)}}>
             <option value="">All articles</option>
-            {catalog.filter(x=>x.item_type==='BIEN').map(x=><option key={x.id} value={x.id}>{x.name} · {x.unit} · {x.status}</option>)}
+            {catalog.filter(x=>x.item_type==='BIEN').map(x=><option key={x.id} value={x.id}>{x.name} · {englishLabel(x.unit)} · {englishLabel(x.status)}</option>)}
           </select>
         </label>
         <button type="button" className="real-auth-secondary" disabled={dataLoading||metadataLoading||balancesMoreLoading||movementsMoreLoading} onClick={refresh}>
@@ -342,7 +343,7 @@ export function RealInventoryPage({token,userId,userDisplayName,businessId,onNav
       {catalogHasMore&&<div className="real-inventory-catalog-hint">
         Selector contains {catalog.length} There may be more items.
         <button type="button" className="real-auth-link" disabled={catalogLoading} onClick={()=>void loadMoreCatalog()}>
-          {catalogLoading?'Consultando…':'Load more tiles'}
+          {catalogLoading?'Loading...':'Load more tiles'}
         </button>
       </div>}
       <div className="real-inventory-tabs e3-inventory-tabs" role="group" aria-label="Inventory view">

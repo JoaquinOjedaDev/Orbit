@@ -32,9 +32,9 @@ export function RealPhotoDraftPicker({ files, onChange, maximum, title, disabled
     onChange(next)
   }
   return <fieldset className="e3-photo-draft">
-    <legend>{title} (opcional)</legend>
-    <p>You can choose {maximum===1?'an image':'hasta '+maximum+' imágenes'} Now. First, the tab is saved; then the photos are loaded using their REAL ID. You can also add them later from the tab.</p>
-    <label>Select {maximum===1?'fotografía':'fotografías'}
+    <legend>{title} (optional)</legend>
+    <p>You can choose {maximum===1?'an image':'up to '+maximum+' images'} Now. First, the tab is saved; then the photos are loaded using their REAL ID. You can also add them later from the tab.</p>
+    <label>Select {maximum===1?'photo':'photos'}
       <input type="file" accept="image/jpeg,image/png,image/webp" multiple={maximum>1}
         disabled={disabled} onChange={event=>{select(event.target.files);event.target.value=''}}/>
     </label>

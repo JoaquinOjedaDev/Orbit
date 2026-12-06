@@ -1,3 +1,4 @@
+import { englishLabel } from '../../app/labels.ts'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { ApiHttpError } from '../../api/httpClient.ts'
@@ -21,10 +22,10 @@ type Props = {
   onUnauthorized: () => void
 }
 
-const money = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS' })
+const money = new Intl.NumberFormat('en-AR', { style: 'currency', currency: 'ARS' })
 function cents(value: number): string { return money.format(value / 100) }
 function date(value: string): string {
-  return new Intl.DateTimeFormat('es-AR', { dateStyle: 'short', timeStyle: 'short' })
+  return new Intl.DateTimeFormat('en-AR', { dateStyle: 'short', timeStyle: 'short' })
     .format(new Date(value))
 }
 function qty(value: number): string {
@@ -254,7 +255,7 @@ export function RealSalesPage({ token, userId, userDisplayName, businessId, onNa
       </button>
     </header>
     <p className="real-auth-note"><strong>Just reading.</strong> No sales, no stock change or payment is credited here. The means of payment for the voucher are statements, not confirmations from banks or Mercado Pago.</p>
-    {company && <div className="real-ops-toolbar"><strong>{company.name}</strong><span>{company.membership.role.replaceAll('_', ' ')}</span></div>}
+    {company && <div className="real-ops-toolbar"><strong>{company.name}</strong><span>{englishLabel(company.membership.role)}</span></div>}
     {metadataError && <p role="status" className="real-auth-message real-ops-warning">{metadataError}</p>}
     {status==='ready'&&<div className="e3-sales-loaded-summary" aria-label="Summary of loaded sales">
       <div><span>Loaded sales</span><strong>{rows.length}</strong></div>
@@ -276,7 +277,7 @@ export function RealSalesPage({ token, userId, userDisplayName, businessId, onNa
             setDetailLoading(false); setDetailError(''); setPageError(''); setListError('')
           }}>
           <option value="">All authorized locations</option>
-          {locations.map(loc => <option value={loc.id} key={loc.id}>{loc.name} · {loc.status}</option>)}
+          {locations.map(loc => <option value={loc.id} key={loc.id}>{loc.name} · {englishLabel(loc.status)}</option>)}
         </select>
       </label>
       <button type="button" className="real-auth-secondary" onClick={refresh} disabled={status === 'loading'}>
@@ -287,7 +288,7 @@ export function RealSalesPage({ token, userId, userDisplayName, businessId, onNa
       <div className="real-sales-list-title"><h2>Confirmed sales</h2>
         <small>{status === 'ready'
           ? rows.length + ' cargadas · ' + (hasMore ? 'Listado parcial' : 'End of list consulted')
-          : status === 'error' ? 'Query Error' : 'Consultando…'}</small>
+          : status === 'error' ? 'Query Error' : 'Loading...'}</small>
       </div>
       {status === 'loading' && <p role="status">Checking authorized sales from FastAPI...</p>}
       {status === 'error' && <p role="alert" className="real-auth-message real-auth-error">{listError} <button type="button" className="real-auth-link" onClick={refresh}>Retry Consultation</button></p>}
@@ -301,7 +302,7 @@ export function RealSalesPage({ token, userId, userDisplayName, businessId, onNa
             <small>Sale {short(row.id)} · CONFIRMADA</small>
             <small className="e3-sales-actor">He recorded the sale: <strong>{actorName(row.created_by_id)}</strong></small>
           </div>
-          <button className="real-auth-secondary" type="button" onClick={() => void readDetail('id', row.id)}>See voucher</button>
+          <button className="real-auth-secondary" type="button" onClick={() => void readDetail('id', row.id)}>View receipt</button>
         </article>)}
       </div>}
       {status === 'ready' && hasMore && <button type="button" className="real-auth-secondary"
@@ -317,7 +318,7 @@ export function RealSalesPage({ token, userId, userDisplayName, businessId, onNa
             placeholder="xxxxxxxx-xxxx-4xxx-xxxx-xxxxxxxxxxxx" spellCheck={false} maxLength={36}/>
         </label>
         <button type="submit" className="real-auth-primary" disabled={detailLoading}>
-          {detailLoading ? 'Consultando…' : 'Consultar solicitud'}
+          {detailLoading ? 'Loading...' : 'Consultar solicitud'}
         </button>
       </form>
     </section>

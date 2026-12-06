@@ -10,10 +10,10 @@ export const expenseCategories = {
   ALQUILER: 'Rental and services',
   INSUMOS: 'Inputs/materials (operational expenditure)',
   TRANSPORTE: 'Transport and logistics',
-  PERSONAL: 'Personal',
+  PERSONAL: 'Staff',
   IMPUESTOS: 'Taxes and fees',
-  MANTENIMIENTO: 'Mantenimiento',
-  OTROS: 'Otros',
+  MANTENIMIENTO: 'Maintenance',
+  OTROS: 'Other',
 } as const
 export type ExpenseCategory = keyof typeof expenseCategories
 export type ExpensePaymentMethod = SalePaymentMethod | 'OTRO_DECLARADO'
@@ -93,7 +93,7 @@ export function validCalendarDate(value: string): boolean {
     Number(value.slice(0, 4)) >= 2000 && Number(value.slice(0, 4)) <= 2100
 }
 export function normalizeExpense(input: ExpenseInput): ExpenseInput {
-  if (!input || !validCalendarDate(input.paidOn)) throw new Error('I chose a valid date.')
+  if (!input || !validCalendarDate(input.paidOn)) throw new Error('Choose a valid date.')
   if (input.locationId !== null && (typeof input.locationId !== 'string' ||
       !/^demo-location-[a-f0-9-]{36}$/.test(input.locationId))) {
     throw new Error('Invalid spending location.')
@@ -109,12 +109,12 @@ export function normalizeExpense(input: ExpenseInput): ExpenseInput {
     paidOn: input.paidOn, locationId: input.locationId,
     category: input.category, paymentMethod: input.paymentMethod, financialAccountId,
     description: cashText(input.description, 'Expense description', 140, true),
-    notes: cashText(input.notes, 'Observaciones', 500),
+    notes: cashText(input.notes, 'Notes', 500),
     amountCents: cashCents(input.amountCents, 'Amount of expenditure'),
   }
 }
 export function normalizeClose(input: CashCloseInput): CashCloseInput {
-  if (!input) throw new Error('Enter the archaeology counted.')
+  if (!input) throw new Error('Enter the counted cash.')
   return {
     countedCashCents: cashCents(input.countedCashCents, 'Cash counted', true),
     notes: cashText(input.notes, 'Closing remarks', 500),

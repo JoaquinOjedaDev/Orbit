@@ -34,7 +34,7 @@ export function receiptDisplay(
   }
   const validDate=Date.parse(receipt.confirmed_at)
   const confirmedAt=Number.isFinite(validDate)
-    ?new Intl.DateTimeFormat('es-AR',{dateStyle:'medium',timeStyle:'short'}).format(new Date(validDate))
+    ?new Intl.DateTimeFormat('en-AR',{dateStyle:'medium',timeStyle:'short'}).format(new Date(validDate))
     :'Date and time not available'
   return {
     receiptId:receipt.id,

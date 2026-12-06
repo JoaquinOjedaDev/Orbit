@@ -3,21 +3,21 @@
  * No realiza operaciones de inventario, compras, venta ni autorizaciones reales.
  */
 export const catalogKindLabels = {
-  ELABORADO: 'Own elaboration',
-  REVENTA: 'Re-invented product',
-  INSUMO: 'Insumo / material',
+  ELABORADO: 'Made in-house',
+  REVENTA: 'Resale item',
+  INSUMO: 'Input or material',
   SERVICIO: 'Service',
 } as const
 export type CatalogKind = keyof typeof catalogKindLabels
 
 export const catalogUnitLabels = {
   UNIDAD: 'Unit',
-  GRAMO: 'Gramo',
-  KILOGRAMO: 'Kilogramo',
-  MILILITRO: 'Mililitro',
-  LITRO: 'Litro',
-  PAQUETE: 'Paquete',
-  CAJA: 'Cash register',
+  GRAMO: 'Gram',
+  KILOGRAMO: 'Kilogram',
+  MILILITRO: 'Milliliter',
+  LITRO: 'Liter',
+  PAQUETE: 'Pack',
+  CAJA: 'Box',
   SERVICIO: 'Service',
 } as const
 export type CatalogUnit = keyof typeof catalogUnitLabels
@@ -43,7 +43,7 @@ function cleanText(value: string, label: string, min: number, max: number): stri
   if (typeof value !== 'string') throw new Error(label + ': invalid value.')
   const result = value.trim().replace(/\s+/g, ' ')
   if (result.length < min || result.length > max) {
-    throw new Error(label + ' must have between ' + min + ' y ' + max + ' caracteres.')
+    throw new Error(label + ' must have between ' + min + ' and ' + max + ' characters.')
   }
   return result
 }
@@ -63,12 +63,12 @@ export function parseMoneyCents(input: string): number | null {
 
 export function moneyInput(cents: number | null): string {
   if (cents === null) return ''
-  return (cents / 100).toFixed(2).replace('.', ',')
+  return (cents / 100).toFixed(2)
 }
 
 export function moneyDisplay(cents: number | null): string {
-  if (cents === null) return 'A cotizar'
-  return new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', minimumFractionDigits: 2 }).format(cents / 100)
+  if (cents === null) return 'Price on request'
+  return new Intl.NumberFormat('en-AR', { style: 'currency', currency: 'ARS', minimumFractionDigits: 2 }).format(cents / 100)
 }
 
 export function normalizeCatalogInput(input: CatalogInput): CatalogInput {
@@ -90,9 +90,9 @@ export function normalizeCatalogInput(input: CatalogInput): CatalogInput {
     throw new Error('The Service unit is exclusive to service-type items.')
   }
   if (typeof input.sellable !== 'boolean') throw new Error('Please indicate explicitly whether it is offered for sale.')
-  for (const [label, cents] of [['precio', input.priceCents], ['costo', input.referenceCostCents]] as const) {
+  for (const [label, cents] of [['price', input.priceCents], ['cost', input.referenceCostCents]] as const) {
     if (cents !== null && (!Number.isSafeInteger(cents) || cents < 0 || cents > 99999999999)) {
-      throw new Error('El ' + label + ' must be expressed in whole non-negative cents.')
+      throw new Error('The ' + label + ' must be expressed in whole non-negative cents.')
     }
   }
   return {

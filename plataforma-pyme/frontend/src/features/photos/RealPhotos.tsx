@@ -114,14 +114,14 @@ export function RealPhotoManager({ token, owner, title, canManage, onUnauthorize
       <div className="e3-photo-grid">
         {photos.map((photo,i)=><figure className="e3-photo-card" key={photo.id}>
           <AuthenticatedPhoto token={token} owner={owner} photo={photo}
-            alt={title+(isCatalog?' — fotografía '+(i+1):'')}/>
-          <figcaption>{isCatalog&&i===0?'Portada':isCatalog?'Foto '+(i+1):'Foto actual'}
+            alt={title+(isCatalog?' - photo '+(i+1):'')}/>
+          <figcaption>{isCatalog&&i===0?'Cover':isCatalog?'Photo '+(i+1):'Current photo'}
             {canManage&&<button type="button" className="real-auth-secondary" disabled={busy}
               onClick={()=>void removePhoto(photo.id)}>Remove Photo</button>}</figcaption>
         </figure>)}
       </div>
       {canManage&&<div className="e3-photo-actions">
-        <label>{isCatalog?'Agregar fotos':'Select or replace photo'}
+        <label>{isCatalog?'Add photos':'Select or replace photo'}
           <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp"
             multiple={isCatalog} disabled={busy || (isCatalog&&photos.length>=maximum)}
             onChange={event=>void selectFiles(event)}/>

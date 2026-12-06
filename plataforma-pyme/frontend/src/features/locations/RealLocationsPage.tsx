@@ -1,3 +1,4 @@
+import { englishLabel } from '../../app/labels.ts'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Icon } from '../../app/Icon.tsx'
@@ -234,7 +235,7 @@ export function RealLocationsPage({ token, userId, businessId, onNavigate, onUna
     {!loading && business && <>
       {locationView === 'list' && <>
       <div className="e3-ops-context">
-        <span>Empresa: <strong>{business.name}</strong></span>
+        <span>Company: <strong>{business.name}</strong></span>
         <button className="real-auth-secondary" type="button" onClick={() => void refresh()} disabled={busy}>Update List</button>
       </div>
       <div className="e3-ops-summary" aria-label="Summary of locations">
@@ -261,10 +262,10 @@ export function RealLocationsPage({ token, userId, businessId, onNavigate, onUna
             <span className="e3-ops-location-icon"><Icon name="pin" size={21}/></span>
             <div className="e3-ops-card-flags">
               {loc.is_primary && <span className="e3-ops-pill e3-ops-pill-primary">Main</span>}
-              <span className={'e3-ops-pill ' + (loc.status === 'ACTIVA' ? 'e3-ops-pill-active' : 'e3-ops-pill-paused')}>{loc.status}</span>
+              <span className={'e3-ops-pill ' + (loc.status === 'ACTIVA' ? 'e3-ops-pill-active' : 'e3-ops-pill-paused')}>{englishLabel(loc.status)}</span>
             </div>
           </div>
-          <div className="e3-ops-card-title"><strong>{loc.name}</strong><span>{loc.kind.replaceAll('_', ' ')}</span></div>
+          <div className="e3-ops-card-title"><strong>{loc.name}</strong><span>{englishLabel(loc.kind)}</span></div>
           <p className="e3-ops-address">{loc.address || 'Unreported address'}</p>
           <div className="e3-ops-capabilities">
             <span className={loc.can_sell ? 'e3-ops-capability-on' : ''}><Icon name="receipt" size={15}/>{loc.can_sell ? 'Enabling sales' : 'No sales'}</span>
@@ -273,7 +274,7 @@ export function RealLocationsPage({ token, userId, businessId, onNavigate, onUna
           {loc.map_url && <a className="e3-ops-map-link" href={loc.map_url} target="_blank" rel="noopener noreferrer">See Map location</a>}
           {authorized && <div className="real-auth-actions e3-ops-card-actions">
             <button className="real-auth-secondary" type="button" disabled={busy || uncertain} onClick={() => openEdit(loc)}>Edit</button>
-            <button className="real-auth-secondary" type="button" disabled={busy || uncertain} onClick={() => void mutateLocation(loc, 'status')}>{loc.status === 'ACTIVA' ? 'Pausar' : 'Reactivar'}</button>
+            <button className="real-auth-secondary" type="button" disabled={busy || uncertain} onClick={() => void mutateLocation(loc, 'status')}>{loc.status === 'ACTIVA' ? 'Pausar' : 'Reactivate'}</button>
             {loc.status === 'ACTIVA' && !loc.is_primary && <button className="real-auth-secondary" type="button" disabled={busy || uncertain} onClick={() => void mutateLocation(loc, 'primary')}>Make Main</button>}
             <button className="real-auth-secondary" type="button" disabled={busy} onClick={() => void openAssignments(loc)}>Asignaciones</button>
           </div>}
@@ -295,7 +296,7 @@ export function RealLocationsPage({ token, userId, businessId, onNavigate, onUna
             <label className="real-ops-check"><input type="checkbox" checked={draft.can_store} onChange={(e) => setDraft((old) => ({ ...old, can_store:e.target.checked }))}/> Allow inventory</label>
           </div>
           <div className="real-auth-actions e3-ops-form-actions">
-            <button className="real-auth-primary" type="submit" disabled={busy || uncertain}>{busy ? 'Guardando…' : 'Guardar en PostgreSQL'}</button>
+            <button className="real-auth-primary" type="submit" disabled={busy || uncertain}>{busy ? 'Guardando…' : 'Save to PostgreSQL'}</button>
             <button className="real-auth-secondary" type="button" onClick={closeSubview} disabled={busy}>Cancel</button>
           </div>
         </form>
@@ -312,7 +313,7 @@ export function RealLocationsPage({ token, userId, businessId, onNavigate, onUna
             return <div className="real-ops-person" key={member.id}>
               <div className="e3-ops-person-identity">
                 <span className="e3-ops-avatar" aria-hidden="true">{member.display_name.slice(0, 1).toLocaleUpperCase('es-AR')}</span>
-                <div><strong>{member.display_name}</strong><small>{member.role.replaceAll('_', ' ')} · {activeAssignment ? 'ASIGNADO' : 'NO ASIGNADO'}</small></div>
+                <div><strong>{member.display_name}</strong><small>{englishLabel(member.role)} · {activeAssignment ? 'Assigned' : 'Not assigned'}</small></div>
               </div>
               <button className="real-auth-secondary" type="button" disabled={busy} onClick={() => void changeAssignment(member, activeAssignment ? 'REVOCADA' : 'ACTIVA')}>{activeAssignment ? 'Recall Assignment' : 'Assign to headquarters'}</button>
             </div>

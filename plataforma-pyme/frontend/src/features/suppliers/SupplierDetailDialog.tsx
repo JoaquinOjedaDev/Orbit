@@ -59,7 +59,7 @@ export function SupplierDetailDialog({
         <button type="button" className="icon-button" onClick={onClose} aria-label="Close supplier"><Icon name="close" size={20}/></button>
       </div>
       <header className="supplier-detail-header">
-        <DemoPhoto imageKey={demoImageKey('supplier', business.id, supplier.id)} alt={'Foto de ' + supplier.name}
+        <DemoPhoto imageKey={demoImageKey('supplier', business.id, supplier.id)} alt={'Photo of ' + supplier.name}
           fallback={supplier.name.slice(0, 1).toUpperCase()} className="supplier-monogram"/>
         <div>
           <div className="supplier-title-row">
@@ -76,19 +76,19 @@ export function SupplierDetailDialog({
           <h3><Icon name="user" size={19}/> Commercial details and contact</h3>
           <dl className="supplier-detail-fields">
             <div><dt>Contact person</dt><dd>{supplier.contactPerson || 'No informada'}</dd></div>
-            <div><dt>Phone</dt><dd>{supplier.phone || 'No informado'}</dd></div>
-            <div><dt>WhatsApp</dt><dd>{supplier.whatsapp || 'No informado'}</dd></div>
-            <div><dt>Email</dt><dd>{supplier.email || 'No informado'}</dd></div>
+            <div><dt>Phone</dt><dd>{supplier.phone || 'Not provided'}</dd></div>
+            <div><dt>WhatsApp</dt><dd>{supplier.whatsapp || 'Not provided'}</dd></div>
+            <div><dt>Email</dt><dd>{supplier.email || 'Not provided'}</dd></div>
             <div><dt>Address/reference</dt><dd>{supplier.address || 'No informada'}</dd></div>
-            <div><dt>Sitio web</dt><dd>{supplier.website || 'No informado'}</dd></div>
-            <div><dt>Instagram</dt><dd>{supplier.instagram || 'No informado'}</dd></div>
+            <div><dt>Website</dt><dd>{supplier.website || 'Not provided'}</dd></div>
+            <div><dt>Instagram</dt><dd>{supplier.instagram || 'Not provided'}</dd></div>
           </dl>
           <div className="supplier-direct-links">
             {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp <Icon name="arrow" size={15}/></a>}
             {phone && <a href={phone}>Llamar <Icon name="arrow" size={15}/></a>}
             {email && <a href={email}>Correo <Icon name="arrow" size={15}/></a>}
             {maps && <a href={maps.url} target="_blank" rel="noopener noreferrer">{maps.source === 'shared' ? 'See Map location' : 'Search for address in Maps'} <Icon name="arrow" size={15}/></a>}
-            {supplier.website && <a href={supplier.website} target="_blank" rel="noopener noreferrer">Sitio web <Icon name="arrow" size={15}/></a>}
+            {supplier.website && <a href={supplier.website} target="_blank" rel="noopener noreferrer">Website <Icon name="arrow" size={15}/></a>}
             {instagram && <a href={instagram} target="_blank" rel="noopener noreferrer">Instagram <Icon name="arrow" size={15}/></a>}
           </div>
           {supplier.whatsapp && !whatsapp && <p className="supplier-help-note">WhatsApp contact is not internationally valid for opening a chat.</p>}
@@ -127,7 +127,7 @@ export function SupplierDetailDialog({
         <p>There are no purchases or relationships with implemented articles yet. No amounts or fictitious transactions are shown.</p>
       </section>
       <footer className="catalog-detail-footer">
-        <div className="catalog-detail-dates"><span>Creado: {new Date(supplier.createdAt).toLocaleDateString('es-AR')}</span><span>Last edition: {new Date(supplier.updatedAt).toLocaleDateString('es-AR')}</span></div>
+        <div className="catalog-detail-dates"><span>Created: {new Date(supplier.createdAt).toLocaleDateString('en-GB')}</span><span>Last edition: {new Date(supplier.updatedAt).toLocaleDateString('en-GB')}</span></div>
         <button type="button" className="button button-secondary" onClick={onClose}>Close tab</button>
       </footer>
     </div>

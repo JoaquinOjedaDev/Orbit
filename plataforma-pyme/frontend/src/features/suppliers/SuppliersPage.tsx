@@ -89,14 +89,14 @@ export function SuppliersPage({
       <button type="button" className="button button-primary" disabled={busy}
         onClick={editingId === null ? create : () => setEditingId(null)}>
         <Icon name={editingId === null ? 'plus' : 'close'} size={18}/>
-        {editingId === null ? 'Add Provider' : 'Cerrar formulario'}
+        {editingId === null ? 'Add Provider' : 'Close form'}
       </button>
     </div>
 
     <section className="supplier-stats" aria-label="Summary of vendors">
       <div><span className="feature-icon blue"><Icon name="truck"/></span><small>Total registered</small><strong>{suppliers.length}</strong></div>
-      <div><span className="feature-icon mint"><Icon name="shield"/></span><small>Activos</small><strong>{activeCount}</strong></div>
-      <div><span className="feature-icon violet"><Icon name="credit"/></span><small>Inactivos</small><strong>{suppliers.length - activeCount}</strong></div>
+      <div><span className="feature-icon mint"><Icon name="shield"/></span><small>Active</small><strong>{activeCount}</strong></div>
+      <div><span className="feature-icon violet"><Icon name="credit"/></span><small>Inactive</small><strong>{suppliers.length - activeCount}</strong></div>
     </section>
 
     <div className="informational-note supplier-info-note">
@@ -126,8 +126,8 @@ export function SuppliersPage({
         </label>
         <label className="form-field"><span>Status</span>
           <select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value as typeof statusFilter)}>
-            <option value="ACTIVO">Activos</option>
-            <option value="INACTIVO">Inactivos</option>
+            <option value="ACTIVO">Active</option>
+            <option value="INACTIVO">Inactive</option>
             <option value="TODOS">All</option>
           </select>
         </label>
@@ -144,7 +144,7 @@ export function SuppliersPage({
       </div>}
       <div className="supplier-list">
         {filtered.map((supplier) => <article key={supplier.id} className={'supplier-card' + (supplier.status === 'INACTIVO' ? ' supplier-card-inactive' : '')}>
-          <DemoPhoto imageKey={demoImageKey('supplier', business.id, supplier.id)} alt={'Foto de ' + supplier.name}
+          <DemoPhoto imageKey={demoImageKey('supplier', business.id, supplier.id)} alt={'Photo of ' + supplier.name}
             fallback={supplier.name.slice(0, 1).toUpperCase()} className="supplier-card-avatar"/>
           <div className="supplier-card-main">
             <div className="supplier-card-title"><h3>{supplier.name}</h3>
@@ -161,14 +161,14 @@ export function SuppliersPage({
             </p>}
           </div>
           <div className="supplier-card-actions">
-            <button type="button" className="button button-secondary" onClick={() => { setDetailId(supplier.id); setConfirmationId(null) }}>Ver ficha</button>
+            <button type="button" className="button button-secondary" onClick={() => { setDetailId(supplier.id); setConfirmationId(null) }}>View details</button>
             <button type="button" className="button button-secondary" onClick={() => edit(supplier)}>Edit</button>
             <button type="button" className="button button-secondary" disabled={busy} onClick={() => { setConfirmationId(confirmationId === supplier.id ? null : supplier.id); setNotice('') }}>
-              {supplier.status === 'ACTIVO' ? 'Desactivar' : 'Reactivar'}
+              {supplier.status === 'ACTIVO' ? 'Deactivate' : 'Reactivate'}
             </button>
           </div>
           {confirmationId === supplier.id && <div className="supplier-confirm">
-            <p>- You're sure? {supplier.status === 'ACTIVO' ? 'desactivar' : 'reactivar'} «{supplier.name}»? The file will not be deleted. Historical relations will be preserved when there are purchases.</p>
+            <p>- You're sure? {supplier.status === 'ACTIVO' ? 'deactivate' : 'reactivate'} «{supplier.name}»? The file will not be deleted. Historical relations will be preserved when there are purchases.</p>
             <div>
               <button className="button button-secondary" type="button" disabled={busy} onClick={() => setConfirmationId(null)}>Cancel</button>
               <button className="button button-primary" type="button" disabled={busy} onClick={() => changeStatus(supplier)}>{busy ? 'Procesando…' : 'Confirm'}</button>

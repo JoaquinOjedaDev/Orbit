@@ -49,7 +49,7 @@ export function CashSessionsPage({ business, locations, sessions, sales, expense
       if (value === null) throw new Error('Enter an initial background in pesos. You can use 0.')
       const session = await demoGateway.openCashSession(business.id, scope || null, value, openId)
       setOpenId('demo-cash-open-' + crypto.randomUUID())
-      setNotice('Open DEMO Day for ' + scopeLabel(session.locationId) + '. Los cobros y gastos en efectivo nuevos se asociarán a esta caja.')
+      setNotice('Open DEMO Day for ' + scopeLabel(session.locationId) + '. New cash sales and expenses will be linked to this cash session.')
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Could not open the box.')
     } finally { setBusy(false) }
@@ -75,7 +75,7 @@ export function CashSessionsPage({ business, locations, sessions, sales, expense
   return <>
     <div className="page-heading"><div>
       <p className="eyebrow">BOX · DEMO COMPANY</p><h1>Cash sessions</h1>
-      <p>Control the cash of the days of {business.name}, by location and with obligatory arching.</p>
+      <p>Control the cash of the days of {business.name}, by location and with obligatory cash count.</p>
     </div></div>
     <section className="sales-kpis">
       <div><span className="feature-icon mint"><Icon name="wallet"/></span><small>Open days</small><strong>{openSessions.length}</strong></div>
@@ -104,7 +104,7 @@ export function CashSessionsPage({ business, locations, sessions, sales, expense
         </div>
         <p className="cash-form-hint">
           <Icon name="clock" size={17}/>{openAtSelected
-            ? 'There is already an open day for this box. First close it with your arching to start another.'
+            ? 'There is already an open day for this box. First close it with your cash count to start another.'
             : 'The opening records the initial physical background. Digital media is independent.'}
         </p>
         <div className="form-actions"><button type="submit" disabled={busy || Boolean(openAtSelected)} className="button button-primary">
@@ -119,7 +119,7 @@ export function CashSessionsPage({ business, locations, sessions, sales, expense
       {openSessions.length ? <div className="cash-session-grid">{openSessions.map(session => {
         const summary = totals(session)
         return <article key={session.id} className="cash-session-card">
-          <div className="cash-session-head"><span className="small-pill">ABIERTA</span><small>{new Date(session.openedAt).toLocaleString('es-AR')}</small></div>
+          <div className="cash-session-head"><span className="small-pill">ABIERTA</span><small>{new Date(session.openedAt).toLocaleString('en-GB')}</small></div>
           <h3>{scopeLabel(session.locationId)}</h3>
           <div className="sales-receipt-totals">
             <span>Initial Fund</span><strong>{moneyDisplay(session.openingCashCents)}</strong>
@@ -131,21 +131,21 @@ export function CashSessionsPage({ business, locations, sessions, sales, expense
           <button type="button" className="button button-primary" onClick={() => {
             setToCloseId(session.id); setCountedAmount(''); setCloseNotes(''); setError(''); setNotice('');
             setCloseId('demo-cash-close-' + crypto.randomUUID())
-          }}>Make arching and closing</button>
+          }}>Make cash count and closing</button>
         </article>
       })}</div> : <div className="sales-empty"><Icon name="clock" size={31}/>
         <h3>There is no day open</h3><p>You can start a day by loading a cash fund.</p>
       </div>}
     </section>
 
-    {closing && <section className="form-panel cash-close-panel" aria-label="Arching and closing of the day">
+    {closing && <section className="form-panel cash-close-panel" aria-label="Cash count and closing of the day">
       <div className="business-section-heading">
         <div><Icon name="wallet" size={21}/><h2>Arqueo · {scopeLabel(closing.locationId)}</h2></div>
         <button type="button" className="button button-secondary" onClick={() => { setToCloseId(null); setError('') }}>
-          <Icon name="close" size={16}/> Cancel Archaeology
+          <Icon name="close" size={16}/> Cancel Cash count
         </button>
       </div>
-      <p className="cash-quiet">Checking the arching does not block sales. By confirming, you fix the cut and save an immutable snapshot with the movements of this box.</p>
+      <p className="cash-quiet">Checking the cash count does not block sales. By confirming, you fix the cut and save an immutable snapshot with the movements of this box.</p>
       <div className="cash-close-preview">
         <div><small>Initial Fund</small><strong>{moneyDisplay(closing.openingCashCents)}</strong></div>
         <div><small>Cash income</small><strong>{moneyDisplay(totals(closing).cashSalesCents)}</strong></div>
@@ -177,7 +177,7 @@ export function CashSessionsPage({ business, locations, sessions, sales, expense
           }
         })()}
         <div className="form-actions"><button type="submit" className="button button-primary" disabled={busy}>
-          <Icon name="shield" size={17}/>{busy ? 'Cerrando…' : 'Confirm closing and saving DEMO arching'}
+          <Icon name="shield" size={17}/>{busy ? 'Cerrando…' : 'Confirm closing and saving DEMO cash count'}
         </button></div>
       </form>
     </section>}
@@ -190,13 +190,13 @@ export function CashSessionsPage({ business, locations, sessions, sales, expense
         return <div className="cash-entry" key={session.id}>
           <span className="feature-icon blue"><Icon name="shield"/></span>
           <div><strong>{scopeLabel(session.locationId)}</strong>
-            <small>{new Date(closed.closedAt).toLocaleString('es-AR')} · CERRADA · {closed.saleIds.length} ventas · {closed.expenseIds.length} cash costs</small>
-            <small>Difference of arching: {moneyDisplay(closed.differenceCents)}</small>
+            <small>{new Date(closed.closedAt).toLocaleString('en-GB')} · CERRADA · {closed.saleIds.length} ventas · {closed.expenseIds.length} cash costs</small>
+            <small>Difference of cash count: {moneyDisplay(closed.differenceCents)}</small>
           </div>
           <strong>{moneyDisplay(closed.expectedCashCents)}</strong>
           <button type="button" className="button button-secondary" onClick={() => setDetailId(session.id)}>See closure</button>
         </div>
-      })}</div> : <div className="sales-empty"><Icon name="receipt" size={30}/><h3>No closures recorded</h3><p>When you confirm an arching, the snapshot will be available here.</p></div>}
+      })}</div> : <div className="sales-empty"><Icon name="receipt" size={30}/><h3>No closures recorded</h3><p>When you confirm an cash count, the snapshot will be available here.</p></div>}
     </section>
 
     {selectedDetail && selectedDetail.closeSnapshot && <section className="form-panel cash-close-panel" aria-label="Snapshot of the historic closure">
@@ -204,7 +204,7 @@ export function CashSessionsPage({ business, locations, sessions, sales, expense
         <div><Icon name="shield" size={21}/><h2>Saved closure · {scopeLabel(selectedDetail.locationId)}</h2></div>
         <button className="button button-secondary" type="button" onClick={() => setDetailId(null)}><Icon name="close" size={16}/> Close detail</button>
       </div>
-      <p className="cash-quiet">Unchangeable snapshot of the {new Date(selectedDetail.closeSnapshot.closedAt).toLocaleString('es-AR')} · Responsible: DEMO User</p>
+      <p className="cash-quiet">Unchangeable snapshot of the {new Date(selectedDetail.closeSnapshot.closedAt).toLocaleString('en-GB')} · Responsible: DEMO User</p>
       <div className="cash-close-preview">
         <div><small>Initial Fund</small><strong>{moneyDisplay(selectedDetail.closeSnapshot.openingCashCents)}</strong></div>
         <div><small>Cash sales</small><strong>{moneyDisplay(selectedDetail.closeSnapshot.cashSalesCents)}</strong></div>

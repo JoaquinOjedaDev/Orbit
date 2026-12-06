@@ -12,6 +12,8 @@ npm run dev
 
 Open `http://localhost:5173/inicio` on the machine running the frontend. Sample data stays in your browser.
 
+Harbor Coffee, Northside Goods, and Bright Studio include sample purchases, inventory, sales, expenses, cash sessions, and team records. The public demo uses browser storage only. It does not connect to the API, a database, or payment providers.
+
 ## Full app
 
 Keep the frontend running. Install Python 3.12 and Docker Compose, then copy `plataforma-pyme/.env.example` to `plataforma-pyme/.env` and set `POSTGRES_PASSWORD`.

@@ -81,7 +81,7 @@ export function BusinessDetailsPage({
     </div>
 
     <section className="company-summary">
-      <DemoPhoto imageKey={demoImageKey('business', business.id, 'logo')} alt={'Logo de ' + business.name}
+      <DemoPhoto imageKey={demoImageKey('business', business.id, 'logo')} alt={'Logo of ' + business.name}
         fallback={business.initials} className={'company-emblem ' + business.accent}/>
       <div className="company-summary-copy">
         <div className="company-summary-title"><h2>{business.name}</h2><span className="small-pill">{business.source === 'created' ? 'Created in DEMO' : 'Sample company'}</span></div>
@@ -98,7 +98,7 @@ export function BusinessDetailsPage({
         </div>
 
         <div className="brand-identity-row">
-          <DemoPhoto imageKey={demoImageKey('business', business.id, 'logo')} alt={'Imagen de ' + business.name}
+          <DemoPhoto imageKey={demoImageKey('business', business.id, 'logo')} alt={'Image of ' + business.name}
             fallback={business.initials} className={'company-emblem company-emblem-small ' + business.accent}/>
           <div><strong>Image of the company</strong><p>You can use a logo or photograph from your computer. If there is no photo, the initials are shown.</p></div>
         </div>
@@ -115,7 +115,7 @@ export function BusinessDetailsPage({
                 <span className={'feature-icon ' + field.tone}><Icon name={field.icon} size={19}/></span>
                 <div className="business-field-info">
                   <span className="business-field-label">{field.label}</span>
-                  {!active && <strong className={value ? '' : 'field-empty'}>{value || 'No informado'}</strong>}
+                  {!active && <strong className={value ? '' : 'field-empty'}>{value || 'Not provided'}</strong>}
                 </div>
                 {!active && <button type="button" className="field-edit-button" onClick={() => startEdit(field.key)} aria-label={'Edit ' + field.label}><span>Edit</span><Icon name="arrow" size={15}/></button>}
               </div>
@@ -148,8 +148,8 @@ export function BusinessDetailsPage({
           <div className="business-aside-heading"><span className="feature-icon mint"><Icon name="shield" size={21}/></span><div><h2>Your link to the company</h2><p>Work and administrative responsibility are different data.</p></div></div>
           <dl className="business-owner-facts">
             <div><dt>Personal profile</dt><dd>{profile.displayName}</dd></div>
-            <div><dt>Work in this company</dt><dd>{jobTitle || 'No indicada'}</dd></div>
-            <div><dt>Administrative liability (DEMO)</dt><dd>Initial administrative holder</dd></div>
+            <div><dt>Work in this company</dt><dd>{jobTitle || 'Not provided'}</dd></div>
+            <div><dt>Administrative liability (DEMO)</dt><dd>Company owner</dd></div>
             <div><dt>Internal ID</dt><dd>{business.id}</dd></div>
           </dl>
           <p className="business-aside-description">The job function describes your position; it does not change your administrative responsibility. None of these values sets actual server permissions.</p>

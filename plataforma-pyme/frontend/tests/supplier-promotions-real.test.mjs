@@ -35,7 +35,7 @@ const json=(data,status=200)=>new Response(JSON.stringify(data),{
 })
 
 test('días de promociones: lunes=0, domingo=6, arrays ordenados y sin duplicados',()=>{
-  assert.deepEqual(SUPPLIER_WEEKDAYS,['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'])
+  assert.deepEqual(SUPPLIER_WEEKDAYS,['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'])
   assert.equal(SUPPLIER_PAYMENT_METHODS.length,7)
   const validated=validateSupplierCommercialDraft(draft())
   assert.deepEqual(validated.promotions[0].days,[0,2,4])

@@ -185,7 +185,7 @@ export function LocationsPage({ business, locations }: { business: DemoBusiness;
         <p className="form-hint">A location can have both or none of these capabilities. No stock or box is created automatically.</p>
         <div className="form-actions">
           <button type="button" className="button button-secondary" onClick={cancel} disabled={busy}>Cancel</button>
-          <button type="submit" className="button button-primary" disabled={busy}>{busy ? 'Guardando…' : editingLocation ? 'Guardar cambios' : 'Create DEMO Location'}</button>
+          <button type="submit" className="button button-primary" disabled={busy}>{busy ? 'Guardando…' : editingLocation ? 'Save changes' : 'Create DEMO Location'}</button>
         </div>
       </form>
     </section>}
@@ -202,7 +202,7 @@ export function LocationsPage({ business, locations }: { business: DemoBusiness;
     <div className="locations-grid">
       {locations.map((location) => <article className={'location-card' + (location.status === 'PAUSADA' ? ' location-paused' : '')} key={location.id}>
         <div className="location-card-heading">
-          <DemoPhoto imageKey={demoImageKey('location', business.id, location.id)} alt={'Foto de ' + location.name}
+          <DemoPhoto imageKey={demoImageKey('location', business.id, location.id)} alt={'Photo of ' + location.name}
             fallback={<Icon name={typeIcon(location.kind)} size={22}/>} className="feature-icon blue demo-photo-list"/>
           <div><h3>{location.name}</h3><p>{locationKindLabels[location.kind]}</p></div>
           <span className={'location-status ' + (location.status === 'ACTIVA' ? 'active' : 'paused')}>{location.status === 'ACTIVA' ? 'Active' : 'Pausada'}</span>
@@ -233,7 +233,7 @@ export function LocationsPage({ business, locations }: { business: DemoBusiness;
           <button type="button" className="button button-secondary" onClick={() => startEdit(location)} disabled={busy}>Edit</button>
           {!location.isPrimary && location.status === 'ACTIVA' && <button type="button" className="button button-secondary" onClick={() => markPrimary(location.id)} disabled={busy}>Make Main</button>}
           <button type="button" className="button button-secondary" onClick={() => { setPendingStatusId(location.id); setNotice(''); setError('') }} disabled={busy}>
-            {location.status === 'ACTIVA' ? 'Pausar' : 'Reactivar'}
+            {location.status === 'ACTIVA' ? 'Pausar' : 'Reactivate'}
           </button>
         </div>
         {pendingStatusId === location.id && <div className="location-confirm">

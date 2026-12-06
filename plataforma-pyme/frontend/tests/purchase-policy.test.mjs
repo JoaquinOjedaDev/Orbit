@@ -33,7 +33,7 @@ test('cantidades fraccionarias precisas de unidades medidas', () => {
   assert.equal(parseQuantityMilli('0,125', 'KILOGRAMO'), 125)
   assert.equal(parseQuantityMilli('1.5', 'LITRO'), 1500)
   assert.equal(parseQuantityMilli('0,001', 'GRAMO'), 1)
-  assert.equal(quantityText(1500, 'KILOGRAMO').includes('1,5'), true)
+  assert.equal(quantityText(1500, 'KILOGRAMO').includes('1.5'), true)
   assert.throws(() => parseQuantityMilli('0,0001', 'LITRO'))
 })
 

@@ -1,3 +1,4 @@
+import { englishLabel } from '../../app/labels.ts'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Icon } from '../../app/Icon'
@@ -149,7 +150,7 @@ export function InventoryBatchCount({
             return <div className="inventory-audit-row" key={item.id}>
               <div className="inventory-audit-article">
                 <strong>{item.name}</strong>
-                <small>{item.sku || 'Sin SKU'} · {item.unit}</small>
+                <small>{item.sku || 'No SKU'} · {englishLabel(item.unit)}</small>
               </div>
               <div className="inventory-audit-expected"><small>In System</small><strong>{quantityText(oldMilli, item.unit)}</strong></div>
               <div className="inventory-audit-controls">

@@ -46,7 +46,7 @@ type Props = {
  */
 const MUTATIONS_ENABLED = import.meta.env.VITE_PYME_ENABLE_REAL_SALES === '1'
 const EXHIBITION_UI = import.meta.env.VITE_PYME_QR_EXHIBITION === '1'
-const pesos = (c: number) => new Intl.NumberFormat('es-AR', {
+const pesos = (c: number) => new Intl.NumberFormat('en-AR', {
   style: 'currency', currency: 'ARS',
 }).format(c / 100)
 export type PosCheckoutStage = 'checking' | 'editing' | 'review' | 'sending' | 'pending' | 'confirmed' | 'blocked'
@@ -62,7 +62,7 @@ function readableError(error: unknown): string {
     if (error.status === 403) return 'The API denied this sale by permission, location or pricing policy.'
     if (error.status === 409) return 'The API rejected the operation (stock or request conflict). Don\'t generate another key: see the original attempt.'
     if (error.status === 422) return 'API rejected the command. Check prices, stock, headquarters and data; the original request is retained.'
-    return 'API responded to HTTP ' + error.status + '. Consultá el estado antes de intentar nuevamente.'
+    return 'API responded to HTTP ' + error.status + '. Check the operation status before retrying.'
   }
   if (error instanceof ApiTransportError)
     return 'No reliable confirmation was received (' + error.reason +
@@ -489,7 +489,7 @@ export function RealPosCheckout({
           </select>
         </label>
         <label>Amount declared (ARS) {i + 1}
-          <input aria-label={'Importe declarado ' + (i + 1)} inputMode="decimal"
+          <input aria-label={'Declared amount ' + (i + 1)} inputMode="decimal"
             value={row.amountText} onChange={event => changePayment(i, { amountText: event.target.value })}/>
         </label>
         <label>Reference (optional) {i + 1}
@@ -521,7 +521,7 @@ export function RealPosCheckout({
         {' · '} Total to declare: <strong>{currentTotal === null ? '—' : pesos(currentTotal)}</strong>
         {outstandingCents!==null&&<span className={'e3-pos-outstanding'+
           (outstandingCents===0n?' e3-pos-paid':outstandingCents<0n?' e3-pos-excess':'')}>
-          {outstandingCents===0n?' · Importe cubierto'
+          {outstandingCents===0n?' - Amount covered'
             :outstandingCents>0n?' · Falta declarar: '+pesos(Number(outstandingCents))
             :' · Excedente: '+pesos(Number(-outstandingCents))}
         </span>}
@@ -541,7 +541,7 @@ export function RealPosCheckout({
     {stage === 'review' && review && <>
       <div className="real-pos-final-review" aria-label="Final review of the sale">
         <h3>Complete details of the sale · pending confirmation</h3>
-        <p><strong>Empresa:</strong> {businessName}</p>
+        <p><strong>Company:</strong> {businessName}</p>
         <p><strong>Sede:</strong> {location?.name ?? 'No head office · services'}</p>
         <div className="e3-pos-review-lines" aria-label="Items on sale">
           {review.body.lines.map((line,i)=>{

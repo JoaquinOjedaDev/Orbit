@@ -197,16 +197,16 @@ export function InventoryPage({
           <div className="inventory-stock-list">
             {shownRows.map(({ item, location, milli }) => <article className="inventory-stock-row" key={stockKey(location.id, item.id)}>
               <DemoPhoto imageKey={demoImageKey('catalog', business.id, item.id)}
-                alt={'Imagen de ' + item.name}
+                alt={'Image of ' + item.name}
                 fallback={<Icon name="package" size={20}/>}
                 className="inventory-stock-photo inventory-stock-icon"/>
               <div className="inventory-stock-description">
-                <strong>{item.name}</strong><small>{item.sku ? 'SKU: ' + item.sku + ' · ' : ''}{item.kind === 'INSUMO' ? 'Insumo' : item.kind === 'ELABORADO' ? 'Elaboración' : 'Reventa'}</small>
+                <strong>{item.name}</strong><small>{item.sku ? 'SKU: ' + item.sku + ' · ' : ''}{item.kind === 'INSUMO' ? 'Material' : item.kind === 'ELABORADO' ? 'Made in-house' : 'Reventa'}</small>
               </div>
               <div className="inventory-stock-location"><Icon name="pin" size={15}/>{location.name}{location.status === 'PAUSADA' ? ' · Pausada' : ''}</div>
               <div className={'inventory-stock-quantity ' + (milli > 0 ? 'positive' : 'zero')}>
                 <strong>{quantityText(milli, item.unit)}</strong>
-                <small>{milli > 0 ? 'Existencia registrada' : 'No stock'}</small>
+                <small>{milli > 0 ? 'Stock recorded' : 'No stock'}</small>
               </div>
             </article>)}
           </div>
@@ -231,7 +231,7 @@ export function InventoryPage({
                 </div>
                 <div className="inventory-movement-aside">
                   <strong className="transfer-quantity">{quantityText(entry.quantityMilli, entry.unit)}</strong>
-                  <small>Trasladadas · {new Date(entry.createdAt).toLocaleString('es-AR')}</small>
+                  <small>Trasladadas · {new Date(entry.createdAt).toLocaleString('en-GB')}</small>
                 </div>
               </article>
             ) : entry.kind === 'BATCH_COUNT' ? (
@@ -245,7 +245,7 @@ export function InventoryPage({
                   </div>
                   <div className="inventory-movement-aside">
                     <strong className="transfer-quantity">One session</strong>
-                    <small>{new Date(entry.createdAt).toLocaleString('es-AR')} · Ver detalle ▾</small>
+                    <small>{new Date(entry.createdAt).toLocaleString('en-GB')} · Ver detalle ▾</small>
                   </div>
                 </summary>
                 <div className="inventory-audit-history-lines">
@@ -274,7 +274,7 @@ export function InventoryPage({
                   <strong className={entry.movement.deltaMilli >= 0 ? 'positive' : 'negative'}>
                     {entry.movement.deltaMilli > 0 ? '+' : '−'} {quantityText(Math.abs(entry.movement.deltaMilli), entry.movement.unit)}
                   </strong>
-                  <small>{new Date(entry.createdAt).toLocaleString('es-AR')}</small>
+                  <small>{new Date(entry.createdAt).toLocaleString('en-GB')}</small>
                 </div>
               </article>
             ))}

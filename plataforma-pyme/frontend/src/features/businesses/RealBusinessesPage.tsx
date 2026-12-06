@@ -1,3 +1,4 @@
+import { englishLabel } from '../../app/labels.ts'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { ApiHttpError, ApiTransportError } from '../../api/httpClient.ts'
@@ -252,7 +253,7 @@ export function RealBusinessesPage({
       <div className="e3-company-heading">
         <div>
           <h1>My companies</h1>
-          <p>I chose a business to manage your data and operations.</p>
+          <p>Choose a business to manage your data and operations.</p>
         </div>
         {!loading && items && <span className="e3-company-count" role="status">{items.length} {items.length === 1 ? 'related company' : 'related companies'}</span>}
       </div>
@@ -263,12 +264,12 @@ export function RealBusinessesPage({
       </div>}
       {!loading && items && items.length > 0 && <div className="real-business-grid">
         {items.map((item) => <button key={item.id} className="real-business-tile e3-company-tile" type="button" onClick={() => onNavigate('/real/empresas/' + item.id)}>
-          <RealPhotoPreview token={token} owner={{kind:'BUSINESS',businessId:item.id}} alt={"Logo de "+item.name} className="e3-company-photo"/>
+          <RealPhotoPreview token={token} owner={{kind:'BUSINESS',businessId:item.id}} alt={"Logo of "+item.name} className="e3-company-photo"/>
           <strong>{item.name}</strong>
           <span>{item.category} · {item.activity_kind === 'MIXTO' ? 'Products and services' : item.activity_kind === 'PRODUCTOS' ? 'Products' : 'Services'}</span>
           <span className="e3-company-meta">
-            <small className="e3-company-role">{item.membership.role.replaceAll('_', ' ')}</small>
-            <small className={item.status === 'ACTIVA' ? 'e3-company-state e3-company-active' : 'e3-company-state'}>{item.status}</small>
+            <small className="e3-company-role">{englishLabel(item.membership.role)}</small>
+            <small className={item.status === 'ACTIVA' ? 'e3-company-state e3-company-active' : 'e3-company-state'}>{englishLabel(item.status)}</small>
           </span>
           <span className="real-business-tile-action">Open company</span>
         </button>)}
@@ -331,8 +332,8 @@ export function RealBusinessesPage({
             <div><dt>Trade name</dt><dd>{selected.name}</dd></div>
             <div><dt>Rubro</dt><dd>{selected.category}</dd></div>
             <div><dt>Activity</dt><dd>{selected.activity_kind === 'MIXTO' ? 'Products and services' : selected.activity_kind === 'PRODUCTOS' ? 'Products' : 'Services'}</dd></div>
-            <div><dt>Tu rol</dt><dd>{selected.membership.role.replaceAll('_', ' ')}</dd></div>
-            <div><dt>Membership status</dt><dd>{selected.membership.status}</dd></div>
+            <div><dt>Your role</dt><dd>{englishLabel(selected.membership.role)}</dd></div>
+            <div><dt>Membership status</dt><dd>{englishLabel(selected.membership.status)}</dd></div>
           </dl>
           <details className="e3-detail-technical">
             <summary>Technical information</summary>
@@ -349,7 +350,7 @@ export function RealBusinessesPage({
           <form className="real-auth-form e3-detail-edit-form" aria-label="Company Editing Form" onSubmit={(e) => void updateCompany(e)}>
             {fields(changes, (field, value) => setChanges((old) => ({ ...old, [field]: value })))}
             <div className="real-auth-actions">
-              <button className="real-auth-primary" type="submit" disabled={busy}>{busy ? 'Guardando…' : 'Guardar cambios'}</button>
+              <button className="real-auth-primary" type="submit" disabled={busy}>{busy ? 'Guardando…' : 'Save changes'}</button>
               <button className="real-auth-secondary" type="button" disabled={busy} onClick={() => {
                 setEditing(false)
                 setChanges({ name: selected.name, category: selected.category, activity_kind: selected.activity_kind })

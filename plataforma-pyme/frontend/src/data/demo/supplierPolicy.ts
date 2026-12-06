@@ -6,16 +6,16 @@ import { validateGoogleMapsLink } from './mapsLinks.ts'
 
 export const supplierPaymentLabels = {
   EFECTIVO: 'Cash',
-  TRANSFERENCIA: 'Transferencia',
+  TRANSFERENCIA: 'Bank transfer',
   MERCADO_PAGO: 'Mercado Pago',
-  CUENTA_DNI: 'ID account',
-  TARJETA: 'Tarjeta',
+  CUENTA_DNI: 'Cuenta DNI',
+  TARJETA: 'Card',
   CHEQUE: 'Cheque',
   CUENTA_CORRIENTE: 'Current account',
 } as const
 export type SupplierPayment = keyof typeof supplierPaymentLabels
 export const supplierPayments = Object.keys(supplierPaymentLabels) as SupplierPayment[]
-export const weekdays = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'] as const
+export const weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] as const
 
 export type SupplierPromotion = {
   id: string
@@ -48,7 +48,7 @@ export const blankSupplier: SupplierInput = {
 function textValue(value: unknown, field: string, max: number, min = 0): string {
   if (typeof value !== 'string') throw new Error(field + ': Invalid format.')
   const text = value.trim().replace(/[\t ]+/g, ' ')
-  if (text.length < min || text.length > max) throw new Error(field + ': must have between ' + min + ' y ' + max + ' caracteres.')
+  if (text.length < min || text.length > max) throw new Error(field + ': must have between ' + min + ' and ' + max + ' characters.')
   if ([...text].some((char) => { const code = char.charCodeAt(0); return code <= 8 || code === 11 || code === 12 || (code >= 14 && code <= 31) || code === 127 })) {
     throw new Error(field + ': contains invalid characters.')
   }
@@ -60,10 +60,10 @@ export function supplierNameKey(value: string): string {
 }
 
 export function validateSupplierWebsite(value: string): string {
-  const text = textValue(value, 'Sitio web', 2048)
+  const text = textValue(value, 'Website', 2048)
   if (!text) return ''
   let url: URL
-  try { url = new URL(text) } catch { throw new Error('Ingresá una URL de sitio web completa con https://') }
+  try { url = new URL(text) } catch { throw new Error('Enter a complete website URL starting with https://') }
   if (url.protocol !== 'https:' || url.username || url.password || url.port || !url.hostname.includes('.')) {
     throw new Error('Only HTTPS links are supported without user, password or port.')
   }
@@ -114,7 +114,7 @@ export function normalizeSupplierInput(input: SupplierInput): SupplierInput {
   const mapsUrl = validateGoogleMapsLink(input.mapsUrl)
   const website = validateSupplierWebsite(input.website)
   const instagram = textValue(input.instagram, 'Instagram', 31)
-  if (instagram && !instagramUrl(instagram)) throw new Error('Instagram debe ser un usuario válido, por ejemplo @empresa.')
+  if (instagram && !instagramUrl(instagram)) throw new Error('Enter a valid Instagram username, for example @samplebusiness.')
   const notes = textValue(input.notes, 'Trade observations', 650)
   if (!Array.isArray(input.paymentMethods) || input.paymentMethods.length > supplierPayments.length ||
       input.paymentMethods.some((m) => !Object.hasOwn(supplierPaymentLabels, m)) ||
@@ -152,12 +152,12 @@ export function supplierShareText(
   businessName: string,
   item: Pick<SupplierInput, 'name' | 'offerings' | 'phone' | 'whatsapp' | 'email' | 'website' | 'address' | 'mapsUrl'>,
 ): string {
-  const lines = [businessName + ' · Proveedor: ' + item.name]
+  const lines = [businessName + ' · Supplier: ' + item.name]
   if (item.offerings) lines.push('Ofrece: ' + item.offerings)
-  if (item.phone) lines.push('Teléfono: ' + item.phone)
+  if (item.phone) lines.push('Phone: ' + item.phone)
   if (item.whatsapp) lines.push('WhatsApp: ' + item.whatsapp)
   if (item.email) lines.push('Correo: ' + item.email)
-  if (item.address) lines.push('Dirección: ' + item.address)
+  if (item.address) lines.push('Address: ' + item.address)
   if (item.website) lines.push('Sitio: ' + item.website)
   if (item.mapsUrl) lines.push('Google Maps: ' + item.mapsUrl)
   return lines.join('\n')

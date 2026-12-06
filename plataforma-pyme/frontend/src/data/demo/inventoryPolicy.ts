@@ -77,8 +77,8 @@ export type InventoryOperation =
 
 export const inventoryMovementLabels: Record<InventoryMovementType, string> = {
   RECEPCION_COMPRA: 'Purchase reception',
-  TRASLADO_SALIDA: 'Traslado · salida',
-  TRASLADO_ENTRADA: 'Traslado · entrada',
+  TRASLADO_SALIDA: 'Transfer - stock out',
+  TRASLADO_ENTRADA: 'Transfer - stock in',
   AJUSTE_CONTEO: 'Count adjustment',
   VENTA_SALIDA: 'Sale · stock out',
 }
@@ -136,11 +136,11 @@ export function checkedCountDifference(
 export function normalizeStockReason(reason: string): string {
   if (typeof reason !== 'string') throw new Error('Indicate a reason for this movement.')
   if ([...reason].some((char) => { const code = char.charCodeAt(0); return code <= 31 || code === 127 })) {
-    throw new Error('The motif does not support control characters.')
+    throw new Error('The reason cannot contain control characters.')
   }
   const text = reason.trim().replace(/\s+/g, ' ')
   if (text.length < 5 || text.length > 180) {
-    throw new Error('The motif is mandatory (between 5 and 180 characters).')
+    throw new Error('Enter a reason between 5 and 180 characters.')
   }
   return text
 }
@@ -179,7 +179,7 @@ export function inventoryOperationMovements(operation: InventoryOperation): Inve
     operationId: operation.id, businessId: operation.businessId,
     catalogItemId: operation.catalogItemId, itemNameSnapshot: operation.itemNameSnapshot,
     unit: operation.unit, createdAt: operation.createdAt, reason: operation.reason,
-    reference: operation.kind === 'TRANSFER' ? 'Traslado DEMO' : 'DEMO physical count',
+    reference: operation.kind === 'TRANSFER' ? 'Demo transfer' : 'DEMO physical count',
   }
   if (operation.kind === 'TRANSFER') return [
     { ...common, id: operation.id + ':out', locationId: operation.sourceLocationId,

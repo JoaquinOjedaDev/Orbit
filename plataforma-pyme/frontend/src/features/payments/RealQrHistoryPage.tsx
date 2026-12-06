@@ -13,7 +13,7 @@ type Props = {
   onNavigate: (path: string) => void
   onUnauthorized: () => void
 }
-const pesos = (amount: number): string => new Intl.NumberFormat('es-AR', {
+const pesos = (amount: number): string => new Intl.NumberFormat('en-AR', {
   style:'currency', currency:'ARS',
 }).format(amount / 100)
 
@@ -83,8 +83,8 @@ export function RealQrHistoryPage({ token, businessId, onNavigate, onUnauthorize
           return <article key={qr.id} className="e3-qr-history-card">
             <div className="e3-qr-history-row">
               <span className="e3-qr-history-time">
-                <strong>{new Date(qr.created_at).toLocaleDateString('es-AR')}</strong>
-                <small>{new Date(qr.created_at).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})}</small>
+                <strong>{new Date(qr.created_at).toLocaleDateString('en-GB')}</strong>
+                <small>{new Date(qr.created_at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</small>
               </span>
               <div className="e3-qr-history-info">
                 <strong className="e3-qr-history-amount">{pesos(qr.total_cents)}</strong>

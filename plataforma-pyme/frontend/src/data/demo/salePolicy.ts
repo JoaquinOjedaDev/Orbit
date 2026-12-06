@@ -9,8 +9,8 @@ import { isDiscreteUnit, lineTotalCents } from './purchasePolicy.ts'
 export type SalePaymentMethod = 'EFECTIVO' | 'TRANSFERENCIA' | 'CUENTA_DNI' | 'TARJETA' | 'MERCADO_PAGO_DECLARADO'
 
 export const salePaymentLabels: Record<SalePaymentMethod, string> = {
-  EFECTIVO: 'Cash', TRANSFERENCIA: 'Transferencia', CUENTA_DNI: 'ID account',
-  TARJETA: 'Tarjeta (declarado)', MERCADO_PAGO_DECLARADO: 'Mercado Pago (declared, unverified)',
+  EFECTIVO: 'Cash', TRANSFERENCIA: 'Bank transfer', CUENTA_DNI: 'Cuenta DNI',
+  TARJETA: 'Card (declared)', MERCADO_PAGO_DECLARADO: 'Mercado Pago (declared, unverified)',
 }
 
 export type SaleLineInput = {

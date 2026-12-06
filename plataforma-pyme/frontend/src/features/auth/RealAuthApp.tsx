@@ -1,3 +1,4 @@
+import { englishLabel } from '../../app/labels.ts'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { ApiHttpError } from '../../api/httpClient'
@@ -330,8 +331,8 @@ export function RealAuthApp() {
           <dl className="real-auth-profile e3-profile-grid">
             <div><dt>Name</dt><dd>{session.user.display_name}</dd></div>
             <div><dt>Correo</dt><dd>{session.user.email}</dd></div>
-            <div><dt>Phone</dt><dd>{session.user.contact_phone || 'No informado'}</dd></div>
-            <div><dt>Status of your account</dt><dd><span className="e3-status-pill">{session.user.status}</span></dd></div>
+            <div><dt>Phone</dt><dd>{session.user.contact_phone || 'Not provided'}</dd></div>
+            <div><dt>Status of your account</dt><dd><span className="e3-status-pill">{englishLabel(session.user.status)}</span></dd></div>
           </dl>
           <RealPhotoManager token={session.token} owner={{kind:'PROFILE'}} title="Profile Photo" canManage onUnauthorized={onBusinessAuthLost} onChanged={()=>setPhotoRevision(n=>n+1)}/>
           <details className="e3-technical-details">
@@ -342,7 +343,7 @@ export function RealAuthApp() {
           <div className="real-auth-actions">
             <button type="button" className="real-auth-primary" onClick={() => go('/real/empresas')}>My companies</button>
             <button type="button" className="real-auth-secondary" onClick={() => go('/real/invitaciones/aceptar')}>Enter invitation code</button>
-            <button type="button" className="real-auth-secondary" onClick={() => void onRefreshProfile()} disabled={busy}>{busy ? 'Consultando…' : 'Update from API'}</button>
+            <button type="button" className="real-auth-secondary" onClick={() => void onRefreshProfile()} disabled={busy}>{busy ? 'Loading...' : 'Update from API'}</button>
             <button type="button" className="real-auth-secondary" onClick={onLogout}>Sign out</button>
           </div>
         </> : isRegistration ? <>
@@ -353,7 +354,7 @@ export function RealAuthApp() {
             <label>Email<input required type="email" autoComplete="email" value={registration.email} onChange={(e) => setRegistration((old) => ({ ...old, email: e.target.value }))}/></label>
             <label>Telephone (optional)<input maxLength={30} type="tel" autoComplete="tel" value={registration.contact_phone ?? ''} onChange={(e) => setRegistration((old) => ({ ...old, contact_phone: e.target.value || null }))}/></label>
             <label>Password (minimum 15 characters)<input required type="password" autoComplete="new-password" minLength={15} maxLength={128} value={registration.password} onChange={(e) => setRegistration((old) => ({ ...old, password: e.target.value }))}/></label>
-            <button type="submit" className="real-auth-primary" disabled={busy}>{busy ? 'Registrando…' : 'Registrarme'}</button>
+            <button type="submit" className="real-auth-primary" disabled={busy}>{busy ? 'Saving...' : 'Registrarme'}</button>
           </form>
           <button type="button" className="real-auth-link" onClick={() => go('/real/login')}>I already have an account.</button>
         </> : showLogin ? <>

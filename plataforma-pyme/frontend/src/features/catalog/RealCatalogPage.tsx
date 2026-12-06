@@ -1,3 +1,4 @@
+import { englishLabel } from '../../app/labels.ts'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Icon } from '../../app/Icon.tsx'
@@ -21,8 +22,8 @@ type Props={token:string;userId:string;businessId:string;onNavigate:(path:string
 type Draft = Omit<CatalogCreate,'price_cents'|'reference_cost_cents'> & {price:string;cost:string}
 const emptyDraft:Draft={name:'',kind:'REVENTA',category:'General',sku:null,unit:'UNIDAD',description:'',
   observations:'',sellable:true,price:'',cost:''}
-const formatMoney=(n:number|null)=>n===null?'No informado':'$ '+centsToPesos(n)
-const label=(kind:string)=>({ELABORADO:'Elaborado',REVENTA:'Reventa',INSUMO:'Insumo',SERVICIO:'Service'}[kind]??kind)
+const formatMoney=(n:number|null)=>n===null?'Not provided':'$ '+centsToPesos(n)
+const label=(kind:string)=>({ELABORADO:'Elaborado',REVENTA:'Reventa',INSUMO:'Material',SERVICIO:'Service'}[kind]??kind)
 
 export function RealCatalogPage({token,userId,businessId,onNavigate,onUnauthorized}:Props) {
   const gateway=useMemo(()=>createCatalogGateway(token,businessId),[token,businessId])
@@ -200,7 +201,7 @@ export function RealCatalogPage({token,userId,businessId,onNavigate,onUnauthoriz
   async function changeStatus(item:CatalogItem){
     if(!canWrite||busy||uncertain)return
     const next=item.status==='ACTIVO'?'INACTIVO':'ACTIVO'
-    if(!window.confirm((next==='INACTIVO'?'Desactivar':'Reactivar')+' «'+item.name+'» for this company?'))return
+    if(!window.confirm((next==='INACTIVO'?'Deactivate':'Reactivate')+' «'+item.name+'» for this company?'))return
     setBusy(true);setError('');setNotice('')
     try{
       await gateway.status(item.id,next)
@@ -259,7 +260,7 @@ export function RealCatalogPage({token,userId,businessId,onNavigate,onUnauthoriz
     {error&&<p className="real-auth-message real-auth-error" role="alert">{error}</p>}
     {loading&&<p role="status">Checking PostgreSQL catalog...</p>}
     {view==='list'&&<>
-      {business&&<div className="e3-commerce-toolbar"><span>Empresa: <strong>{business.name}</strong></span>
+      {business&&<div className="e3-commerce-toolbar"><span>Company: <strong>{business.name}</strong></span>
         <button type="button" className="real-auth-secondary" disabled={loading||busy||moreLoading} onClick={()=>void refresh()}>Update Catalogue</button>
       </div>}
       {!loading&&loaded&&<>
@@ -280,7 +281,7 @@ export function RealCatalogPage({token,userId,businessId,onNavigate,onUnauthoriz
             <option value="TODOS">All</option>{CATALOG_KINDS.map(k=><option value={k} key={k}>{label(k)}</option>)}
           </select></label>
           <label>Status<select aria-label="Filter catalog by status" value={statusFilter} onChange={e=>setStatusFilter(e.target.value as typeof statusFilter)}>
-            <option value="TODOS">All</option><option value="ACTIVO">Activos</option><option value="INACTIVO">Inactivos</option>
+            <option value="TODOS">All</option><option value="ACTIVO">Active</option><option value="INACTIVO">Inactive</option>
           </select></label>
         </div>
         {items.length===0&&<div className="real-business-empty e3-commerce-empty"><strong>Your catalog is still empty.</strong><p>Create your first tab to start registering products, inputs or services.</p></div>}
@@ -289,21 +290,21 @@ export function RealCatalogPage({token,userId,businessId,onNavigate,onUnauthoriz
           {visible.map(item=><article key={item.id} className="real-catalog-tile e3-catalog-tile">
             <div className="e3-commerce-card-top">
               <span className="e3-commerce-card-icon"><Icon name={item.kind==='SERVICIO'?'briefcase':item.kind==='INSUMO'?'boxes':'package'} size={22}/></span>
-              <span className={'real-catalog-status '+(item.status==='ACTIVO'?'real-catalog-active':'')}>{item.status}</span>
+              <span className={'real-catalog-status '+(item.status==='ACTIVO'?'real-catalog-active':'')}>{englishLabel(item.status)}</span>
             </div>
-            <RealPhotoPreview token={token} owner={{kind:'CATALOG',businessId,resourceId:item.id}} alt={"Foto de "+item.name} className="e3-catalog-photo" fallbackIcon={item.kind==='SERVICIO'?'briefcase':item.kind==='INSUMO'?'boxes':'package'}/>
+            <RealPhotoPreview token={token} owner={{kind:'CATALOG',businessId,resourceId:item.id}} alt={"Photo of "+item.name} className="e3-catalog-photo" fallbackIcon={item.kind==='SERVICIO'?'briefcase':item.kind==='INSUMO'?'boxes':'package'}/>
             <div className="e3-commerce-card-name"><strong>{item.name}</strong><span>{label(item.kind)} · {item.category}</span></div>
-            <div className="e3-commerce-chips"><span>{item.unit}</span><span>{item.sellable?'Vendible':'No vendible'}</span></div>
-            <small className="e3-commerce-sku">SKU: {item.sku??'Sin SKU'}</small>
+            <div className="e3-commerce-chips"><span>{englishLabel(item.unit)}</span><span>{item.sellable?'Sellable':'Not sellable'}</span></div>
+            <small className="e3-commerce-sku">SKU: {item.sku??'No SKU'}</small>
             <div className="real-catalog-prices e3-commerce-prices">
               <span>Sales price <b>{formatMoney(item.price_cents)}</b></span>
               <span>Reference cost <b>{formatMoney(item.reference_cost_cents)}</b></span>
             </div>
             <div className="real-auth-actions e3-commerce-card-actions">
-              <button type="button" className="real-auth-secondary" onClick={()=>openDetail(item)}>Ver ficha</button>
+              <button type="button" className="real-auth-secondary" onClick={()=>openDetail(item)}>View details</button>
               {canWrite&&<button type="button" className="real-auth-secondary" disabled={busy||uncertain} onClick={()=>startEdit(item)}>Edit</button>}
               {canWrite&&<button type="button" className="real-auth-secondary" disabled={busy||uncertain}
-                onClick={()=>void changeStatus(item)}>{item.status==='ACTIVO'?'Desactivar':'Reactivar'}</button>}
+                onClick={()=>void changeStatus(item)}>{item.status==='ACTIVO'?'Deactivate':'Reactivate'}</button>}
             </div>
           </article>)}
         </div>
@@ -315,19 +316,19 @@ export function RealCatalogPage({token,userId,businessId,onNavigate,onUnauthoriz
     {view==='detail'&&selected&&<section className="e3-commerce-subsurface" aria-label="Detail of the article">
       <div className="e3-commerce-detail-heading"><span className="e3-commerce-card-icon"><Icon name="package" size={24}/></span>
         <div><h2>{selected.name}</h2><p>{label(selected.kind)} · {selected.category}</p></div>
-        <span className={'real-catalog-status '+(selected.status==='ACTIVO'?'real-catalog-active':'')}>{selected.status}</span>
+        <span className={'real-catalog-status '+(selected.status==='ACTIVO'?'real-catalog-active':'')}>{englishLabel(selected.status)}</span>
       </div>
       <dl className="e3-commerce-fact-grid">
         <div><dt>Type of item</dt><dd>{label(selected.kind)}</dd></div>
-        <div><dt>Unit</dt><dd>{selected.unit}</dd></div>
-        <div><dt>SKU</dt><dd>{selected.sku??'No asignado'}</dd></div>
+        <div><dt>Unit</dt><dd>{englishLabel(selected.unit)}</dd></div>
+        <div><dt>SKU</dt><dd>{selected.sku??'Not assigned'}</dd></div>
         <div><dt>Available for sale</dt><dd>{selected.sellable?'Yes':'No'}</dd></div>
         <div><dt>Sales price</dt><dd>{formatMoney(selected.price_cents)}</dd></div>
         <div><dt>Reference cost</dt><dd>{formatMoney(selected.reference_cost_cents)}</dd></div>
       </dl>
       <div className="e3-commerce-note-grid">
         <div><h3>Description</h3><p>{selected.description||'No description recorded.'}</p></div>
-        <div><h3>Observaciones</h3><p>{selected.observations||'No comment.'}</p></div>
+        <div><h3>Notes</h3><p>{selected.observations||'No comment.'}</p></div>
       </div>
       <RealPhotoManager token={token} owner={{kind:'CATALOG',businessId,resourceId:selected.id}} title={"Photographs of "+selected.name} canManage={canWrite} onUnauthorized={onUnauthorized}/>
       <p className="e3-commerce-disclaimer">The sheet describes the article. Stock and its movements are consulted exclusively in REAL Inventory.</p>
@@ -356,7 +357,7 @@ export function RealCatalogPage({token,userId,businessId,onNavigate,onUnauthoriz
             onChange={e=>updateField('cost',e.target.value)}/></label>
           <label className="e3-commerce-span-all">Description<textarea rows={3} maxLength={450} value={draft.description}
             onChange={e=>updateField('description',e.target.value)}/></label>
-          <label className="e3-commerce-span-all">Observaciones<textarea rows={3} maxLength={600} value={draft.observations}
+          <label className="e3-commerce-span-all">Notes<textarea rows={3} maxLength={600} value={draft.observations}
             onChange={e=>updateField('observations',e.target.value)}/></label>
         </div>
         {!editing&&<RealPhotoDraftPicker title="Photographs of the new article or service" files={createPhotos}

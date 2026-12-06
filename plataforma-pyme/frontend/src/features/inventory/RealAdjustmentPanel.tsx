@@ -1,3 +1,4 @@
+import { englishLabel } from '../../app/labels.ts'
 import { useEffect, useMemo, useState } from 'react'
 import { ApiHttpError } from '../../api/httpClient.ts'
 import type { RealBusiness } from '../businesses/businessGateway.ts'
@@ -24,7 +25,7 @@ type Props={
  onUnauthorized:()=>void;onClose:()=>void;onConfirmed:()=>void;onReview:()=>void
 }
 function date(value:string):string {
- return new Intl.DateTimeFormat('es-AR',{dateStyle:'medium',timeStyle:'short'}).format(new Date(value))
+ return new Intl.DateTimeFormat('en-AR',{dateStyle:'medium',timeStyle:'short'}).format(new Date(value))
 }
 export function RealAdjustmentPanel({
  token,actorId,business,locations,catalog,onUnauthorized,onClose,onConfirmed,onReview,
@@ -162,11 +163,11 @@ export function RealAdjustmentPanel({
    const signed=cmd.kind==='AJUSTE_SALIDA'?'−':'+'
    const statement=[
     'Confirm REAL operation: '+action+' '+formatMilli(cmd.quantity_milli)+' '+(selectedItem?.unit??'')+' ('+signed+')',
-    'Artículo: '+(selectedItem?.name??cmd.catalog_item_id),
+    'Item: '+(selectedItem?.name??cmd.catalog_item_id),
     'Location: '+(selectedLocation?.name??cmd.location_id),
     'Balance read: '+(balance?formatMilli(balance.quantity_milli):'WITHOUT REGISTRATED BAIL')+' · expected_version='+cmd.expected_version,
     'Expected balance if no one operates before: '+formatMilli(preview?.next??0),
-    'Motivo: '+cmd.reason,
+    'Reason: '+cmd.reason,
     'A historic movement will be generated; no changes in prices or purchases.',
    ].join('\n')
    if(!window.confirm(statement))return
@@ -209,9 +210,9 @@ export function RealAdjustmentPanel({
   {notice&&<p role="status" className="real-auth-success">{notice}</p>}
   {!canAdjust&&!loading&&<p role="status" className="real-auth-note">Your role only allows you to check balances and history. No settings or initialization are enabled.</p>}
   {!loading&&confirmed&&<div className="real-transfer-confirmed">
-   <h3>Operation confirmed: {confirmed.kind.replaceAll('_',' ')}</h3>
+   <h3>Operation confirmed: {englishLabel(confirmed.kind)}</h3>
    <p>{catalog.find(x=>x.id===confirmed.catalog_item_id)?.name??confirmed.catalog_item_id} · {locations.find(x=>x.id===confirmed.location_id)?.name??confirmed.location_id}</p>
-   <p>Motivo: {confirmed.reason}</p>
+   <p>Reason: {confirmed.reason}</p>
    <div className="real-transfer-movements">{confirmed.movements.map(m=><div key={m.id}>
     <span>{m.event_type.replaceAll('_',' ')}</span>
     <strong className={m.delta_milli<0?'real-inventory-negative':'real-inventory-positive'}>{formatDelta(m.delta_milli)} {confirmed.unit_snapshot}</strong>
@@ -226,13 +227,13 @@ export function RealAdjustmentPanel({
    <p>{pendingItem?.name??pending.body.catalog_item_id} · {pendingSite?.name??pending.body.location_id}</p>
    <p>Difference: {pending.body.kind==='AJUSTE_SALIDA'?'−':'+'}{formatMilli(pending.body.quantity_milli)}
     {' '}· Original version: <strong>{pending.body.expected_version}</strong></p>
-   <p>Motivo: {pending.body.reason} · Date of attempt: {date(pending.createdAt)}</p>
+   <p>Reason: {pending.body.reason} · Date of attempt: {date(pending.createdAt)}</p>
    <p className="real-auth-note">First check balances and history. If you received 409 by outdated version, review the new status; the key SAME always retains the previous version. It is not automatically recalculated or forwarded.</p>
    <div className="real-transfer-actions">
     <button type="button" className="real-auth-secondary" disabled={busy} onClick={onReview}>Checking for balances and history</button>
     <button type="button" className="real-auth-primary" disabled={busy} onClick={()=>{
       if(window.confirm('Exactly forward the same operation with the same key and specified_version? Check before the existence of a confirmed movement.'))void send(pending)
-    }}>{busy?'Consultando…':'Retry Same Operation'}</button>
+    }}>{busy?'Loading...':'Retry Same Operation'}</button>
    </div>
    <label className="real-transfer-accept"><input type="checkbox" checked={checkedToDiscard} disabled={busy}
      onChange={e=>setCheckedToDiscard(e.target.checked)}/>I checked the history and balances and decided to discard this attempt.</label>
@@ -243,7 +244,7 @@ export function RealAdjustmentPanel({
     <label>Active physical article
      <select value={itemId} disabled={busy} onChange={e=>changeItem(e.target.value)}>
       <option value="">Choose article</option>
-      {items.map(x=><option key={x.id} value={x.id}>{x.name} · {x.unit}</option>)}
+      {items.map(x=><option key={x.id} value={x.id}>{x.name} · {englishLabel(x.unit)}</option>)}
      </select>
     </label>
     <label>Location with storage
@@ -260,16 +261,16 @@ export function RealAdjustmentPanel({
       {canInitial&&<option value="STOCK_INICIAL">Initial stock · first load</option>}
      </select>
     </label>
-    <label>{isCount?'Counted amount (final balance)':isInitial?'Cantidad inicial':'Cantidad a '+(mode==='AJUSTE_SALIDA'?'quitar':'agregar')}
+    <label>{isCount?'Counted amount (final balance)':isInitial?'Opening quantity':'Quantity to '+(mode==='AJUSTE_SALIDA'?'quitar':'add')}
      <input inputMode="decimal" maxLength={18} value={quantity} disabled={busy} onChange={e=>setQuantity(e.target.value)}
        placeholder={isCount?'Ej.: 0 o 12,500':'Ej.: 1 o 0,500'}/>
     </label>
    </div>
    <div className="real-transfer-balance">
     <div><strong>Current balance from API</strong><p>The version is checked again in FastAPI when confirming. It is not a reservation.</p></div>
-    <div>{balanceLoading?'Consultando…':balance===undefined?'Select article and venue':
+    <div>{balanceLoading?'Loading...':balance===undefined?'Select article and venue':
       balance===null?<strong>No balance recorded · version 0</strong>:
-      <strong>{formatMilli(balance.quantity_milli)} {selectedItem?.unit} · version {balance.version}</strong>}</div>
+      <strong>{formatMilli(balance.quantity_milli)} {englishLabel(selectedItem?.unit)} · version {balance.version}</strong>}</div>
     <button type="button" className="real-auth-secondary" disabled={!itemId||!locationId||busy} onClick={refreshBalance}>Update balance</button>
    </div>
    {balanceError&&<p role="alert" className="real-auth-error">{balanceError}</p>}
@@ -280,9 +281,9 @@ export function RealAdjustmentPanel({
      <div><span>Observed balance</span><strong>{balance?formatMilli(balance.quantity_milli):'No balance'}</strong></div>
      <div><span>Movement to register</span>
        <strong className={preview.kind==='AJUSTE_SALIDA'?'real-inventory-negative':'real-inventory-positive'}>
-        {preview.kind==='AJUSTE_SALIDA'?'−':'+'}{formatMilli(preview.quantity_milli)} {selectedItem.unit}</strong>
+        {preview.kind==='AJUSTE_SALIDA'?'−':'+'}{formatMilli(preview.quantity_milli)} {englishLabel(selectedItem.unit)}</strong>
      </div>
-     <div><span>Expected balance</span><strong>{formatMilli(preview.next)} {selectedItem.unit}</strong></div>
+     <div><span>Expected balance</span><strong>{formatMilli(preview.next)} {englishLabel(selectedItem.unit)}</strong></div>
    </div>}
    {isCount&&quantity.trim()&&!draftError&&!preview&&balance!==undefined&&<p className="real-auth-note">The count matches the current balance: no movement is required.</p>}
    <label className="real-transfer-reason">Required reason (3 to 500 characters)

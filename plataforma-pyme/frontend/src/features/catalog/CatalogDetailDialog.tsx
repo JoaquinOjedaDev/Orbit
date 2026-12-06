@@ -16,7 +16,7 @@ const kindIcon: Record<DemoCatalogItem['kind'], IconName> = {
 const formatDate = (value: string) => {
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return 'No disponible'
-  return date.toLocaleString('es-AR', {
+  return date.toLocaleString('en-GB', {
     day: '2-digit', month: '2-digit', year: 'numeric',
     hour: '2-digit', minute: '2-digit',
   })
@@ -68,7 +68,7 @@ export function CatalogDetailDialog({
       </header>
 
       <div className="catalog-detail-hero">
-        <DemoPhoto imageKey={demoImageKey('catalog', item.businessId, item.id)} alt={'Foto de ' + item.name}
+        <DemoPhoto imageKey={demoImageKey('catalog', item.businessId, item.id)} alt={'Photo of ' + item.name}
           fallback={<Icon name={kindIcon[item.kind]} size={30}/>} className="catalog-detail-symbol demo-photo-detail"/>
         <div className="catalog-detail-main">
           <div className="catalog-detail-name-row">
@@ -89,7 +89,7 @@ export function CatalogDetailDialog({
 
       <section className="catalog-detail-metrics" aria-label="Commercial information">
         <div><small>List price</small><strong>{item.sellable ? moneyDisplay(item.priceCents) : 'Not offered for sale'}</strong></div>
-        <div><small>Reference cost</small><strong>{item.referenceCostCents === null ? 'No informado' : moneyDisplay(item.referenceCostCents)}</strong></div>
+        <div><small>Reference cost</small><strong>{item.referenceCostCents === null ? 'Not provided' : moneyDisplay(item.referenceCostCents)}</strong></div>
         <div><small>Control unit</small><strong>{catalogUnitLabels[item.unit]}</strong></div>
         <div><small>Trade status</small><strong>{item.sellable ? 'Available to offer' : 'Internal / non-soldable use'}</strong></div>
       </section>
@@ -122,7 +122,7 @@ export function CatalogDetailDialog({
 
       <footer className="catalog-detail-footer">
         <div className="catalog-detail-dates">
-          <span>Creado: {formatDate(item.createdAt)}</span>
+          <span>Created: {formatDate(item.createdAt)}</span>
           <span>Last edition DEMO: {formatDate(item.updatedAt)}</span>
         </div>
         <button type="button" className="button button-secondary" onClick={onClose}>Close tab</button>

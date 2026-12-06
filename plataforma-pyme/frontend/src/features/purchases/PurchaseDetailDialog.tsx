@@ -64,7 +64,7 @@ export function PurchaseDetailDialog({
       <header className="purchase-detail-head">
         <div>
           <div className="purchase-title-line"><h2 id="purchase-detail-title">Purchase details</h2><span className="catalog-state is-active">Registrada</span></div>
-          <p>{new Date(purchase.purchasedOn + 'T12:00:00').toLocaleDateString('es-AR')} · {purchase.supplierNameSnapshot || 'No assigned provider'}</p>
+          <p>{new Date(purchase.purchasedOn + 'T12:00:00').toLocaleDateString('en-GB')} · {purchase.supplierNameSnapshot || 'No assigned provider'}</p>
           <p className="purchase-detail-reference">{purchase.reference ? 'Comprobante: ' + purchase.reference : 'No voucher number'}</p>
         </div>
         <span className="purchase-detail-total">{moneyDisplay(purchase.totalCents)}</span>
@@ -73,23 +73,23 @@ export function PurchaseDetailDialog({
         <h3><Icon name="receipt" size={18}/> Lines saved</h3>
         <div className="purchase-table-wrap">
           <table className="purchase-table">
-            <thead><tr><th>Concepto</th><th>Quantity</th><th>Costo unit.</th><th>Subtotal</th></tr></thead>
+            <thead><tr><th>Custom item</th><th>Quantity</th><th>Costo unit.</th><th>Subtotal</th></tr></thead>
             <tbody>{purchase.lines.map((line) => <tr key={line.id}>
-              <td><strong>{line.description}</strong><small>{line.kind === 'BIEN' ? 'Physically good catalog' : line.kind === 'SERVICIO' ? 'Servicio sin stock' : 'Concepto libre'}{line.sku && ' · SKU ' + line.sku}</small></td>
+              <td><strong>{line.description}</strong><small>{line.kind === 'BIEN' ? 'Physically good catalog' : line.kind === 'SERVICIO' ? 'Service without stock' : 'Custom item'}{line.sku && ' · SKU ' + line.sku}</small></td>
               <td>{quantityText(line.quantityMilli, line.unit)}</td>
               <td>{moneyDisplay(line.unitCostCents)}</td>
               <td>{moneyDisplay(line.totalCents)}</td>
             </tr>)}</tbody>
           </table>
         </div>
-        {purchase.notes && <div className="purchase-notes"><strong>Observaciones</strong><p>{purchase.notes}</p></div>}
+        {purchase.notes && <div className="purchase-notes"><strong>Notes</strong><p>{purchase.notes}</p></div>}
         <p className="purchase-detail-muted">The amounts, concepts and the name of the supplier are a historical photo: they do not change when editing later Catalog or Suppliers. Registering this purchase does not represent a payment.</p>
       </section>
 
       <section className="purchase-detail-section">
         <h3><Icon name="boxes" size={18}/> Step 2 · Location and receipt of goods</h3>
         {purchase.receipt ? <>
-          <div className="purchase-received-banner"><Icon name="shield" size={20}/><span>Receipt confirmed · {locationName} · {new Date(purchase.receipt.createdAt).toLocaleString('es-AR')}</span></div>
+          <div className="purchase-received-banner"><Icon name="shield" size={20}/><span>Receipt confirmed · {locationName} · {new Date(purchase.receipt.createdAt).toLocaleString('en-GB')}</span></div>
           <div className="purchase-received-lines">{purchase.receipt.movements.map((movement) => {
             const line = purchase.lines.find((entry) => entry.id === movement.purchaseLineId)
             return <div key={movement.id}><span>{line?.description ?? 'Catalogue Article'}</span><strong>+ {quantityText(movement.quantityMilli, movement.unit)}</strong></div>
@@ -97,7 +97,7 @@ export function PurchaseDetailDialog({
           <p className="purchase-detail-muted">Unique reception for this purchase. Re-inquire or retry does not duplicate movements. These events will feed the Inventory by location.</p>
         </> : physical.length === 0 ? <p className="purchase-detail-muted">This purchase contains only services or free concepts. There are no physical goods from the Catalogue to enter the inventory.</p>
           : <>
-            <p className="purchase-location-pending"><Icon name="clock" size={17}/><span><strong>Saved purchase · location to be confirmed.</strong> The articles have not yet entered the Inventory. I chose where they were received and confirmed their entry.</span></p>
+            <p className="purchase-location-pending"><Icon name="clock" size={17}/><span><strong>Saved purchase · location to be confirmed.</strong> The articles have not yet entered the Inventory. Choose where they were received and confirmed their entry.</span></p>
             <p className="purchase-detail-muted">Received {physical.length} {physical.length === 1 ? 'physical line' : 'physical lines'} Free services and concepts do not enter stock. No conversions of boxes, packages, kilos or other units are made.</p>
             {availableLocations.length === 0 ? <div className="purchase-warning">
               To receive a location you need <strong>activa</strong> that has the capacity "Can store" enabled. Create or edit it in <strong>Locations</strong>.
@@ -128,7 +128,7 @@ export function PurchaseDetailDialog({
         {error && <p className="form-message error purchase-inline-feedback" role="alert">{error}</p>}
       </section>
       <footer className="catalog-detail-footer">
-        <div className="catalog-detail-dates"><span>Empresa: {business.name}</span><span>Registered in DEMO: {new Date(purchase.createdAt).toLocaleString('es-AR')}</span></div>
+        <div className="catalog-detail-dates"><span>Company: {business.name}</span><span>Registered in DEMO: {new Date(purchase.createdAt).toLocaleString('en-GB')}</span></div>
         <button type="button" className="button button-secondary" disabled={busy} onClick={onClose}>Close detail</button>
       </footer>
     </div>

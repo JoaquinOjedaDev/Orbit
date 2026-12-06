@@ -1,3 +1,4 @@
+import { englishLabel } from '../../app/labels.ts'
 import { useEffect, useMemo, useState } from 'react'
 import { Icon } from '../../app/Icon.tsx'
 import { ApiHttpError } from '../../api/httpClient.ts'
@@ -125,7 +126,7 @@ export function RealOnboardingPage({token,userId,businessId,onNavigate,onUnautho
       </div>
       <button type="button" className="real-auth-secondary" onClick={refresh}
         disabled={state==='loading'}>
-        {state==='loading'?'Consultando…':'Update from API'}
+        {state==='loading'?'Loading...':'Update from API'}
       </button>
     </header>
 
@@ -140,7 +141,7 @@ export function RealOnboardingPage({token,userId,businessId,onNavigate,onUnautho
     {state==='ready'&&business&&assessment&&<>
       <div className="e3-onboard-business-strip">
         <div><strong>{business.name}</strong>
-          <span>{business.category} · {business.membership.role.replaceAll('_',' ')}</span>
+          <span>{business.category} · {englishLabel(business.membership.role)}</span>
         </div>
         <span className={'e3-onboard-business-status'+(business.status==='ACTIVA'?' e3-onboard-active':'')}>
           {business.status==='ACTIVA'?'Active company':'Company suspended'}

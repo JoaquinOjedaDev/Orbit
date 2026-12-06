@@ -1,14 +1,17 @@
 import { expect, test } from '@playwright/test'
 
-test('navegación personal, tenants, placeholder y URL de empresa ajena', async ({ page }) => {
+test('personal navigation, sample businesses, and unavailable companies', async ({ page }) => {
   await page.goto('/inicio')
   await expect(page.getByRole('heading', { name: 'Welcome to your workspace' })).toBeVisible()
 
   await page.goto('/b/walos-demo/inicio')
-  await expect(page.locator('.business-hero h2')).toHaveText('WALOS')
+  await expect(page.locator('.business-hero h2')).toHaveText('Harbor Coffee')
 
   await page.goto('/b/comercio-demo/inicio')
-  await expect(page.locator('.business-hero h2')).toHaveText('Sample Retail Business')
+  await expect(page.locator('.business-hero h2')).toHaveText('Northside Goods')
+
+  await page.goto('/b/servicios-demo/inicio')
+  await expect(page.locator('.business-hero h2')).toHaveText('Bright Studio')
 
   await page.goto('/b/walos-demo/analisis')
   await expect(page.getByRole('heading', { name: 'We\'re preparing this section.' })).toBeVisible()
@@ -17,7 +20,7 @@ test('navegación personal, tenants, placeholder y URL de empresa ajena', async 
   await expect(page.getByRole('heading', { name: 'Company not available' })).toBeVisible()
 })
 
-test('drawer: Escape cierra y devuelve foco; páginas sin desborde horizontal', async ({ page }) => {
+test('Escape closes the drawer, restores focus, and pages fit the viewport', async ({ page }) => {
   await page.goto('/b/walos-demo/inicio')
   const trigger = page.getByRole('button', { name: 'Open Main Menu' })
   await trigger.click()
@@ -33,12 +36,13 @@ test('drawer: Escape cierra y devuelve foco; páginas sin desborde horizontal', 
       documentWidth: document.documentElement.scrollWidth,
       viewportWidth: document.documentElement.clientWidth,
     }))
-    expect(overflow.documentWidth, 'Desborde horizontal en ' + path).toBeLessThanOrEqual(overflow.viewportWidth + 2)
+    expect(overflow.documentWidth, 'Horizontal overflow at ' + path).toBeLessThanOrEqual(overflow.viewportWidth + 2)
   }
 })
 
-test('servicio por empresa y QR DEMO: pendiente, persistencia, cancelación y aprobación única', async ({ page }) => {
-  const service = 'Servicio E2E de prueba'
+test('company isolation and QR persistence, cancellation, and single approval with sample data', async ({ page }) => {
+  const service = 'E2E sample service'
+  const newQrRows = () => page.locator('.qr-demo-entry').filter({ hasText: /1,500\.00/ })
   await page.goto('/b/walos-demo/catalogo')
   await page.getByRole('button', { name: 'Add article or service' }).click()
   await page.getByLabel('Name of article or service *').fill(service)
@@ -63,24 +67,25 @@ test('servicio por empresa y QR DEMO: pendiente, persistencia, cancelación y ap
   await createQr()
   await expect(page.getByRole('heading', { name: 'DEMO sales check' })).toHaveCount(0)
 
-  // El estado sobrevive F5. En otra empresa el QR no debe aparecer.
+  // The new request survives reload and stays isolated from the other company's sample requests.
   await page.reload()
-  await page.getByRole('button', { name: 'See QR DEMO' }).click()
+  await newQrRows().getByRole('button', { name: 'See QR DEMO' }).click()
   await expect(page.getByRole('region', { name: 'Demonstration QR collection intent' })).toContainText('Outstanding (no charge)')
   await page.goto('/b/comercio-demo/ventas')
-  await expect(page.getByRole('heading', { name: 'Intentions QR DEMO' })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Demo QR payments' })).toBeVisible()
+  await expect(newQrRows()).toHaveCount(0)
 
   await page.goto('/b/walos-demo/ventas')
-  await page.getByRole('button', { name: 'See QR DEMO' }).click()
+  await newQrRows().getByRole('button', { name: 'See QR DEMO' }).click()
   await page.getByRole('button', { name: 'Cancel Intent' }).click()
   await expect(page.getByRole('region', { name: 'Demonstration QR collection intent' })).toContainText('Canceled')
-  await expect(page.locator('.sales-list-row')).toHaveCount(0)
+  await expect(page.locator('.sales-list-row')).toHaveCount(3)
 
   await createQr()
   await page.getByRole('button', { name: 'Simulate approval (no actual charge)' }).click()
   await expect(page.getByRole('heading', { name: 'DEMO sales check' })).toBeVisible()
-  await expect(page.locator('.sales-list-row')).toHaveCount(1)
+  await expect(page.locator('.sales-list-row')).toHaveCount(4)
   await page.reload()
-  await expect(page.locator('.sales-list-row')).toHaveCount(1)
-  await expect(page.locator('.qr-demo-entry')).toHaveCount(2)
+  await expect(page.locator('.sales-list-row')).toHaveCount(4)
+  await expect(page.locator('.qr-demo-entry')).toHaveCount(5)
 })

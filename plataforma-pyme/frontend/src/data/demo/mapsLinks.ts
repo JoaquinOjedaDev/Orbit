@@ -16,7 +16,7 @@ export function validateGoogleMapsLink(value: string): string {
   try {
     url = new URL(text)
   } catch {
-    throw new Error('Pegá un enlace completo de Google Maps que comience con https://')
+    throw new Error('Paste a complete Google Maps link starting with https://')
   }
 
   const host = url.hostname.toLowerCase()

@@ -1,3 +1,4 @@
+import { englishLabel } from '../../app/labels.ts'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Icon } from '../../app/Icon'
@@ -41,7 +42,7 @@ export function InventoryActionForm({
         preview = difference === 0 ? 'The count matches the current balance.'
           : (difference > 0 ? 'Adjustment entry: ' : 'Set-off: ') + quantityText(Math.abs(difference), item.unit)
       } else if (kind === 'TRANSFER') {
-        preview = 'A trasladar: ' + quantityText(number, item.unit)
+        preview = 'To transfer: ' + quantityText(number, item.unit)
       }
     }
   } catch {
@@ -107,9 +108,9 @@ export function InventoryActionForm({
         </label>}
         <label className="form-field"><span>{kind === 'TRANSFER' ? 'Amount to be transferred *' : 'Counted amount (may be zero) *'}</span>
           <input value={quantity} required disabled={busy} inputMode="decimal" maxLength={13}
-            placeholder={item?.unit === 'KILOGRAMO' ? 'Ej.: 0,500' : 'Ej.: 5'}
+            placeholder={item?.unit === 'KILOGRAMO' ? 'Example: 0.500' : 'Example: 5'}
             onChange={(event) => setQuantity(event.target.value)}/>
-          <small>Unidad: {item?.unit ?? 'Select an article'}. No se convierten cajas, kg ni paquetes.</small>
+          <small>Unit: {englishLabel(item?.unit)}. Units are not converted automatically.</small>
         </label>
       </div>
       {item && sourceId && <div className="inventory-current">
@@ -128,7 +129,7 @@ export function InventoryActionForm({
         <button type="button" className="button button-secondary" onClick={onCancel} disabled={busy}>Cancel</button>
         <button type="submit" className="button button-primary" disabled={busy || physical.length === 0 || allowedLocations.length < (kind === 'TRANSFER' ? 2 : 1)}>
           <Icon name="shield" size={16}/>
-          {busy ? 'Registrando…' : kind === 'TRANSFER' ? 'Register Demo Transfer' : 'Save DEMO Count'}
+          {busy ? 'Saving...' : kind === 'TRANSFER' ? 'Register Demo Transfer' : 'Save DEMO Count'}
         </button>
       </div>
     </form>

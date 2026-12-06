@@ -58,7 +58,7 @@ export function PurchasesPage({
         <p>Purchases and receptions of "{business.name}», linked to your Catalog and Suppliers.</p></div>
       <button className="button button-primary" type="button" onClick={() => { setCreating((x) => !x); setNotice('') }}>
         <Icon name={creating ? 'close' : 'plus'} size={17}/>
-        {creating ? 'Cerrar formulario' : 'Register purchase'}
+        {creating ? 'Close form' : 'Register purchase'}
       </button>
     </div>
 
@@ -70,7 +70,7 @@ export function PurchasesPage({
 
     <div className="informational-note purchase-note">
       <Icon name="shield" size={19}/>
-      <span>Register a purchase <strong>does not amount to payment or receipt of goods</strong>. Las entradas de stock requieren una confirmación posterior en una ubicación que permita almacenar; los servicios y conceptos libres nunca generan existencias físicas.</span>
+      <span>Register a purchase <strong>does not amount to payment or receipt of goods</strong>. Receive goods at a stock-enabled location to add inventory. Services and custom items never create physical stock.</span>
     </div>
 
     {notice && <p className="form-message success purchase-page-message" role="status">{notice}</p>}
@@ -89,7 +89,7 @@ export function PurchasesPage({
 
       <div className="purchase-filters">
         <label className="form-field"><span>Search by provider, concept, SKU or voucher</span>
-          <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Searching for shopping..."/>
+          <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Secash count for shopping..."/>
         </label>
         <label className="form-field"><span>State of receipt</span>
           <select value={filter} onChange={(event) => setFilter(event.target.value as PurchaseFilter)}>
@@ -123,7 +123,7 @@ export function PurchasesPage({
               <div className="purchase-card-title"><h3>{purchase.supplierNameSnapshot || 'Purchase without supplier'}</h3>
                 <span className={'purchase-state state-' + state.toLowerCase()}>{purchaseStatusLabels[state]}</span>
               </div>
-              <p>{new Date(purchase.purchasedOn + 'T12:00:00').toLocaleDateString('es-AR')} · {purchase.reference || 'No voucher'} · {purchase.lines.length} {purchase.lines.length === 1 ? 'renglón' : 'renglones'}</p>
+              <p>{new Date(purchase.purchasedOn + 'T12:00:00').toLocaleDateString('en-GB')} · {purchase.reference || 'No voucher'} · {purchase.lines.length} {purchase.lines.length === 1 ? 'line' : 'lines'}</p>
               <div className="purchase-card-items">{purchase.lines.slice(0, 3).map((line) =>
                 <span key={line.id}>{line.description} · {quantityText(line.quantityMilli, line.unit)}</span>)}
                 {purchase.lines.length > 3 && <span>+ {purchase.lines.length - 3} more</span>}

@@ -1,3 +1,4 @@
+import { englishLabel } from '../../app/labels.ts'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { ApiHttpError } from '../../api/httpClient.ts'
@@ -214,7 +215,7 @@ export function RealPurchasesPage({token,userId,userDisplayName,businessId,onNav
      reference:draft.reference.trim(),notes:draft.notes.trim(),lines}
    validatePurchase(body)
    if(body.supplier_id&&!activeSuppliers.some(x=>x.id===body.supplier_id))
-     throw new RangeError('I chose an active supplier of this company.')
+     throw new RangeError('Choose an active supplier of this company.')
    return body
  }
  async function savePurchase(e:FormEvent<HTMLFormElement>){
@@ -385,7 +386,7 @@ export function RealPurchasesPage({token,userId,userDisplayName,businessId,onNav
      <label className="e3-purchases-state-filter">Status
        <select aria-label="Filter purchases by state" value={stateFilter}
          onChange={e=>setStateFilter(e.target.value as typeof stateFilter)}>
-         <option value="TODAS">All</option><option value="REGISTRADA">Pendientes</option>
+         <option value="TODAS">All</option><option value="REGISTRADA">Pending</option>
          <option value="RECIBIDA">Recibidas</option><option value="CANCELADA">Canceladas</option>
        </select>
      </label>
@@ -399,7 +400,7 @@ export function RealPurchasesPage({token,userId,userDisplayName,businessId,onNav
    <div className="real-supply-list e3-purchases-card-list">
      {visiblePurchases.map(p=>{const visualState=purchaseStatusPresentation(p.status);return <article key={p.id} className="real-supply-card">
        <div className="real-catalog-tile-header"><strong>{p.reference||'Purchase '+p.id.slice(0,8)}</strong><span className={"real-catalog-status "+(visualState.tone==="pending"?"real-supply-pending-status":visualState.tone==="confirmed"?"real-catalog-active":"real-supply-neutral-status")}>{visualState.label}</span></div>
-       <small>{p.purchased_on} · Proveedor: {p.supplier_name_snapshot||'No supplier'} · {p.lines.length} {p.lines.length === 1 ? 'renglón' : 'renglones'}</small>
+       <small>{p.purchased_on} · Supplier: {p.supplier_name_snapshot||'No supplier'} · {p.lines.length} {p.lines.length === 1 ? 'line' : 'lines'}</small>
        <strong className="real-supply-total">{money(p.total_cents)}</strong>
        <ul>{p.lines.map(l=><li key={l.id} className="e3-purchase-line-with-photo">
          {l.catalog_item_id&&<RealPhotoPreview token={token}
@@ -433,7 +434,7 @@ export function RealPurchasesPage({token,userId,userDisplayName,businessId,onNav
          <div><span>Supplier</span><strong>{selected.supplier_name_snapshot||'No supplier'}</strong></div>
          <div><span>Date of purchase</span><strong>{selected.purchased_on}</strong></div>
          <div><span>Recorded amount</span><strong>{money(selected.total_cents)}</strong></div>
-         <div><span>Renglones</span><strong>{selected.lines.length}</strong></div>
+         <div><span>Lines</span><strong>{selected.lines.length}</strong></div>
        </div>
        <h3>Documented articles</h3>
        <ul className="e3-purchases-receive-lines">{selected.lines.map(line=><li key={line.id}>
@@ -479,7 +480,7 @@ export function RealPurchasesPage({token,userId,userDisplayName,businessId,onNav
      <header className="e3-purchases-heading e3-purchases-form-heading">
        <span className="e3-purchases-heading-icon"><Icon name="shopping" size={27}/></span>
        <div className="e3-purchases-heading-copy">
-         <span className="e3-purchases-kicker">{business?.name??'Company'} · Compras</span>
+         <span className="e3-purchases-kicker">{business?.name??'Company'} - Purchases</span>
          <h1>{pending?'Recovery of outstanding procurement':'New purchase'}</h1>
          <p>Select supplier, date and lines. Stock is only recorded upon confirmation of receipt.</p>
        </div>
@@ -504,7 +505,7 @@ export function RealPurchasesPage({token,userId,userDisplayName,businessId,onNav
          <label>Catalogue article or free concept
            <select value={line.catalogId} onChange={e=>{const selected=activeItems.find(x=>x.id===e.target.value);changeLine(i,{catalogId:e.target.value,unitCost:suggestedUnitCost(selected),totalDraft:null})}}>
              <option value="concept">Free concept (no stock generated)</option>
-             {activeItems.map(x=><option key={x.id} value={x.id}>{x.name} · {x.unit}</option>)}
+             {activeItems.map(x=><option key={x.id} value={x.id}>{x.name} · {englishLabel(x.unit)}</option>)}
            </select>
          </label>
          {line.catalogId==='concept'&&<label>Description<input required minLength={2} maxLength={140} value={line.description} onChange={e=>changeLine(i,{description:e.target.value})}/></label>}
@@ -537,8 +538,8 @@ export function RealPurchasesPage({token,userId,userDisplayName,businessId,onNav
            <button type="button" className="real-auth-secondary" onClick={()=>applyLineTotal(i)}>Apply Total</button>
            <button type="button" className="real-auth-secondary" onClick={()=>changeLine(i,{totalDraft:null})}>Cancel</button>
          </div>}
-         {selectedArticle&&<p className="real-supply-cost-hint">Catalogue reference cost: <strong>{selectedArticle.reference_cost_cents===null?'unreported':money(selectedArticle.reference_cost_cents)}</strong>. Se propone al seleccionar el artículo, pero podés editarlo según el comprobante del proveedor. No se modifica el costo de referencia del catálogo.</p>}
-         {selectedArticle&&costExceedsSalePrice(line.unitCost,selectedArticle)&&<p className="real-supply-cost-warning" role="status">Attention: the unit cost of purchase exceeds the current sales price of the catalogue ({selectedArticle.price_cents===null?'no informado':money(selectedArticle.price_cents)}). Check the margin; you can continue with the purchase.</p>}
+         {selectedArticle&&<p className="real-supply-cost-hint">Catalogue reference cost: <strong>{selectedArticle.reference_cost_cents===null?'unreported':money(selectedArticle.reference_cost_cents)}</strong>. This is suggested when selecting an item. You can change it to match the supplier invoice without changing the catalog reference cost.</p>}
+         {selectedArticle&&costExceedsSalePrice(line.unitCost,selectedArticle)&&<p className="real-supply-cost-warning" role="status">Attention: the unit cost of purchase exceeds the current sales price of the catalogue ({selectedArticle.price_cents===null?'not provided':money(selectedArticle.price_cents)}). Check the margin; you can continue with the purchase.</p>}
          {draft.lines.length>1&&<button type="button" className="real-auth-secondary" onClick={()=>setDraft(old=>({...old,lines:old.lines.filter((_,j)=>j!==i)}))}>Remove Line</button>}
        </div>})}
        <button type="button" className="real-auth-secondary" disabled={draft.lines.length>=30} onClick={()=>setDraft(old=>({...old,lines:[...old.lines,emptyLine()]}))}>Add Line</button>

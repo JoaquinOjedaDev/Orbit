@@ -4,25 +4,26 @@
  * No usar datos comerciales o personales verdaderos.
  */
 import { useSyncExternalStore } from 'react'
-import { validateGoogleMapsLink } from './mapsLinks'
-import { canReplyToInvitation, displayInvitationStatus, invitationExpiresAt, normalizeInviteInput } from './teamPolicy'
-import type { InviteRole, InvitationStatus } from './teamPolicy'
-import { catalogNameKey, normalizeCatalogInput } from './catalogPolicy'
-import type { CatalogInput } from './catalogPolicy'
-import { normalizeSupplierInput, supplierNameKey } from './supplierPolicy'
-import type { SupplierInput } from './supplierPolicy'
-import { lineTotalCents, normalizePurchaseInput, physicalPurchaseLines, sumLineTotals } from './purchasePolicy'
-import type { PurchaseInput, PurchaseLineSnapshot, PurchaseReceipt } from './purchasePolicy'
-import { checkedCountDifference, countDifference, inventoryOperationMovements, normalizeStockReason, requireTransferStock, stockBalance, validateStockMilli } from './inventoryPolicy'
-import type { InventoryCountInput, InventoryCountLine, InventoryMovement, InventoryOperation } from './inventoryPolicy'
-import { normalizeSaleInput, saleAmounts, saleInventoryMovements, validateSalePayments, validSaleQuantity } from './salePolicy'
-import type { SaleInput, SaleLineSnapshot, SalePayment } from './salePolicy'
-import { cashCents, cashSessionTotals, cashText, makeCloseSnapshot, normalizeExpense } from './cashPolicy'
-import type { CashCloseInput, DemoCashSession, DemoExpense, ExpenseInput } from './cashPolicy'
-import { accountSupportsDeclaredPayment, financialAccountKey, normalizeFinancialAccountInput } from './financialAccountPolicy'
-import type { DemoFinancialAccount, FinancialAccountInput } from './financialAccountPolicy'
-import { normalizeQrSaleInput, validQrDemoIntent } from './qrDemoPolicy'
-import type { DemoQrIntent } from './qrDemoPolicy'
+import { previousSampleNames, sampleBusinesses, withDemoExamples } from './demoExamples.ts'
+import { validateGoogleMapsLink } from './mapsLinks.ts'
+import { canReplyToInvitation, displayInvitationStatus, invitationExpiresAt, normalizeInviteInput } from './teamPolicy.ts'
+import type { InviteRole, InvitationStatus } from './teamPolicy.ts'
+import { catalogNameKey, normalizeCatalogInput } from './catalogPolicy.ts'
+import type { CatalogInput } from './catalogPolicy.ts'
+import { normalizeSupplierInput, supplierNameKey } from './supplierPolicy.ts'
+import type { SupplierInput } from './supplierPolicy.ts'
+import { lineTotalCents, normalizePurchaseInput, physicalPurchaseLines, sumLineTotals } from './purchasePolicy.ts'
+import type { PurchaseInput, PurchaseLineSnapshot, PurchaseReceipt } from './purchasePolicy.ts'
+import { checkedCountDifference, countDifference, inventoryOperationMovements, normalizeStockReason, requireTransferStock, stockBalance, validateStockMilli } from './inventoryPolicy.ts'
+import type { InventoryCountInput, InventoryCountLine, InventoryMovement, InventoryOperation } from './inventoryPolicy.ts'
+import { normalizeSaleInput, saleAmounts, saleInventoryMovements, validateSalePayments, validSaleQuantity } from './salePolicy.ts'
+import type { SaleInput, SaleLineSnapshot, SalePayment } from './salePolicy.ts'
+import { cashCents, cashSessionTotals, cashText, makeCloseSnapshot, normalizeExpense } from './cashPolicy.ts'
+import type { CashCloseInput, DemoCashSession, DemoExpense, ExpenseInput } from './cashPolicy.ts'
+import { accountSupportsDeclaredPayment, financialAccountKey, normalizeFinancialAccountInput } from './financialAccountPolicy.ts'
+import type { DemoFinancialAccount, FinancialAccountInput } from './financialAccountPolicy.ts'
+import { normalizeQrSaleInput, validQrDemoIntent } from './qrDemoPolicy.ts'
+import type { DemoQrIntent } from './qrDemoPolicy.ts'
 
 export type BusinessKind = 'PRODUCTOS' | 'SERVICIOS' | 'MIXTO'
 export type Accent = 'mint' | 'blue' | 'violet'
@@ -69,12 +70,12 @@ export type DemoLocation = {
 }
 export type LocationInput = Pick<DemoLocation, 'name' | 'kind' | 'address' | 'mapUrl' | 'canSell' | 'canStore'>
 export const locationKindLabels: Record<LocationKind, string> = {
-  LOCAL: 'Local o sucursal',
-  FERIA: 'Fair or temporary point',
-  DEPOSITO: 'Depósito',
+  LOCAL: 'Shop or branch',
+  FERIA: 'Market or pop-up',
+  DEPOSITO: 'Warehouse',
   OFICINA: 'Office or workspace',
-  CASA: 'Home or private home',
-  OTRO: 'Otro espacio',
+  CASA: 'Home',
+  OTRO: 'Other location',
 }
 
 export type DemoInvitation = {
@@ -160,11 +161,7 @@ export type DemoSnapshot = {
 }
 
 const STORAGE_KEY = 'assistant-pyme.e1a2.demo.v1'
-const fixtures: DemoBusiness[] = [
-  { id: 'walos-demo', name: 'WALOS', category: 'Manufacturing', kind: 'PRODUCTOS', description: '', slogan: '', taxId: '', initials: 'W', accent: 'mint', source: 'fixture', founderUserId: 'demo-user', administrativeOwnerUserId: 'demo-user' },
-  { id: 'comercio-demo', name: 'Sample Retail Business', category: 'Retail', kind: 'PRODUCTOS', description: '', slogan: '', taxId: '', initials: 'C', accent: 'blue', source: 'fixture', founderUserId: 'demo-user', administrativeOwnerUserId: 'demo-user' },
-  { id: 'servicios-demo', name: 'Sample Services Business', category: 'Services', kind: 'SERVICIOS', description: '', slogan: '', taxId: '', initials: 'S', accent: 'violet', source: 'fixture', founderUserId: 'demo-user', administrativeOwnerUserId: 'demo-user' },
-]
+const fixtures = sampleBusinesses
 
 export const kindLabels: Record<BusinessKind, string> = {
   PRODUCTOS: 'Sale or processing of products',
@@ -197,7 +194,7 @@ function defaults(): DemoSnapshot {
   }
 }
 
-type Stored = { version: 1; profile?: unknown; createdBusinesses?: unknown; fixtureEdits?: unknown; memberJobs?: unknown; locations?: unknown; teamInvitations?: unknown; teamMembers?: unknown; catalogItems?: unknown; suppliers?: unknown; purchases?: unknown; inventoryOperations?: unknown; sales?: unknown; expenses?: unknown; cashSessions?: unknown; financialAccounts?: unknown; qrIntents?: unknown }
+type Stored = { version: 1; examplesVersion?: number; profile?: unknown; createdBusinesses?: unknown; fixtureEdits?: unknown; memberJobs?: unknown; locations?: unknown; teamInvitations?: unknown; teamMembers?: unknown; catalogItems?: unknown; suppliers?: unknown; purchases?: unknown; inventoryOperations?: unknown; sales?: unknown; expenses?: unknown; cashSessions?: unknown; financialAccounts?: unknown; qrIntents?: unknown }
 
 export type EditableBusinessField = 'name' | 'category' | 'description' | 'slogan' | 'taxId'
 export type BusinessDetailsPatch = Partial<Pick<DemoBusiness, EditableBusinessField>>
@@ -210,7 +207,7 @@ function cleanEditable(raw: unknown): BusinessDetailsPatch {
   if (!isRecord(raw)) return {}
   const patch: BusinessDetailsPatch = {}
   if (typeof raw.name === 'string' && raw.name.trim().length >= 2 && raw.name.trim().length <= 80) patch.name = raw.name.trim()
-  if (typeof raw.category === 'string' && raw.category.length <= 120) patch.category = raw.category.trim() || 'No specified item'
+  if (typeof raw.category === 'string' && raw.category.length <= 120) patch.category = raw.category.trim() || 'Not specified'
   if (typeof raw.description === 'string' && raw.description.length <= 350) patch.description = raw.description.trim()
   if (typeof raw.slogan === 'string' && raw.slogan.length <= 120) patch.slogan = raw.slogan.trim()
   if (typeof raw.taxId === 'string' && raw.taxId.length <= 15 && (/^$|^\d{11}$|^\d{2}-\d{8}-\d$/.test(raw.taxId))) patch.taxId = raw.taxId
@@ -833,7 +830,7 @@ function load(): DemoSnapshot {
         const item: DemoBusiness = {
           id: rawBusiness.id,
           name: rawBusiness.name.trim(),
-          category: rawBusiness.category.trim() || 'No specified item',
+          category: rawBusiness.category.trim() || 'Not specified',
           description: rawBusiness.description.trim(),
           slogan: typeof rawBusiness.slogan === 'string' && rawBusiness.slogan.length <= 120 ? rawBusiness.slogan.trim() : '',
           taxId: typeof rawBusiness.taxId === 'string' && rawBusiness.taxId.length <= 15 && (/^$|^\d{11}$|^\d{2}-\d{8}-\d$/.test(rawBusiness.taxId)) ? rawBusiness.taxId : '',
@@ -851,8 +848,16 @@ function load(): DemoSnapshot {
     // Compatible con la versión E1-A2: el nuevo campo fixtureEdits es opcional.
     if (isRecord(data.fixtureEdits)) {
       for (const item of fixtures) {
-        const updated = { ...state.businessesById[item.id], ...cleanEditable(data.fixtureEdits[item.id]) }
-        state.businessesById[item.id] = { ...updated, initials: updated.name.slice(0, 1).toUpperCase() }
+        const patch = cleanEditable(data.fixtureEdits[item.id])
+        // Upgrade old untouched fixture labels without replacing custom company details.
+        if (data.examplesVersion !== 1 && patch.name === previousSampleNames[item.id]) {
+          delete patch.name
+          if (['Manufacturing', 'Retail', 'Services'].includes(patch.category ?? '')) delete patch.category
+          if (!patch.description) delete patch.description
+          if (!patch.slogan) delete patch.slogan
+        }
+        const updated = { ...state.businessesById[item.id], ...patch }
+        state.businessesById[item.id] = { ...updated, initials: updated.name === item.name ? item.initials : updated.name.slice(0, 1).toUpperCase() }
       }
     }
     // Puesto laboral se asocia a la membresía por empresa, nunca al perfil global.
@@ -1197,13 +1202,14 @@ function load(): DemoSnapshot {
   return state
 }
 
-let state = load()
+let state = withDemoExamples(load())
 const listeners = new Set<() => void>()
 function notify(next: DemoSnapshot) {
   state = next
   try {
     const saved: Stored = {
       version: 1,
+      examplesVersion: 1,
       profile: state.profile,
       createdBusinesses: Object.values(state.businessesById).filter((b) => b.source === 'created'),
       fixtureEdits: Object.fromEntries(fixtures.map((item) => [item.id, editableFields(state.businessesById[item.id])])),
@@ -1253,7 +1259,7 @@ export type BusinessInput = { name: string; category: string; kind: BusinessKind
 export type ProfileInput = { displayName: string; email: string; avatarInitials: string; contactPhone: string }
 function requiredText(value: string, label: string, min: number, max: number): string {
   const clean = value.trim()
-  if (clean.length < min || clean.length > max) throw new Error(label + ' must have between ' + min + ' y ' + max + ' caracteres.')
+  if (clean.length < min || clean.length > max) throw new Error(label + ' must have between ' + min + ' and ' + max + ' characters.')
   return clean
 }
 
@@ -1347,7 +1353,7 @@ export const demoGateway = {
     if (locationId !== null) {
       const location = locationOfBusiness(businessId, locationId)
       if (location.status !== 'ACTIVA' || !location.canSell) {
-        throw new Error('I chose an active location enabled to sell.')
+        throw new Error('Choose an active location enabled to sell.')
       }
     }
     if (activeCashSession(state, businessId, locationId)) {
@@ -1376,7 +1382,7 @@ export const demoGateway = {
     const linkedAccount = accountForDeclaredPayment(businessId, fields.paymentMethod, fields.financialAccountId)
     if (fields.locationId !== null) {
       const loc = locationOfBusiness(businessId, fields.locationId)
-      if (loc.status !== 'ACTIVA') throw new Error('I chose an active location or leave the overall expense.')
+      if (loc.status !== 'ACTIVA') throw new Error('Choose an active location or leave the overall expense.')
     }
     const session = fields.paymentMethod === 'EFECTIVO'
       ? activeCashSession(state, businessId, fields.locationId) : undefined
@@ -1408,7 +1414,7 @@ export const demoGateway = {
     if (!session || session.businessId !== businessId) throw new Error('Day not available for this company.')
     if (session.status === 'CERRADA') {
       if (session.closeRequestId === requestId) return session
-      throw new Error('This day is already closed; its arching cannot be modified.')
+      throw new Error('This day is already closed; its cash count cannot be modified.')
     }
     const used = Object.values(state.cashSessionsById).some((other) =>
       other.id !== session.id && other.closeRequestId === requestId)
@@ -1487,7 +1493,7 @@ export const demoGateway = {
     const item = inventoryItemOfBusiness(businessId, catalogItemId)
     inventoryLocationOfBusiness(businessId, sourceLocationId)
     inventoryLocationOfBusiness(businessId, destinationLocationId)
-    if (sourceLocationId === destinationLocationId) throw new Error('I chose different locations.')
+    if (sourceLocationId === destinationLocationId) throw new Error('Choose different locations.')
     const reason = normalizeStockReason(reasonInput)
     const available = inventoryBalanceMilli(state, businessId, item.id, sourceLocationId)
     requireTransferStock(available, quantityMilli, item.unit)
@@ -1549,7 +1555,7 @@ export const demoGateway = {
     const normalized = normalizeQrSaleInput(input)
     const location = normalized.locationId ? locationOfBusiness(businessId, normalized.locationId) : null
     if (location && (location.status !== 'ACTIVA' || !location.canSell)) {
-      throw new Error('I chose an active sales location.')
+      throw new Error('Choose an active sales location.')
     }
     const seen = new Set<string>()
     for (const line of normalized.lines) {
@@ -1559,7 +1565,7 @@ export const demoGateway = {
       if (item.status !== 'ACTIVO' || !item.sellable) throw new Error('Item not available to sell.')
       validSaleQuantity(line.quantityMilli, item.unit)
       if (item.kind !== 'SERVICIO') {
-        if (!location?.canStore) throw new Error('I chose a location that sells and stores this product.')
+        if (!location?.canStore) throw new Error('Choose a location that sells and stores this product.')
         requireTransferStock(inventoryBalanceMilli(state, businessId, item.id, location.id), line.quantityMilli, item.unit)
       }
     }
@@ -1637,7 +1643,7 @@ export const demoGateway = {
       const kind: SaleLineSnapshot['kind'] = item.kind === 'SERVICIO' ? 'SERVICIO' : 'BIEN'
       if (kind === 'BIEN') {
         if (!location || !location.canStore) {
-          throw new Error('To sell goods I chose an active location that allows sales and storage.')
+          throw new Error('To sell goods Choose an active location that allows sales and storage.')
         }
         requireTransferStock(inventoryBalanceMilli(state, businessId, item.id, location.id), line.quantityMilli, item.unit)
       }
@@ -1711,7 +1717,7 @@ export const demoGateway = {
     if (purchase.receipt) return purchase.receipt
     const location = locationOfBusiness(businessId, locationId)
     if (location.status !== 'ACTIVA' || !location.canStore) {
-      throw new Error('I chose an active location that allows storage.')
+      throw new Error('Choose an active location that allows storage.')
     }
     const physical = physicalPurchaseLines(purchase.lines)
     if (!physical.length) throw new Error('This purchase does not contain any goods from the Catalogue that can be received.')
@@ -1956,7 +1962,7 @@ export const demoGateway = {
     if (Object.keys(state.businessesById).length >= 53) throw new Error('The demonstration supports up to 50 new companies.')
     const id = 'demo-business-' + crypto.randomUUID()
     const business: DemoBusiness = {
-      id, name, category: category || 'No specified item',
+      id, name, category: category || 'Not specified',
       kind: input.kind, description, slogan: '', taxId: '', initials: name.slice(0, 1).toUpperCase(),
       accent: 'blue', source: 'created',
       founderUserId: 'demo-user', administrativeOwnerUserId: 'demo-user',
@@ -1992,7 +1998,7 @@ export const demoGateway = {
       throw new Error('Company field not allowed.')
     }
     const name = patch.name === undefined ? current.name : requiredText(patch.name, 'The trade name', 2, 80)
-    const category = patch.category === undefined ? current.category : patch.category.trim() || 'No specified item'
+    const category = patch.category === undefined ? current.category : patch.category.trim() || 'Not specified'
     const description = patch.description === undefined ? current.description : patch.description.trim()
     const slogan = patch.slogan === undefined ? current.slogan : patch.slogan.trim()
     const taxId = patch.taxId === undefined ? current.taxId : patch.taxId.trim()

@@ -42,7 +42,7 @@ export function FinancialAccountsPage({ business, accounts }: {
     if (!editingId) return
     if (editingId === 'nueva') {
       const created = await demoGateway.createFinancialAccount(business.id, input)
-      setNotice('DEMO account \'' + created.label + '» registered for ' + business.name + '. No se vinculó a ningún banco real.')
+      setNotice('DEMO account \'' + created.label + '» registered for ' + business.name + '. No real bank account was connected.')
     } else {
       await demoGateway.updateFinancialAccount(business.id, editingId, input)
       setNotice('Updated reference data. No previous sales, expenses or archeoies were altered.')
@@ -94,7 +94,7 @@ export function FinancialAccountsPage({ business, accounts }: {
       <button className="button button-primary" type="button" disabled={busy}
         onClick={() => editingId ? setEditingId(null) : showForm('nueva')}>
         <Icon name={editingId ? 'close' : 'plus'} size={18}/>
-        {editingId ? 'Cerrar formulario' : 'Add Account'}
+        {editingId ? 'Close form' : 'Add Account'}
       </button>
     </div>
     <section className="sales-kpis" aria-label="Summary of accounts">
@@ -104,7 +104,7 @@ export function FinancialAccountsPage({ business, accounts }: {
     </section>
     <div className="informational-note"><Icon name="shield" size={19}/><span>
       <strong>Local directory, not financial connection.</strong> Use only fictitious data. aliases and CBU/CVU are not verified or sent to banks or wallets. No warehouse passwords, tokens, cards or real financial information.
-      <strong> Cash register</strong> is a separate physical cash register; this screen does not calculate balances or credit charges. A virtual wallet can also be selected for transfers declared by alias or CVU, without external connection.
+      <strong> Box</strong> is a separate physical cash register; this screen does not calculate balances or credit charges. A virtual wallet can also be selected for transfers declared by alias or CVU, without external connection.
     </span></div>
     <div className="financial-principal-note">
       <span className="feature-icon blue"><Icon name="credit" size={20}/></span>
@@ -152,8 +152,8 @@ export function FinancialAccountsPage({ business, accounts }: {
             {account.isPrimary && <span className="financial-chip primary">Main</span>}
           </div>
           <div className="financial-details">
-            <div><small>Reference holder</small><strong>{account.holder || 'No informado'}</strong></div>
-            <div><small>Alias</small><strong>{account.alias || 'No informado'}</strong></div>
+            <div><small>Reference holder</small><strong>{account.holder || 'Not provided'}</strong></div>
+            <div><small>Alias</small><strong>{account.alias || 'Not provided'}</strong></div>
             <div><small>{account.kind === 'BANCARIA' ? 'CBU' : 'CVU'} (oculto)</small>
               <strong>{maskedAccountIdentifier(account.identifier)}</strong></div>
             <div><small>Means of collection</small><strong>{financialChannelLabels[account.channel]}</strong></div>
@@ -172,7 +172,7 @@ export function FinancialAccountsPage({ business, accounts }: {
             </>}
             <button type="button" disabled={busy} className="button button-secondary"
               onClick={() => setConfirmId(confirmId === account.id ? null : account.id)}>
-              {account.status === 'ACTIVA' ? 'Desactivar' : 'Reactivar'}
+              {account.status === 'ACTIVA' ? 'Deactivate' : 'Reactivate'}
             </button>
           </div>
           {confirmId === account.id && <div className="financial-confirm" role="group" aria-label="Confirm Status Change">

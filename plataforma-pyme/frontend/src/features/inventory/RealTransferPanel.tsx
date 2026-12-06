@@ -1,3 +1,4 @@
+import { englishLabel } from '../../app/labels.ts'
 import { useEffect, useMemo, useState } from 'react'
 import { ApiHttpError } from '../../api/httpClient.ts'
 import type { RealBusiness } from '../businesses/businessGateway.ts'
@@ -16,7 +17,7 @@ type Props={
  locations:LocationRecord[];assignedLocationIds:string[];catalog:CatalogItem[]
  onUnauthorized:()=>void;onClose:()=>void;onConfirmed:()=>void;onReview:()=>void
 }
-function when(value:string):string{return new Intl.DateTimeFormat('es-AR',{dateStyle:'medium',timeStyle:'short'}).format(new Date(value))}
+function when(value:string):string{return new Intl.DateTimeFormat('en-AR',{dateStyle:'medium',timeStyle:'short'}).format(new Date(value))}
 export function RealTransferPanel({token,actorId,business,locations,assignedLocationIds,catalog,onUnauthorized,onClose,onConfirmed,onReview}:Props){
  const gateway=useMemo(()=>createTransferGateway(token,business.id),[token,business.id])
  const balanceGateway=useMemo(()=>createInventoryGateway(token,business.id),[token,business.id])
@@ -87,7 +88,7 @@ export function RealTransferPanel({token,actorId,business,locations,assignedLoca
  }
  function command():TransferCommand{
   if(!selectedItem||!selectedSource||!selectedDestination)
-   throw new RangeError('I chose physical article and both locations with active storage.')
+   throw new RangeError('Choose physical article and both locations with active storage.')
   return {
    catalog_item_id:selectedItem.id,source_location_id:selectedSource.id,
    destination_location_id:selectedDestination.id,
@@ -166,7 +167,7 @@ export function RealTransferPanel({token,actorId,business,locations,assignedLoca
    </div>
    <button type="button" className="real-auth-secondary" onClick={onClose} disabled={busy}>Back to inventory</button>
   </div>
-  <p className="real-auth-note">Server requires permission <strong>STORE in both locations</strong>. Si sos Encargado o Trabajador, necesitás asignación activa a origen y destino. La interfaz no sustituye esa autorización.</p>
+  <p className="real-auth-note">Server requires permission <strong>STORE in both locations</strong>. Managers and staff need an active assignment at both locations. The server checks these permissions.</p>
   <p className="real-auth-note">The identity of the application (UUID4, article, locations, quantity, reason and date) is preserved without encrypting in IndexedDB until confirmed or resolved. No tokens or passwords are saved. Avoid shared devices.</p>
   {loading&&<p role="status">Checking for pending transfer in this browser...</p>}
   {error&&<p role="alert" className="real-auth-error">{error}</p>}
@@ -192,8 +193,8 @@ export function RealTransferPanel({token,actorId,business,locations,assignedLoca
    <h3>There is a saved transfer attempt</h3>
    <p><strong>{pendingItem?.name??pending.body.catalog_item_id}</strong> · {formatMilli(pending.body.quantity_milli)} {pendingItem?.unit??'units according to catalogue'}</p>
    <p>{pendingSource?.name??pending.body.source_location_id} → {pendingDest?.name??pending.body.destination_location_id}</p>
-   <p>Motivo: {pending.body.reason}</p>
-   <p>Creado: {when(pending.createdAt)}. Misma clave y mismo cuerpo guardados para recuperar después de F5.</p>
+   <p>Reason: {pending.body.reason}</p>
+   <p>Created: {when(pending.createdAt)}. The same key and request are saved for recovery after a reload.</p>
    <p className="real-auth-note">First check the history and balances. If you can't find the transfer, you can repeat this intention exclusively. Repeating with a new key can double the operation.</p>
    <div className="real-transfer-actions">
     <button type="button" className="real-auth-secondary" disabled={busy} onClick={onReview}>Checking for balances and history</button>
@@ -214,7 +215,7 @@ export function RealTransferPanel({token,actorId,business,locations,assignedLoca
     <label>Active physical article
      <select value={article} disabled={busy||!active} onChange={e=>changeArticle(e.target.value)}>
       <option value="">Select article</option>
-      {eligibleItems.map(x=><option key={x.id} value={x.id}>{x.name} · {x.unit}</option>)}
+      {eligibleItems.map(x=><option key={x.id} value={x.id}>{x.name} · {englishLabel(x.unit)}</option>)}
      </select>
     </label>
     <label>Origin location
@@ -236,7 +237,7 @@ export function RealTransferPanel({token,actorId,business,locations,assignedLoca
    </div>
    <div className="real-transfer-balance">
     <div><strong>Balance consulted from origin</strong><p>It's a FastAPI reading, not a stock reservation.</p></div>
-    <div>{balanceLoading?'Consultando…':balance===null?'Select article and origin':<strong>{formatMilli(balance)} {selectedItem?.unit}</strong>}</div>
+    <div>{balanceLoading?'Loading...':balance===null?'Select article and origin':<strong>{formatMilli(balance)} {englishLabel(selectedItem?.unit)}</strong>}</div>
     <button type="button" className="real-auth-secondary" disabled={busy||!article||!source}
       onClick={refreshBalance}>Update balance</button>
    </div>

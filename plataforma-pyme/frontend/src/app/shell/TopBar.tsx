@@ -92,7 +92,7 @@ export function Topbar({
       </div>
       {showBack && <button type="button" className="back-button" aria-label="Back to previous section" title="Back" onClick={onBack}><Icon name="arrow-left" size={19}/><span>Back</span></button>}
       <div className="breadcrumbs">
-        <span>{business ? 'Mi negocio' : 'My space'}</span>
+        <span>{business ? business.name : 'My space'}</span>
         <Icon name="chevron" size={14} />
         <strong>{title}</strong>
       </div>

@@ -1,3 +1,4 @@
+import { englishLabel } from '../../app/labels.ts'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Icon } from '../../app/Icon'
 import { ApiHttpError } from '../../api/httpClient.ts'
@@ -121,7 +122,7 @@ export function RealWorkspaceShell({ token, userId, userName, path, businessId,
         </div>)}
         {businessId && state === 'error' && <p className="rw-nav-warning" role="alert">Could not verify your company. I opened "My companies" to update.</p>}
         {businessId && state === 'ready' && !active && <p className="rw-nav-warning" role="status">The company does not appear among your active memberships.</p>}
-        {!businessId && <p className="rw-nav-helper">I chose a company to access their operations.</p>}
+        {!businessId && <p className="rw-nav-helper">Choose a company to access their operations.</p>}
       </nav>
       <div className="rw-sidebar-footer">
         <span className="rw-mode">REAL · FastAPI / PostgreSQL</span>
@@ -149,7 +150,7 @@ export function RealWorkspaceShell({ token, userId, userName, path, businessId,
             {companies.map((company) => <option key={company.id} value={company.id}>{company.name}</option>)}
           </select>
         </label>
-        {active && <span className="rw-role-note" title={active.membership.role}>{active.membership.role.replaceAll('_', ' ')} · {active.status}</span>}
+        {active && <span className="rw-role-note" title={active.membership.role}>{englishLabel(active.membership.role)} · {englishLabel(active.status)}</span>}
         <button className="rw-profile-button" type="button" onClick={() => navigate('/real/perfil')}
           title={userName} aria-label="Open Profile"><Icon name="user" size={17}/></button>
         <button className="rw-signout" type="button" onClick={onLogout}>Salir</button>

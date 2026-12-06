@@ -173,7 +173,7 @@ export function CatalogPage({
     <div className="informational-note catalog-info-note"><Icon name="shield" size={19}/><span>
       The tokens are unique to this company. <strong>service has no physical stock</strong>.
       Registrar un producto o insumo tampoco crea stock: las existencias se actualizan desde Compras, Inventario y Ventas.
-      Los precios son de demostración y se expresan en pesos argentinos (ARS).
+      Demo prices are shown in Argentine pesos (ARS).
     </span></div>
 
     {error && <p className="form-message error catalog-feedback" role="alert">{error}</p>}
@@ -254,7 +254,7 @@ export function CatalogPage({
         </label>
         <label className="form-field"><span>Status</span>
           <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as typeof statusFilter)}>
-            <option value="ACTIVO">Activos</option><option value="INACTIVO">Inactivos</option><option value="TODOS">All</option>
+            <option value="ACTIVO">Active</option><option value="INACTIVO">Inactive</option><option value="TODOS">All</option>
           </select>
         </label>
       </div>
@@ -272,7 +272,7 @@ export function CatalogPage({
       <div className="catalog-grid">
         {filtered.map((item) => <article key={item.id} className={'catalog-card'+(item.status === 'INACTIVO' ? ' catalog-card-inactive' : '')}>
           <div className="catalog-card-head">
-            <DemoPhoto imageKey={demoImageKey('catalog', business.id, item.id)} alt={'Imagen de ' + item.name}
+            <DemoPhoto imageKey={demoImageKey('catalog', business.id, item.id)} alt={'Image of ' + item.name}
               fallback={<Icon name={kindIcon[item.kind]} size={23}/>} className="feature-icon blue demo-photo-list"/>
             <div className="catalog-card-title"><h3>{item.name}</h3><span>{catalogKindLabels[item.kind]}</span></div>
             <span className={'catalog-state '+(item.status === 'ACTIVO' ? 'is-active' : 'is-inactive')}>{item.status === 'ACTIVO' ? 'Active' : 'Inactive'}</span>
@@ -281,18 +281,18 @@ export function CatalogPage({
           <p className="catalog-description">{item.description || 'No commercial description.'}</p>
           <div className="catalog-value-row">
             <div><small>List price</small><strong>{item.sellable ? moneyDisplay(item.priceCents) : 'Not offered for sale'}</strong></div>
-            <div><small>Reference cost</small><strong>{item.referenceCostCents === null ? 'No informado' : moneyDisplay(item.referenceCostCents)}</strong></div>
+            <div><small>Reference cost</small><strong>{item.referenceCostCents === null ? 'Not provided' : moneyDisplay(item.referenceCostCents)}</strong></div>
           </div>
           <div className="catalog-card-note">{item.kind === 'SERVICIO'
             ? 'Service: no physical stock of its own'
             : 'Product or material: consults its inventory in Inventory'}</div>
           <div className="catalog-card-actions">
-            <button type="button" className="button button-secondary" onClick={() => { setDetailId(item.id); setConfirmationId(null) }}>Ver ficha</button>
+            <button type="button" className="button button-secondary" onClick={() => { setDetailId(item.id); setConfirmationId(null) }}>View details</button>
             <button type="button" className="button button-secondary" onClick={() => startEdit(item)} disabled={busy}>Edit</button>
-            <button type="button" className="button button-secondary" onClick={() => { setConfirmationId(confirmationId === item.id ? null : item.id); setDetailId(null) }} disabled={busy}>{item.status === 'ACTIVO' ? 'Desactivar' : 'Reactivar'}</button>
+            <button type="button" className="button button-secondary" onClick={() => { setConfirmationId(confirmationId === item.id ? null : item.id); setDetailId(null) }} disabled={busy}>{item.status === 'ACTIVO' ? 'Deactivate' : 'Reactivate'}</button>
           </div>
           {confirmationId === item.id && <section className="catalog-confirm">
-            <p>Do you want to {item.status === 'ACTIVO' ? 'desactivar' : 'reactivar'} Does not delete your registration or change stocks.</p>
+            <p>Do you want to {item.status === 'ACTIVO' ? 'deactivate' : 'reactivate'} Does not delete your registration or change stocks.</p>
             <div><button className="button button-secondary" type="button" onClick={() => setConfirmationId(null)} disabled={busy}>Cancel</button>
               <button className="button button-primary" type="button" onClick={() => toggleStatus(item)} disabled={busy}>{busy ? 'Procesando…' : 'Confirm'}</button></div>
           </section>}

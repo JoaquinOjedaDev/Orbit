@@ -1,3 +1,4 @@
+import { englishLabel } from '../../app/labels.ts'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ApiHttpError } from '../../api/httpClient.ts'
 import type { RealBusiness } from '../businesses/businessGateway.ts'
@@ -22,7 +23,7 @@ type Props = {
   onUnauthorized: () => void
 }
 
-const ars = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS' })
+const ars = new Intl.NumberFormat('en-AR', { style: 'currency', currency: 'ARS' })
 const money = (c: number) => ars.format(c / 100)
 
 /**
@@ -296,7 +297,7 @@ export function RealPosPage({ token, userId, businessId, onNavigate, onUnauthori
     try{
       if(checkoutLocked||!canWork)throw new RangeError('You can\'t make a sale right now.')
       if(!siteId&&(!manager||item.item_type==='BIEN'))
-        throw new RangeError('I chose an authorized location before adding this article.')
+        throw new RangeError('Choose an authorized location before adding this article.')
       if(siteId&&(!location||location.status!=='ACTIVA'||!location.can_sell||
           (item.item_type==='BIEN'&&!location.can_store)))
         throw new RangeError('The selected venue is not enabled to sell this item.')
@@ -363,7 +364,7 @@ export function RealPosPage({ token, userId, businessId, onNavigate, onUnauthori
           ?'Check the request and its status before starting another sale. No transaction will be sent automatically.'
           :'Set up the cart and declare the sales payments. FastAPI will revalidate permits, prices and stock when confirming.'}</p>
       </div>
-      {isDedicatedCheckout&&<span className="e3-sales-mode-indicator">{checkoutStage==='review'?'Step 2 · Review':checkoutStage==='confirmed'?'Confirmed':checkoutStage==='pending'?'Recuperación':'Verificando'}</span>}
+      {isDedicatedCheckout&&<span className="e3-sales-mode-indicator">{checkoutStage==='review'?'Step 2 · Review':checkoutStage==='confirmed'?'Confirmed':checkoutStage==='pending'?'Recovery':'Verificando'}</span>}
     </header>
     <p className="real-auth-note"><strong>Validation mode T10-D.</strong> You can prepare a cart, declare payments and review the sale. The final record remains disabled by default outside of isolated trials with PostgreSQL disposable. External money is never automatically credited.</p>
     {loadState === 'loading' && <p role="status">Loading company, headquarters and REAL catalog from FastAPI...</p>}
@@ -371,13 +372,13 @@ export function RealPosPage({ token, userId, businessId, onNavigate, onUnauthori
     {loadState === 'ready' && company && <>
       <div className="real-ops-toolbar e3-pos-tenant-strip">
         <strong>{company.name}</strong>
-        <span>{role.replaceAll('_', ' ')} · {company.status}</span>
+        <span>{role.replaceAll('_', ' ')} · {englishLabel(company.status)}</span>
       </div>
       {!canWork && <p role="alert" className="real-auth-message real-ops-warning">The company or your membership is not active. You can't prepare sales.</p>}
       <fieldset className={'real-pos-draft-fieldset e3-pos-draft-fieldset'+(isDedicatedCheckout?' e3-pos-draft-hidden':'')} disabled={checkoutLocked}>
       <section className="real-ops-subpanel" aria-label="Location for sale">
         <h2>1. Location of sale</h2>
-        <label>I chose the headquarters
+        <label>Choose the headquarters
           <select value={siteId} onChange={e => {
             setSiteId(e.target.value);setDraftError('')
             setStockRead(null);setStockError('')
@@ -417,19 +418,19 @@ export function RealPosPage({ token, userId, businessId, onNavigate, onUnauthori
               className={'real-pos-product e3-pos-product-card'+
                 (existing?' e3-pos-card-in-cart':'')} aria-label={'Item '+item.name}>
               <RealPhotoPreview token={token} owner={{kind:'CATALOG',businessId,resourceId:item.id}}
-                alt={"Foto de "+item.name} className="e3-pos-card-image" fallbackIcon={item.item_type==='SERVICIO'?'briefcase':'package'}/>
+                alt={"Photo of "+item.name} className="e3-pos-card-image" fallbackIcon={item.item_type==='SERVICIO'?'briefcase':'package'}/>
               <span className="e3-pos-card-category">{item.category||item.kind}</span>
               <strong>{item.name}</strong>
-              <small>SKU: {item.sku||'Sin SKU'} · {item.unit}</small>
+              <small>SKU: {item.sku||'No SKU'} · {englishLabel(item.unit)}</small>
               <span className="e3-pos-card-availability">
                 {item.item_type==='SERVICIO'?'Service · does not consume inventory'
                 :!location?.can_store?'Select a depository seat'
-                :siteStockPending?'Consultando disponibilidad…'
+                :siteStockPending?'Checking availability...'
                 :scopedSiteStock?.error?'Cannot consult stock'
-                :available===null?'Stock sin verificar'
+                :available===null?'Stock not checked'
                 :'Available in '+location.name+': '+formatMilli(available)+' '+item.unit}
               </span>
-              {existing&&<small className="real-pos-in-cart">En detalle: {posQuantityText(existing.quantity_milli)} {item.unit}</small>}
+              {existing&&<small className="real-pos-in-cart">En detalle: {posQuantityText(existing.quantity_milli)} {englishLabel(item.unit)}</small>}
               <div className="e3-pos-card-footer">
                 <b>{item.price_cents===null?'Price to be defined':money(item.price_cents)}</b>
                 <button type="button" className="e3-pos-card-add"
@@ -437,7 +438,7 @@ export function RealPosPage({ token, userId, businessId, onNavigate, onUnauthori
                   aria-label={missingPrice?'Define price of '+item.name:'Add Unit of '+item.name+' to the retail details'}
                   onClick={()=>addProductFromCatalog(item)}>
                   <Icon name="plus" size={15}/>
-                  {missingPrice?'Definir precio':'Agregar unidades'}
+                  {missingPrice?'Definir precio':'Add units'}
                 </button>
               </div>
               {requiresStock&&siteReady&&available===null&&<button
@@ -448,7 +449,7 @@ export function RealPosPage({ token, userId, businessId, onNavigate, onUnauthori
         </div>
         {displayed.length === 0 && <p className="real-business-empty">There are no items sold between the loaded tiles that match this filter.</p>}
         {hasMore && <button className="real-auth-secondary" type="button" disabled={moreLoading}
-          onClick={() => void loadMore()}>{moreLoading ? 'Consultando…' : 'Load more catalog tiles'}</button>}
+          onClick={() => void loadMore()}>{moreLoading ? 'Loading...' : 'Load more catalog tiles'}</button>}
         {moreError && <p role="alert" className="real-auth-message real-ops-warning">{moreError}</p>}
       </section>
       <section className="real-ops-subpanel e3-pos-cart-section" aria-label="Sale Cart">
@@ -468,7 +469,7 @@ export function RealPosPage({ token, userId, businessId, onNavigate, onUnauthori
               <strong className="real-pos-line-total">Subtotal output: {money(posLineTotalCents(row.quantity_milli, row.unit_price_cents))}</strong>
             </div>
             <div className="real-pos-cart-actions e3-pos-cart-actions">
-              {item&&<div className="e3-pos-cart-quantity" role="group" aria-label={'Unidades de '+item.name}>
+              {item&&<div className="e3-pos-cart-quantity" role="group" aria-label={'Units of '+item.name}>
                 <button type="button" aria-label={'Remove a unit of '+item.name}
                   disabled={row.quantity_milli<=1000}
                   onClick={()=>changeCartByUnit(row,-1)}>−</button>
@@ -493,7 +494,7 @@ export function RealPosPage({ token, userId, businessId, onNavigate, onUnauthori
                 onClick={()=>setSelectedId('')}>Close Edit</button>
             </div>
           <div className="real-pos-fields">
-            <label>Cantidad ({selected.unit})
+            <label>Cantidad ({englishLabel(selected.unit)})
               <input inputMode="decimal" aria-label="Quantity of the item" value={quantityText}
                 onChange={e => setQuantityText(e.target.value)}/>
             </label>
@@ -515,12 +516,12 @@ export function RealPosPage({ token, userId, businessId, onNavigate, onUnauthori
             </button>
             : <p className="real-auth-note">Your role must respect the price of the catalogue and cannot apply discounts.</p>}
           {selected.item_type==='BIEN'&&<div className="e3-pos-stock-hint" aria-label="Availability of REAL stock">
-            {!location?.can_store?<p>I chose a venue that was enabled to store and sell this product.</p>
+            {!location?.can_store?<p>Choose a venue that was enabled to store and sell this product.</p>
               :stockLoading?<p role="status">Checking actual balance in {location.name}…</p>
               :stockError?<p role="alert">{stockError}</p>
               :stockForSelected?<p><strong>Available in {location.name}:
-                {' '}{formatMilli(stockForSelected.quantityMilli)} {selected.unit}</strong>
-                {stockForSelected.updatedAt&&<small>Registered balance: {new Date(stockForSelected.updatedAt).toLocaleString('es-AR')}</small>}
+                {' '}{formatMilli(stockForSelected.quantityMilli)} {englishLabel(selected.unit)}</strong>
+                {stockForSelected.updatedAt&&<small>Registered balance: {new Date(stockForSelected.updatedAt).toLocaleString('en-GB')}</small>}
               </p>:<p>Select a location to check the actual balance.</p>}
             {overAvailable&&<p role="alert" className="e3-pos-stock-warning">
               The amount exceeds the stock available from this headquarters. Enter an equal or lesser amount.</p>}

@@ -11,9 +11,9 @@ export const financialKindLabels: Record<FinancialAccountKind, string> = {
   BILLETERA: 'Virtual wallet',
 }
 export const financialChannelLabels: Record<FinancialAccountChannel, string> = {
-  TRANSFERENCIA: 'Transferencia (declarada)',
+  TRANSFERENCIA: 'Bank transfer (declared)',
   MERCADO_PAGO_DECLARADO: 'Mercado Pago (not connected)',
-  CUENTA_DNI: 'DNI account (declared)',
+  CUENTA_DNI: 'Cuenta DNI (declared)',
   OTRO_DECLARADO: 'Another wallet (declared)',
 }
 
@@ -46,7 +46,7 @@ function safeText(value: unknown, label: string, max: number, min = 0): string {
   if (text.length < min || text.length > max || [...text].some((char) => {
     const cp = char.charCodeAt(0)
     return cp < 32 || cp === 127
-  })) throw new Error(label + ': must have between ' + min + ' y ' + max + ' characters without control characters.')
+  })) throw new Error(label + ': must have between ' + min + ' and ' + max + ' characters without control characters.')
   return text
 }
 
@@ -62,14 +62,14 @@ export function normalizeFinancialAccountInput(input: FinancialAccountInput): Fi
     throw new Error('Select the declared means of collection.')
   }
   if (input.kind === 'BANCARIA' && input.channel !== 'TRANSFERENCIA') {
-    throw new Error('A DEMO bank account uses Transfer as a channel. For wallets, I chose Digital wallet.')
+    throw new Error('A DEMO bank account uses Transfer as a channel. For wallets, Choose Digital wallet.')
   }
   const label = safeText(input.label, 'Account identifier name', 80, 2)
   const institution = safeText(input.institution, 'Bank or wallet', 80, 2)
   const holder = safeText(input.holder, 'Reference holder', 90)
-  const notes = safeText(input.notes, 'Observaciones', 350)
+  const notes = safeText(input.notes, 'Notes', 350)
   const alias = safeText(input.alias, 'Alias', 20).toLowerCase()
-  const identifier = safeText(input.identifier, 'CBU/CVU de prueba', 22).replace(/\s/g, '')
+  const identifier = safeText(input.identifier, 'Sample bank or wallet identifier', 22).replace(/\s/g, '')
   if (alias && !/^[a-z0-9][a-z0-9.-]{4,18}[a-z0-9]$/.test(alias)) {
     throw new Error('The example alias must have 6 to 20 characters: letters, numbers, points or dashes.')
   }
@@ -87,7 +87,7 @@ export function financialAccountKey(value: string): string {
 }
 
 export function maskedAccountIdentifier(identifier: string): string {
-  return identifier ? '•••• •••• •••• •••• ••' + identifier.slice(-4) : 'No informado'
+  return identifier ? '•••• •••• •••• •••• ••' + identifier.slice(-4) : 'Not provided'
 }
 
 /** Copia explícita: el destinatario puede ver los datos DEMO; el usuario decide si compartir. */
@@ -96,7 +96,7 @@ export function financialAccountShareText(account: Pick<DemoFinancialAccount,
   const lines = [
     account.label,
     financialKindLabels[account.kind] + ' · ' + account.institution,
-    account.holder ? 'Titular: ' + account.holder : '',
+    account.holder ? 'Account holder: ' + account.holder : '',
     account.alias ? 'Alias: ' + account.alias : '',
     account.identifier ? (account.kind === 'BANCARIA' ? 'CBU: ' : 'CVU: ') + account.identifier : '',
     'DEMO account data: Check the data before sharing.',

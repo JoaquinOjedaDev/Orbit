@@ -50,7 +50,7 @@ export function isDiscreteUnit(unit: PurchaseUnit): boolean {
 
 export function parseQuantityMilli(input: string, unit: PurchaseUnit): number {
   if (typeof input !== 'string' || !/^(?:0|[1-9]\d{0,5})(?:[.,]\d{1,3})?$/.test(input.trim())) {
-    throw new Error('Invalid quantity: I wrote a positive number without separators of thousands and with up to three decimals.')
+    throw new Error('Invalid quantity: Enter a positive number without separators of thousands and with up to three decimals.')
   }
   const [whole, fractional = ''] = input.trim().replace(',', '.').split('.')
   const value = Number(whole) * 1000 + Number(fractional.padEnd(3, '0'))
@@ -60,8 +60,8 @@ export function parseQuantityMilli(input: string, unit: PurchaseUnit): number {
 }
 
 export function quantityText(quantityMilli: number, unit: PurchaseUnit): string {
-  const quantity = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 3 }).format(quantityMilli / 1000)
-  return quantity + ' ' + (unit === 'CONCEPTO' ? 'concepto(s)' : catalogUnitLabels[unit].toLowerCase())
+  const quantity = new Intl.NumberFormat('en-AR', { maximumFractionDigits: 3 }).format(quantityMilli / 1000)
+  return quantity + ' ' + (unit === 'CONCEPTO' ? 'custom item(s)' : catalogUnitLabels[unit].toLowerCase())
 }
 
 /** Enteros mediante BigInt: redondeo HALF_UP al centavo de cada renglón. */
@@ -104,13 +104,13 @@ export function normalizePurchaseInput(input: PurchaseInput): PurchaseInput {
     throw new Error('The selected provider is invalid.')
   }
   const reference = cleanText(input.reference, 'Check/reference', 70)
-  const notes = cleanText(input.notes, 'Observaciones', 500)
+  const notes = cleanText(input.notes, 'Notes', 500)
   if (!Array.isArray(input.lines) || input.lines.length < 1 || input.lines.length > 30) {
     throw new Error('A purchase must have between 1 and 30 lines.')
   }
   const lines = input.lines.map((raw, i) => {
-    if (!raw || typeof raw !== 'object') throw new Error('Line ' + (i + 1) + ' inválido.')
-    const description = cleanText(raw.description, 'Concepto ' + (i + 1), 140, 2)
+    if (!raw || typeof raw !== 'object') throw new Error('Line ' + (i + 1) + ' is invalid.')
+    const description = cleanText(raw.description, 'Custom item ' + (i + 1), 140, 2)
     const unit: PurchaseUnit = raw.unit
     if (unit !== 'CONCEPTO' && !Object.hasOwn(catalogUnitLabels, unit)) {
       throw new Error('Invalid unit in line ' + (i + 1) + '.')

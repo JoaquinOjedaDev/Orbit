@@ -1,3 +1,4 @@
+import { englishLabel } from '../../app/labels.ts'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Icon } from '../../app/Icon.tsx'
@@ -124,7 +125,7 @@ export function RealSuppliersPage({token,userId,businessId,onNavigate,onUnauthor
  async function status(s:Supplier){
    if(!canWrite||busy||unknown)return
    const next=s.status==='ACTIVO'?'INACTIVO':'ACTIVO'
-   if(!window.confirm((next==='ACTIVO'?'Reactivar':'Desactivar')+' supplier \''+s.name+'»?'))return
+   if(!window.confirm((next==='ACTIVO'?'Reactivate':'Deactivate')+' supplier \''+s.name+'»?'))return
    setBusy(true);setError('');setNotice('')
    try{
      const result=await gateway.changeSupplier(s.id,next)
@@ -231,8 +232,8 @@ export function RealSuppliersPage({token,userId,businessId,onNavigate,onUnauthor
    {error&&<p className="real-auth-message real-auth-error" role="alert">{error}</p>}
    {loading&&<p role="status">Checking suppliers...</p>}
    {view==='list'&&<>
-     <div className="e3-commerce-toolbar"><span>Empresa: <strong>{business?.name??'Unverified'}</strong></span>
-       <button type="button" className="real-auth-secondary" disabled={loading||busy} onClick={()=>void reload()}>Actualizar</button>
+     <div className="e3-commerce-toolbar"><span>Company: <strong>{business?.name??'Unverified'}</strong></span>
+       <button type="button" className="real-auth-secondary" disabled={loading||busy} onClick={()=>void reload()}>Refresh</button>
      </div>
      {!loading&&<>
        <div className="e3-commerce-stats" aria-label="Summary of loaded suppliers">
@@ -247,7 +248,7 @@ export function RealSuppliersPage({token,userId,businessId,onNavigate,onUnauthor
          <label className="e3-commerce-search"><Icon name="search" size={18}/><span className="e3-sr-only">Search between loaded suppliers</span>
            <input type="search" aria-label="Search between loaded suppliers" placeholder="Search by name, contact or heading" value={filter} onChange={e=>setFilter(e.target.value)}/></label>
          <label>Status<select aria-label="Filtering suppliers by status" value={statusFilter} onChange={e=>setStatusFilter(e.target.value as typeof statusFilter)}>
-           <option value="TODOS">All</option><option value="ACTIVO">Activos</option><option value="INACTIVO">Inactivos</option>
+           <option value="TODOS">All</option><option value="ACTIVO">Active</option><option value="INACTIVO">Inactive</option>
          </select></label>
        </div>
        {items.length===0&&<div className="real-business-empty e3-commerce-empty"><strong>No suppliers yet</strong><p>Add your first provider to select it when registering a purchase.</p></div>}
@@ -255,9 +256,9 @@ export function RealSuppliersPage({token,userId,businessId,onNavigate,onUnauthor
        <div className="real-business-grid e3-commerce-grid">
          {visible.map(supplier=><article key={supplier.id} className="real-business-tile real-ops-tile e3-supplier-tile">
            <div className="e3-commerce-card-top"><span className="e3-commerce-card-icon"><Icon name="briefcase" size={22}/></span>
-             <span className={'real-catalog-status '+(supplier.status==='ACTIVO'?'real-catalog-active':'')}>{supplier.status}</span>
+             <span className={'real-catalog-status '+(supplier.status==='ACTIVO'?'real-catalog-active':'')}>{englishLabel(supplier.status)}</span>
            </div>
-           <RealPhotoPreview token={token} owner={{kind:'SUPPLIER',businessId,resourceId:supplier.id}} alt={"Foto de "+supplier.name} className="e3-supplier-photo"/>
+           <RealPhotoPreview token={token} owner={{kind:'SUPPLIER',businessId,resourceId:supplier.id}} alt={"Photo of "+supplier.name} className="e3-supplier-photo"/>
            <strong>{supplier.name}</strong>
            <p className="e3-supplier-offerings">{supplier.offerings||'No products or services informed'}</p>
            <div className="e3-supplier-compact-fields">
@@ -266,11 +267,11 @@ export function RealSuppliersPage({token,userId,businessId,onNavigate,onUnauthor
              {supplier.phone&&<span><Icon name="credit" size={15}/>{supplier.phone}</span>}
            </div>
            <div className="real-auth-actions e3-commerce-card-actions">
-             <button type="button" className="real-auth-secondary" onClick={()=>openDetail(supplier)}>Ver ficha</button>
+             <button type="button" className="real-auth-secondary" onClick={()=>openDetail(supplier)}>View details</button>
              {canWrite&&<button type="button" className="real-auth-secondary" disabled={busy||unknown}
                onClick={()=>startEdit(supplier)}>Edit</button>}
              {canWrite&&<button type="button" className="real-auth-secondary" disabled={busy||unknown}
-               onClick={()=>void status(supplier)}>{supplier.status==='ACTIVO'?'Desactivar':'Reactivar'}</button>}
+               onClick={()=>void status(supplier)}>{supplier.status==='ACTIVO'?'Deactivate':'Reactivate'}</button>}
            </div>
          </article>)}
        </div>
@@ -281,23 +282,23 @@ export function RealSuppliersPage({token,userId,businessId,onNavigate,onUnauthor
    {view==='detail'&&detail&&<section className="e3-commerce-subsurface" aria-label="Supplier details">
      <div className="e3-commerce-detail-heading"><span className="e3-commerce-card-icon"><Icon name="briefcase" size={24}/></span>
        <div><h2>{detail.name}</h2><p>Supplier registered with this company</p></div>
-       <span className={'real-catalog-status '+(detail.status==='ACTIVO'?'real-catalog-active':'')}>{detail.status}</span>
+       <span className={'real-catalog-status '+(detail.status==='ACTIVO'?'real-catalog-active':'')}>{englishLabel(detail.status)}</span>
      </div>
      <dl className="e3-commerce-fact-grid">
-       <div><dt>Contacto</dt><dd>{detail.contact_person||'No informado'}</dd></div>
-       <div><dt>Phone</dt><dd>{detail.phone||'No informado'}</dd></div>
-       <div><dt>WhatsApp</dt><dd>{detail.whatsapp||'No informado'}</dd></div>
-       <div><dt>Correo</dt><dd>{detail.email||'No informado'}</dd></div>
+       <div><dt>Contacto</dt><dd>{detail.contact_person||'Not provided'}</dd></div>
+       <div><dt>Phone</dt><dd>{detail.phone||'Not provided'}</dd></div>
+       <div><dt>WhatsApp</dt><dd>{detail.whatsapp||'Not provided'}</dd></div>
+       <div><dt>Correo</dt><dd>{detail.email||'Not provided'}</dd></div>
        <div><dt>Address</dt><dd>{detail.address||'No informada'}</dd></div>
        <div><dt>Website</dt><dd>{detail.website||'No informada'}</dd></div>
-       <div><dt>Instagram</dt><dd>{detail.instagram||'No informado'}</dd></div>
-       <div><dt>Google Maps</dt><dd>{detail.maps_url||'No informado'}</dd></div>
+       <div><dt>Instagram</dt><dd>{detail.instagram||'Not provided'}</dd></div>
+       <div><dt>Google Maps</dt><dd>{detail.maps_url||'Not provided'}</dd></div>
      </dl>
      <div className="e3-commerce-note-grid">
        <div><h3>What it offers</h3><p>{detail.offerings||'No recorded information.'}</p></div>
        <div><h3>Notes</h3><p>{detail.notes||'No observations recorded.'}</p></div>
      </div>
-     <RealPhotoManager token={token} owner={{kind:'SUPPLIER',businessId,resourceId:detail.id}} title={"Foto de "+detail.name} canManage={canWrite} onUnauthorized={onUnauthorized}/>
+     <RealPhotoManager token={token} owner={{kind:'SUPPLIER',businessId,resourceId:detail.id}} title={"Photo of "+detail.name} canManage={canWrite} onUnauthorized={onUnauthorized}/>
      <section className="e3-supplier-payments" aria-label="Supplier's commercial conditions">
        <h3>Accepted means of payment (information)</h3>
        {detail.payment_methods.length>0
@@ -353,7 +354,7 @@ export function RealSuppliersPage({token,userId,businessId,onNavigate,onUnauthor
              </label>
            </div>
            <label>E-mail (optional)<input type="email" maxLength={120} autoComplete="off"
-             value={draft.email} onChange={e=>setField('email',e.target.value)} placeholder="ventas@proveedor.com"/></label>
+             value={draft.email} onChange={e=>setField('email',e.target.value)} placeholder="sales@supplier.example.invalid"/></label>
            <label>Address or reference (optional)<input maxLength={160} autoComplete="street-address"
              value={draft.address} onChange={e=>setField('address',e.target.value)} placeholder="E.g.: Av. Principal 123"/></label>
            <div className="e3-supplier-link-field">
@@ -367,7 +368,7 @@ export function RealSuppliersPage({token,userId,businessId,onNavigate,onUnauthor
            <label>Website / digital catalog (HTTPS, optional)<input type="url" maxLength={2048}
              value={draft.website} onChange={e=>setField('website',e.target.value)} placeholder="https://ejemplo.com"/></label>
            <label>Instagram (user, optional)<input maxLength={31}
-             value={draft.instagram} onChange={e=>setField('instagram',e.target.value)} placeholder="@empresa"/></label>
+             value={draft.instagram} onChange={e=>setField('instagram',e.target.value)} placeholder="@samplebusiness"/></label>
          </div>
        </fieldset>
        <fieldset className="e3-supplier-form-section e3-supplier-payment-section">
@@ -409,7 +410,7 @@ export function RealSuppliersPage({token,userId,businessId,onNavigate,onUnauthor
                :'No specific days: the benefit is reported without limiting it to days.'}</p>
            </fieldset>
            <div className="e3-commerce-form-grid">
-             <label>Means of promotion required {i+1} (opcional)
+             <label>Means of promotion required {i+1} (optional)
                <select value={rule.payment_method??''}
                  onChange={e=>updatePromotion(rule.id,{payment_method:e.target.value?e.target.value as SupplierPaymentMethod:null})}>
                  <option value="">No specific medium</option>
@@ -418,7 +419,7 @@ export function RealSuppliersPage({token,userId,businessId,onNavigate,onUnauthor
              </label>
              <label>Promotional benefits {i+1} *
                <input required minLength={3} maxLength={160} value={rule.benefit}
-                 placeholder="Ej.: 10% de reintegro, tope $25.000"
+                 placeholder="Example: 10% cashback, up to ARS 25,000"
                  onChange={e=>updatePromotion(rule.id,{benefit:e.target.value})}/>
              </label>
            </div>
@@ -432,7 +433,7 @@ export function RealSuppliersPage({token,userId,businessId,onNavigate,onUnauthor
        {!editingId&&<RealPhotoDraftPicker title="Photo of the new supplier" files={createPhoto}
          onChange={setCreatePhoto} maximum={1} disabled={busy}/>}
        <div className="real-auth-actions e3-commerce-form-actions">
-         <button className="real-auth-primary" type="submit" disabled={busy||unknown}>{busy?'Guardando…':editingId?'Guardar cambios':'Create Provider'}</button>
+         <button className="real-auth-primary" type="submit" disabled={busy||unknown}>{busy?'Guardando…':editingId?'Save changes':'Create Provider'}</button>
          <button className="real-auth-secondary" type="button" disabled={busy} onClick={closeSubview}>Cancel</button>
        </div>
      </form>

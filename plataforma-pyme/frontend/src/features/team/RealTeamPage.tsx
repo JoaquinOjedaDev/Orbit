@@ -1,3 +1,4 @@
+import { englishLabel } from '../../app/labels.ts'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Icon } from '../../app/Icon.tsx'
@@ -142,7 +143,7 @@ export function RealTeamPage({ token, userId, businessId, onNavigate, onUnauthor
     </header>
     {loading && <p role="status">Checking equipment permits...</p>}
     {!loading && company && <>
-      <div className="e3-ops-context"><span>Empresa: <strong>{company.name}</strong></span>
+      <div className="e3-ops-context"><span>Company: <strong>{company.name}</strong></span>
         <span className="e3-ops-context-note">Permissions are verified in FastAPI</span>
       </div>
       {!canReadTeam(company) ? <div className="e3-ops-restricted" role="status">
@@ -150,17 +151,17 @@ export function RealTeamPage({ token, userId, businessId, onNavigate, onUnauthor
         <p>Your role allows you to consult the company, but not access the list of members. You will request access to an administrator.</p></div>
       </div> : <>
         <RealSetupGuide suggestion={setupSuggestion} businessId={businessId} onNavigate={onNavigate}/>
-        <div className="e3-ops-summary" aria-label="Summary of equipment">
-          <div className="e3-ops-stat"><span>Integrantes</span><strong>{members.length}</strong></div>
-          <div className="e3-ops-stat"><span>Activos</span><strong>{activeMembers}</strong></div>
-          <div className="e3-ops-stat"><span>Inactivos</span><strong>{members.length - activeMembers}</strong></div>
+        <div className="e3-ops-summary" aria-label="Team summary">
+          <div className="e3-ops-stat"><span>Team members</span><strong>{members.length}</strong></div>
+          <div className="e3-ops-stat"><span>Active</span><strong>{activeMembers}</strong></div>
+          <div className="e3-ops-stat"><span>Inactive</span><strong>{members.length - activeMembers}</strong></div>
         </div>
         {members.length > 0 && <div className="e3-ops-filterbar">
           <label className="e3-ops-search"><Icon name="search" size={18}/><span className="e3-ops-visually-hidden">Find Members</span>
             <input type="search" aria-label="Find Members" placeholder="Search by name, mail or role" value={search} onChange={(e) => setSearch(e.target.value)}/></label>
           <label className="e3-ops-filter-label">Status
             <select aria-label="Filter members by state" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as typeof statusFilter)}>
-              <option value="TODOS">All</option><option value="ACTIVA">Activos</option><option value="INACTIVA">Inactivos</option>
+              <option value="TODOS">All</option><option value="ACTIVA">Active</option><option value="INACTIVA">Inactive</option>
             </select>
           </label>
         </div>}
@@ -179,8 +180,8 @@ export function RealTeamPage({ token, userId, businessId, onNavigate, onUnauthor
                 <span>{member.email}</span>
                 {member.job_title && <small>Function: {member.job_title}</small>}
                 <div className="e3-ops-person-flags">
-                  <span className="e3-ops-pill e3-ops-pill-role">{member.role.replaceAll('_', ' ')}</span>
-                  <span className={'e3-ops-pill ' + (member.status === 'ACTIVA' ? 'e3-ops-pill-active' : 'e3-ops-pill-paused')}>{member.status}</span>
+                  <span className="e3-ops-pill e3-ops-pill-role">{englishLabel(member.role)}</span>
+                  <span className={'e3-ops-pill ' + (member.status === 'ACTIVA' ? 'e3-ops-pill-active' : 'e3-ops-pill-paused')}>{englishLabel(member.status)}</span>
                 </div>
               </div>
             </div>
@@ -190,7 +191,7 @@ export function RealTeamPage({ token, userId, businessId, onNavigate, onUnauthor
                   {roles.map((role) => <option key={role} value={role}>{roleLabels[role]}</option>)}
                 </select>
               </label>
-              <button className="real-auth-secondary" type="button" disabled={busy || uncertain} onClick={() => void changeMember(member, { status: member.status === 'ACTIVA' ? 'INACTIVA' : 'ACTIVA' })}>{member.status === 'ACTIVA' ? 'Desactivar' : 'Reactivar'}</button>
+              <button className="real-auth-secondary" type="button" disabled={busy || uncertain} onClick={() => void changeMember(member, { status: member.status === 'ACTIVA' ? 'INACTIVA' : 'ACTIVA' })}>{member.status === 'ACTIVA' ? 'Deactivate' : 'Reactivate'}</button>
             </div>}
           </article>)}
         </div>
@@ -219,7 +220,7 @@ export function RealTeamPage({ token, userId, businessId, onNavigate, onUnauthor
         </form>
         {issued && <div className="real-ops-secret" role="status">
           <strong>Invitation issued for {issued.email}</strong>
-          <p>Expira: {new Date(issued.expires_at).toLocaleString('es-AR')}.</p>
+          <p>Expira: {new Date(issued.expires_at).toLocaleString('en-GB')}.</p>
           <label>Invitation code — visible only now<input aria-label="Invitation code issued" type="text" readOnly value={issued.invitation_token}/></label>
           <div className="real-auth-actions">
             <button className="real-auth-secondary" type="button" onClick={() => {

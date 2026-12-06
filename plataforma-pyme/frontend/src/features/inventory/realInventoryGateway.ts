@@ -20,8 +20,8 @@ export type InventoryQuery = { locationId?: string; catalogItemId?: string }
 export const INVENTORY_PAGE_SIZE = 100
 export const INVENTORY_EVENTS: Record<InventoryEvent,string> = {
   COMPRA_RECEPCION: 'Purchase receipt',
-  TRASLADO_ENTRADA: 'Traslado recibido',
-  TRASLADO_SALIDA: 'Traslado enviado',
+  TRASLADO_ENTRADA: 'Transfer received',
+  TRASLADO_SALIDA: 'Transfer sent',
   AJUSTE_ENTRADA: 'Input adjustment',
   AJUSTE_SALIDA: 'Output setting',
   STOCK_INICIAL: 'Stock inicial',
@@ -63,7 +63,7 @@ export function formatMilli(value:number):string {
   if(!safeInt(value))throw new RangeError('Safe out-of-precision quantity')
   const sign=value<0?'-':''
   const abs=Math.abs(value)
-  return sign+Math.floor(abs/1000).toLocaleString('es-AR')
+  return sign+Math.floor(abs/1000).toLocaleString('en-GB')
     +(abs%1000===0?'':','+String(abs%1000).padStart(3,'0').replace(/0+$/,''))
 }
 export function formatDelta(value:number):string {

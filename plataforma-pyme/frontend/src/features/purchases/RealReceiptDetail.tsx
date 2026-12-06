@@ -1,3 +1,4 @@
+import { englishLabel } from '../../app/labels.ts'
 import { receiptDisplay } from './receiptViewModel.ts'
 import type { ReceiptViewer, ReceiptActor } from './receiptViewModel.ts'
 import type { Purchase, PurchaseReceipt } from './realSupplyGateway.ts'
@@ -33,9 +34,9 @@ export function RealReceiptDetail({receipt,purchase,locations,viewer,actors=[],o
         ?<p>No physical movements were reported for this voucher.</p>
         :<ul>{info.movementLines.map(m=><li key={m.id}>
           <div><strong>{m.description}</strong>
-            <small>{m.balanceAfter===null?'Uninformed posterior balance':`Saldo posterior: ${m.balanceAfter} ${m.unit}`}</small>
+            <small>{m.balanceAfter===null?'Uninformed posterior balance':`Saldo posterior: ${m.balanceAfter} ${englishLabel(m.unit)}`}</small>
           </div>
-          <strong className="real-supply-receipt-delta">+{m.entered} {m.unit}</strong>
+          <strong className="real-supply-receipt-delta">+{m.entered} {englishLabel(m.unit)}</strong>
         </li>)}</ul>}
     </div>
     <div className="real-supply-receipt-footer">

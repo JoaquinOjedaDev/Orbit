@@ -11,7 +11,7 @@ const statusLabels: Record<InvitationDisplayStatus, string> = {
   ACEPTADA: 'Accepted in DEMO',
   RECHAZADA: 'Rejected in DEMO',
   CANCELADA: 'Canceled',
-  EXPIRADA: 'Vencida',
+  EXPIRADA: 'Expired',
 }
 
 export function TeamPage({
@@ -84,30 +84,30 @@ export function TeamPage({
     <div className="page-heading">
       <div><p className="eyebrow">ADMINISTRATION · DEMO COMPANY</p><h1>Team</h1><p>Members, functions and invitations to "{business.name}».</p></div>
       <button type="button" className="button button-primary" onClick={() => { setShowForm((old) => !old); setResponseId(null); setError(''); setNotice('') }} disabled={busy}>
-        <Icon name={showForm ? 'close' : 'plus'} size={18}/>{showForm ? 'Cerrar formulario' : 'New DEMO invitation'}
+        <Icon name={showForm ? 'close' : 'plus'} size={18}/>{showForm ? 'Close form' : 'New DEMO invitation'}
       </button>
     </div>
 
-    <section className="team-summary" aria-label="Summary of equipment">
+    <section className="team-summary" aria-label="Team summary">
       <div><span className="feature-icon blue"><Icon name="users" size={21}/></span><span><small>Active members DEMO</small><strong>{activeMembers}</strong></span></div>
       <div><span className="feature-icon orange"><Icon name="clock" size={21}/></span><span><small>Outstanding invitations</small><strong>{pending.length}</strong></span></div>
-      <div><span className="feature-icon mint"><Icon name="shield" size={21}/></span><span><small>Initial administrative holder</small><strong>1</strong></span></div>
+      <div><span className="feature-icon mint"><Icon name="shield" size={21}/></span><span><small>Company owner</small><strong>1</strong></span></div>
     </section>
 
     <div className="informational-note team-info-note">
       <Icon name="shield" size={19}/>
-      <span>This whole module is a local simulation. It does not send emails, it does not authenticate contributors and it does not create real permissions. <strong>no</strong> is an active membership. To test an acceptance, only use fictitious emails as <code>colaborador@ejemplo.invalid</code>.</span>
+      <span>Team activity is simulated in this browser. Invitations do not send email or grant real access. Use fictional addresses such as <code>staff@example.invalid</code> to try the invitation flow.</span>
     </div>
 
     {error && <p className="form-message error team-feedback" role="alert">{error}</p>}
     {notice && <p className="form-message success team-feedback" role="status">{notice}</p>}
 
     {showForm && <section className="form-panel team-invite-form">
-      <div className="form-panel-header"><span className="feature-icon violet"><Icon name="plus"/></span><div><h2>Prepare nominative invitation</h2><p>It is registered in this DEMO, but it is not sent to a real mail.</p></div></div>
+      <div className="form-panel-header"><span className="feature-icon violet"><Icon name="plus"/></span><div><h2>Prepare an invitation</h2><p>It is registered in this DEMO, but it is not sent to a real mail.</p></div></div>
       <form className="demo-form" onSubmit={createInvitation}>
         <div className="team-form-grid">
-          <label className="form-field"><span>Fictional mail of addressee *</span>
-            <input type="email" maxLength={120} required value={email} autoComplete="off" onChange={(event) => setEmail(event.target.value)} placeholder="colaborador@ejemplo.invalid"/>
+          <label className="form-field"><span>Sample recipient email *</span>
+            <input type="email" maxLength={120} required value={email} autoComplete="off" onChange={(event) => setEmail(event.target.value)} placeholder="staff@example.invalid"/>
           </label>
           <label className="form-field"><span>Proposed role *</span>
             <select value={role} onChange={(event) => setRole(event.target.value as InviteRole)}>
@@ -119,7 +119,7 @@ export function TeamPage({
         <p className="form-hint">You cannot invite a "owner" or transfer ownership from this form. The invitation expires at 7 days (date of demonstration); the answer will also be simulated.</p>
         <div className="form-actions">
           <button type="button" className="button button-secondary" onClick={() => setShowForm(false)} disabled={busy}>Cancel</button>
-          <button type="submit" className="button button-primary" disabled={busy}>{busy ? 'Registrando…' : 'Register DEMO invitation'}</button>
+          <button type="submit" className="button button-primary" disabled={busy}>{busy ? 'Saving...' : 'Register DEMO invitation'}</button>
         </div>
       </form>
     </section>}
@@ -127,15 +127,15 @@ export function TeamPage({
     <div className="team-content-layout">
       <div className="team-main">
         <section className="form-panel">
-          <div className="business-section-heading"><div><Icon name="users" size={22}/><h2>Integrantes</h2></div><span>{activeMembers} assets in DEMO</span></div>
+          <div className="business-section-heading"><div><Icon name="users" size={22}/><h2>Team members</h2></div><span>{activeMembers} active in this demo</span></div>
 
           <article className="team-person team-owner">
             <span className="team-avatar">{profileInitials(profile)}</span>
             <div className="team-person-details">
-              <h3>{profile.displayName}</h3><p>Personal profile DEMO · {profile.email || 'No DEMO mail'}</p>
-              <span>Work: {owner.jobTitle || 'No indicada'}</span>
+              <h3>{profile.displayName}</h3><p>Personal profile DEMO · {profile.email || 'No email provided'}</p>
+              <span>Work: {owner.jobTitle || 'Not provided'}</span>
             </div>
-            <div className="team-person-status"><span className="small-pill">Administrative holder</span><small>Initial responsible</small></div>
+            <div className="team-person-status"><span className="small-pill">Owner</span><small>Company owner</small></div>
           </article>
 
           {members.length === 0 && <div className="team-empty"><Icon name="users" size={23}/><span>There are no DEMO collaborators active yet. You can register an invitation and simulate a response to test this route.</span></div>}
@@ -143,12 +143,12 @@ export function TeamPage({
           {members.map((member) => <article className="team-person" key={member.id}>
             <span className="team-avatar team-avatar-guest"><Icon name="user" size={21}/></span>
             <div className="team-person-details"><h3>DEMO member</h3><p>{member.email}</p><span>Fictuous membership · no user account</span></div>
-            <div className="team-person-status"><span className="small-pill">{inviteRoleLabels[member.role]}</span><small>Activate only in this DEMO</small></div>
+            <div className="team-person-status"><span className="small-pill">{inviteRoleLabels[member.role]}</span><small>Active in this demo only</small></div>
           </article>)}
         </section>
 
         <section className="form-panel">
-          <div className="business-section-heading"><div><Icon name="clock" size={22}/><h2>Nominative invitations</h2></div><span>{invitations.length} registradas</span></div>
+          <div className="business-section-heading"><div><Icon name="clock" size={22}/><h2>Team invitations</h2></div><span>{invitations.length} recorded</span></div>
           {invitations.length === 0 && <div className="team-empty"><Icon name="book" size={22}/><span>There are still no demonstration invitations in this company.</span></div>}
           <div className="team-invitation-list">
             {invitations.map((invitation) => {
@@ -159,13 +159,13 @@ export function TeamPage({
                   <div className="team-invitation-identity"><strong>{invitation.email}</strong><span>{inviteRoleLabels[invitation.role]} · DEMO Record</span></div>
                   <span className={'team-invite-status status-' + status.toLowerCase()}>{statusLabels[status]}</span>
                 </div>
-                <div className="team-invitation-meta"><span>Creada: {new Date(invitation.createdAt).toLocaleDateString('es-AR')}</span><span>Vence: {new Date(invitation.expiresAt).toLocaleDateString('es-AR')}</span></div>
+                <div className="team-invitation-meta"><span>Created: {new Date(invitation.createdAt).toLocaleDateString('en-GB')}</span><span>Expires: {new Date(invitation.expiresAt).toLocaleDateString('en-GB')}</span></div>
                 {status === 'PENDIENTE' && <div className="team-invitation-actions">
                   <button type="button" className="button button-secondary" onClick={() => setResponseId(responseId === invitation.id ? null : invitation.id)} disabled={busy}>Simulate response</button>
                   <button type="button" className="button button-secondary" onClick={() => updateInvitation(invitation, 'CANCELAR')} disabled={busy}>Cancel invitation</button>
                 </div>}
                 {status === 'PENDIENTE' && responseId === invitation.id && <div className="team-response-box">
-                  <p>Local simulation: I chose a fictitious response from the recipient. <strong>No mail will be sent or real access granted.</strong></p>
+                  <p>Local simulation: Choose a fictitious response from the recipient. <strong>No mail will be sent or real access granted.</strong></p>
                   <div><button type="button" className="button button-primary" onClick={() => updateInvitation(invitation, 'ACEPTAR')} disabled={busy}>{busy ? 'Procesando…' : 'Simulate acceptance'}</button>
                   <button type="button" className="button button-secondary" onClick={() => updateInvitation(invitation, 'RECHAZAR')} disabled={busy}>Simulate rejection</button>
                   <button type="button" className="button button-secondary" onClick={() => setResponseId(null)} disabled={busy}>Back</button></div>
@@ -179,7 +179,7 @@ export function TeamPage({
       <aside className="team-side">
         <section className="form-panel">
           <div className="business-aside-heading"><span className="feature-icon blue"><Icon name="shield" size={22}/></span><div><h2>Roles and responsibilities</h2><p>Proposal for business structure.</p></div></div>
-          <div className="team-role-explain"><strong>Administrative holder</strong><span>Initial responsibility of the company. It is not transferred or eliminated from DEMO.</span></div>
+          <div className="team-role-explain"><strong>Owner</strong><span>Initial responsibility of the company. It is not transferred or eliminated from DEMO.</span></div>
           <div className="team-role-explain"><strong>Manager</strong><span>Business role proposed for future server authorization.</span></div>
           <div className="team-role-explain"><strong>Staff member</strong><span>Proposed business role of lesser scope; still no effective permits.</span></div>
           <p className="business-aside-description">The role of the labour force (e.g. "Programming") remains independent of the role.</p>

@@ -57,7 +57,7 @@ export function ExpensesPage({ business, locations, expenses, snapshot }: {
       }, requestId)
       setNotice('DEMO expenditure registered: ' + record.description +
         (record.cashSessionId ? '. Efectivo vinculado a la jornada abierta.' :
-          '. No se actualizó ninguna cuenta bancaria ni saldo de caja fuera de jornada.'))
+          '. No real bank account or cash balance outside a session was changed.'))
       setFormOpen(false)
       setRequestId('demo-expense-request-' + crypto.randomUUID())
       setDescription(''); setAmount(''); setNotes(''); setFinancialAccountId('')
@@ -72,7 +72,7 @@ export function ExpensesPage({ business, locations, expenses, snapshot }: {
         <p>Operational discharges of {business.name} and its means of payment declared.</p>
       </div>
       <button className="button button-primary" type="button" onClick={() => { setFormOpen((open) => !open); setError(''); setNotice('') }}>
-        <Icon name={formOpen ? 'close' : 'plus'} size={18}/>{formOpen ? 'Cerrar formulario' : 'Registrar gasto'}
+        <Icon name={formOpen ? 'close' : 'plus'} size={18}/>{formOpen ? 'Close form' : 'Registrar gasto'}
       </button>
     </div>
     <section className="sales-kpis">
@@ -81,7 +81,7 @@ export function ExpensesPage({ business, locations, expenses, snapshot }: {
       <div><span className="feature-icon mint"><Icon name="credit"/></span><small>Declared cash payments</small><strong>{moneyDisplay(cash)}</strong></div>
     </section>
     <div className="informational-note"><Icon name="shield" size={18}/><span>
-      <strong>DEMO registration, not bank reconciliation.</strong> A purchase in Purchases does not automatically represent a paid expense. The outflows are recorded only once here; only the cash expenses associated with an open day make up the arching of that box.
+      <strong>DEMO registration, not bank reconciliation.</strong> A purchase in Purchases does not automatically represent a paid expense. The outflows are recorded only once here; only the cash expenses associated with an open day make up the cash count of that box.
     </span></div>
     {notice && <p className="form-message success" role="status">{notice}</p>}
     {formOpen && <section className="form-panel cash-form">
@@ -92,7 +92,7 @@ export function ExpensesPage({ business, locations, expenses, snapshot }: {
           <label className="form-field"><span>Category *</span><select value={category} onChange={(e) => setCategory(e.target.value as ExpenseCategory)}>
             {Object.entries(expenseCategories).map(([value, label]) => <option value={value} key={value}>{label}</option>)}
           </select></label>
-          <label className="form-field"><span>Concepto *</span><input type="text" maxLength={140} required value={description}
+          <label className="form-field"><span>Description *</span><input type="text" maxLength={140} required value={description}
             onChange={(e) => setDescription(e.target.value)} placeholder="E.g.: Bags, hire post, freight..."/></label>
           <label className="form-field"><span>Amount (ARS) *</span><input type="text" inputMode="decimal" required value={amount}
             onChange={(e) => setAmount(e.target.value)} placeholder="Ej.: 12500,00"/></label>
@@ -119,7 +119,7 @@ export function ExpensesPage({ business, locations, expenses, snapshot }: {
           <Icon name={selectedSession ? 'shield' : 'clock'} size={17}/>
           {selectedSession
             ? 'This cash will be associated with the open day of this location and will be deducted from the expected cash balance.'
-            : 'There is no open day for this destination. The expense will be recorded outside the cash register and will not modify any arching.'}
+            : 'There is no open day for this destination. The expense will be recorded outside the cash register and will not modify any cash count.'}
         </p>}
         {paymentMethod !== 'EFECTIVO' && <p className="cash-form-hint">
           <Icon name="credit" size={17}/> The digital media is registered as an internal declaration. You can associate a declared account of this company. No money transfer or bank balance check.
@@ -151,7 +151,7 @@ export function ExpensesPage({ business, locations, expenses, snapshot }: {
       {filtered.length ? <div className="cash-entry-list">{filtered.slice(0, 100).map((entry) => <article key={entry.id} className="cash-entry">
         <span className="feature-icon blue"><Icon name="wallet"/></span>
         <div><strong>{entry.description}</strong><small>{entry.paidOn} · {expenseCategories[entry.category]} · {expensePaymentLabels[entry.paymentMethod]}</small>
-          <small>{locations.find(l => l.id === entry.locationId)?.name ?? 'Gasto general'} · {entry.cashSessionId ? 'Cash-in-cash' : 'No box movement'} · {new Date(entry.createdAt).toLocaleString('es-AR')}</small>
+          <small>{locations.find(l => l.id === entry.locationId)?.name ?? 'Gasto general'} · {entry.cashSessionId ? 'Cash-in-cash' : 'No box movement'} · {new Date(entry.createdAt).toLocaleString('en-GB')}</small>
           {entry.financialAccountLabelSnapshot && <small>Account of origin declared: {entry.financialAccountLabelSnapshot}</small>}
           {entry.notes && <small>{entry.notes}</small>}</div>
         <strong>{moneyDisplay(entry.amountCents)}</strong>

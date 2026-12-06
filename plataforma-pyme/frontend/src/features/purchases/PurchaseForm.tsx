@@ -130,7 +130,7 @@ export function PurchaseForm({
     </div>
     <div className="purchase-flow-steps" aria-label="Registration and reception stages">
       <div className="purchase-flow-step current"><span className="purchase-flow-number">1</span>
-        <div><strong>Register purchase</strong><small>I chose items, quantities and costs.</small></div>
+        <div><strong>Register purchase</strong><small>Choose items, quantities and costs.</small></div>
       </div>
       <div className="purchase-flow-step"><span className="purchase-flow-number">2</span>
         <div><strong>Confirm location and reception</strong><small>After saving, only for physical goods.</small></div>
@@ -191,12 +191,12 @@ export function PurchaseForm({
                   onChange={(e) => updateLine(line.id, { description: e.target.value })}
                   placeholder="E.g.: Packaging material, repair of equipment..."/>
               </label>
-              <label className="form-field"><span>Cantidad *</span>
+              <label className="form-field"><span>Quantity *</span>
                 <input required inputMode="decimal" maxLength={13} value={line.quantityText}
                   onChange={(e) => updateLine(line.id, { quantityText: e.target.value })} placeholder="1 o 0,500"/>
               </label>
               <label className="form-field"><span>Unit</span>
-                <input readOnly value={unit === 'CONCEPTO' ? 'Concepto' : unit}/>
+                <input readOnly value={unit === 'CONCEPTO' ? 'Custom item' : unit}/>
               </label>
               <label className="form-field"><span>Unit cost (ARS) *</span>
                 <input required inputMode="decimal" value={line.costText} maxLength={14}
@@ -215,7 +215,7 @@ export function PurchaseForm({
       </section>
 
       <section className="purchase-form-section">
-        <h3>3. Observaciones</h3>
+        <h3>3. Notes</h3>
         <label className="form-field"><span>Internal notes (optional)</span>
           <textarea maxLength={500} rows={3} value={draft.notes}
             onChange={(e) => setDraft((d) => ({ ...d, notes: e.target.value }))}
@@ -231,7 +231,7 @@ export function PurchaseForm({
       </div>
       {containsPhysicalGoods && <p className="purchase-location-pending" role="status">
         <Icon name="clock" size={17}/>
-        <span><strong>The reception location is still to be confirmed.</strong> First keep these items; then I chose the destination in detail and confirm entry to Inventory.</span>
+        <span><strong>The reception location is still to be confirmed.</strong> First keep these items; then Choose the destination in detail and confirm entry to Inventory.</span>
       </p>}
       {error && <p className="form-message error" role="alert">{error}</p>}
       <div className="form-actions">

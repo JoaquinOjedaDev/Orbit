@@ -18,9 +18,9 @@ export type PosPaymentDraft = {
 
 export const POS_PAYMENT_LABELS: Record<SalePaymentMethod, string> = {
   EFECTIVO: 'Efectivo (declarado)',
-  TRANSFERENCIA: 'Transferencia (declarada)',
+  TRANSFERENCIA: 'Bank transfer (declared)',
   CUENTA_DNI: 'INI account (declared)',
-  TARJETA: 'Tarjeta (declarada)',
+  TARJETA: 'Card (declared)',
   MERCADO_PAGO_DECLARADO: 'Mercado Pago (declared only)',
 }
 

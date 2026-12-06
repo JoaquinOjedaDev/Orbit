@@ -91,7 +91,7 @@ export function DemoImagePicker({ imageKey, label }: { imageKey: string; label: 
   }
 
   return <div className="demo-image-picker">
-    <DemoPhoto imageKey={imageKey} alt={'Foto de ' + label}
+    <DemoPhoto imageKey={imageKey} alt={'Photo of ' + label}
       fallback={<Icon name="user" size={26}/>} className="demo-image-picker-preview"/>
     <div className="demo-image-picker-content">
       <strong>{label}</strong>
