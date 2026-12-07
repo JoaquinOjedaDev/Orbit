@@ -100,7 +100,7 @@ export function CashSessionsPage({ business, locations, sessions, sales, expense
             {eligibleLocations.map(location => <option value={location.id} key={location.id}>{location.name}</option>)}
           </select></label>
           <label className="form-field"><span>Initial Fund counted (ARS) *</span>
-            <input type="text" inputMode="decimal" value={openingAmount} required onChange={event => setOpeningAmount(event.target.value)} placeholder="Ej.: 5000,00"/>
+            <input type="text" inputMode="decimal" value={openingAmount} required onChange={event => setOpeningAmount(event.target.value)} placeholder="E.g. 5000,00"/>
           </label>
         </div>
         <p className="cash-form-hint">
@@ -109,7 +109,7 @@ export function CashSessionsPage({ business, locations, sessions, sales, expense
             : 'The opening records the initial physical background. Digital media is independent.'}
         </p>
         <div className="form-actions"><button type="submit" disabled={busy || Boolean(openAtSelected)} className="button button-primary">
-          <Icon name="plus" size={17}/>{busy ? 'Saving…' : "Open Box"}
+          <Icon name="plus" size={17}/>{busy ? 'Saving…' : "Open cash session"}
         </button></div>
       </form>
     </section>
@@ -120,7 +120,7 @@ export function CashSessionsPage({ business, locations, sessions, sales, expense
       {openSessions.length ? <div className="cash-session-grid">{openSessions.map(session => {
         const summary = totals(session)
         return <article key={session.id} className="cash-session-card">
-          <div className="cash-session-head"><span className="small-pill">ABIERTA</span><small>{new Date(session.openedAt).toLocaleString('en-GB')}</small></div>
+          <div className="cash-session-head"><span className="small-pill">Open</span><small>{new Date(session.openedAt).toLocaleString('en-GB')}</small></div>
           <h3>{scopeLabel(session.locationId)}</h3>
           <div className="sales-receipt-totals">
             <span>Initial Fund</span><strong>{moneyDisplay(session.openingCashCents)}</strong>
@@ -132,7 +132,7 @@ export function CashSessionsPage({ business, locations, sessions, sales, expense
           <button type="button" className="button button-primary" onClick={() => {
             setToCloseId(session.id); setCountedAmount(''); setCloseNotes(''); setError(''); setNotice('');
             setCloseId('demo-cash-close-' + crypto.randomUUID())
-          }}>Make cash count and closing</button>
+          }}>Count and close cash</button>
         </article>
       })}</div> : <div className="sales-empty"><Icon name="clock" size={31}/>
         <h3>There is no day open</h3><p>You can start a day by loading a cash fund.</p>
@@ -191,11 +191,11 @@ export function CashSessionsPage({ business, locations, sessions, sales, expense
         return <div className="cash-entry" key={session.id}>
           <span className="feature-icon blue"><Icon name="shield"/></span>
           <div><strong>{scopeLabel(session.locationId)}</strong>
-            <small>{new Date(closed.closedAt).toLocaleString('en-GB')} · CERRADA · {closed.saleIds.length} sales · {closed.expenseIds.length} cash costs</small>
+            <small>{new Date(closed.closedAt).toLocaleString('en-GB')} · Closed · {closed.saleIds.length} sales · {closed.expenseIds.length} cash costs</small>
             <small>Difference of cash count: {moneyDisplay(closed.differenceCents)}</small>
           </div>
           <strong>{moneyDisplay(closed.expectedCashCents)}</strong>
-          <button type="button" className="button button-secondary" onClick={() => setDetailId(session.id)}>See closure</button>
+          <button type="button" className="button button-secondary" onClick={() => setDetailId(session.id)}>View closing receipt</button>
         </div>
       })}</div> : <div className="sales-empty"><Icon name="receipt" size={30}/><h3>No closures recorded</h3><p>When you confirm an cash count, the snapshot will be available here.</p></div>}
     </section>

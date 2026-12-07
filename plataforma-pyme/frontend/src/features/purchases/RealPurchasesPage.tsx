@@ -376,7 +376,7 @@ export function RealPurchasesPage({token,userId,userDisplayName,businessId,onNav
    {!loading&&<div className="e3-purchases-summary" aria-label="Summary of purchases charged">
      <div><span>Loaded purchases</span><strong>{purchases.length}</strong></div>
      <div><span>Pending receipt</span><strong>{registeredCount}</strong></div>
-     <div><span>Recibidas</span><strong>{receivedCount}</strong></div>
+     <div><span>Received</span><strong>{receivedCount}</strong></div>
    </div>}
    {!loading&&purchases.length>0&&<div className="e3-purchases-filterbar">
      <label className="e3-purchases-search"><Icon name="search" size={17}/>
@@ -387,7 +387,7 @@ export function RealPurchasesPage({token,userId,userDisplayName,businessId,onNav
        <select aria-label="Filter purchases by state" value={stateFilter}
          onChange={e=>setStateFilter(e.target.value as typeof stateFilter)}>
          <option value="TODAS">All</option><option value="REGISTRADA">Pending</option>
-         <option value="RECIBIDA">Recibidas</option><option value="CANCELADA">Canceladas</option>
+         <option value="RECIBIDA">Received</option><option value="CANCELADA">Canceled</option>
        </select>
      </label>
    </div>}

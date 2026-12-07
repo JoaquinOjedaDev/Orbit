@@ -288,7 +288,7 @@ export function RealSuppliersPage({token,userId,businessId,onNavigate,onUnauthor
        <div><dt>Contacto</dt><dd>{detail.contact_person||'Not provided'}</dd></div>
        <div><dt>Phone</dt><dd>{detail.phone||'Not provided'}</dd></div>
        <div><dt>WhatsApp</dt><dd>{detail.whatsapp||'Not provided'}</dd></div>
-       <div><dt>Correo</dt><dd>{detail.email||'Not provided'}</dd></div>
+       <div><dt>Email</dt><dd>{detail.email||'Not provided'}</dd></div>
        <div><dt>Address</dt><dd>{detail.address||'No informada'}</dd></div>
        <div><dt>Website</dt><dd>{detail.website||'No informada'}</dd></div>
        <div><dt>Instagram</dt><dd>{detail.instagram||'Not provided'}</dd></div>
@@ -433,7 +433,7 @@ export function RealSuppliersPage({token,userId,businessId,onNavigate,onUnauthor
        {!editingId&&<RealPhotoDraftPicker title="Photo of the new supplier" files={createPhoto}
          onChange={setCreatePhoto} maximum={1} disabled={busy}/>}
        <div className="real-auth-actions e3-commerce-form-actions">
-         <button className="real-auth-primary" type="submit" disabled={busy||unknown}>{busy?'Guardando…':editingId?'Save changes':'Create Provider'}</button>
+         <button className="real-auth-primary" type="submit" disabled={busy||unknown}>{busy?'Saving…':editingId?'Save changes':'Create Provider'}</button>
          <button className="real-auth-secondary" type="button" disabled={busy} onClick={closeSubview}>Cancel</button>
        </div>
      </form>

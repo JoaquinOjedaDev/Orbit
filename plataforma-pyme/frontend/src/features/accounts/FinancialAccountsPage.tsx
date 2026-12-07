@@ -99,8 +99,8 @@ export function FinancialAccountsPage({ business, accounts }: {
     </div>
     <section className="sales-kpis" aria-label="Summary of accounts">
       <div><span className="feature-icon blue"><Icon name="credit"/></span><small>Registered accounts</small><strong>{accounts.length}</strong></div>
-      <div><span className="feature-icon mint"><Icon name="shield"/></span><small>Activas</small><strong>{active}</strong></div>
-      <div><span className="feature-icon violet"><Icon name="wallet"/></span><small>Billeteras</small><strong>{walletCount}</strong></div>
+      <div><span className="feature-icon mint"><Icon name="shield"/></span><small>Active</small><strong>{active}</strong></div>
+      <div><span className="feature-icon violet"><Icon name="wallet"/></span><small>Virtual wallets</small><strong>{walletCount}</strong></div>
     </section>
     <div className="informational-note"><Icon name="shield" size={19}/><span>
       These references are saved in this browser. Bank and wallet connections are unavailable.
@@ -128,11 +128,11 @@ export function FinancialAccountsPage({ business, accounts }: {
           <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Search account..."/></label>
         <label className="form-field"><span>Type</span><select value={kindFilter}
           onChange={e => setKindFilter(e.target.value as KindFilter)}>
-          <option value="TODAS">All types</option><option value="BANCARIA">Bancarias</option>
-          <option value="BILLETERA">Billeteras</option></select></label>
+          <option value="TODAS">All types</option><option value="BANCARIA">Bank accounts</option>
+          <option value="BILLETERA">Virtual wallets</option></select></label>
         <label className="form-field"><span>Status</span><select value={statusFilter}
           onChange={e => setStatusFilter(e.target.value as StatusFilter)}>
-          <option value="ACTIVA">Activas</option><option value="INACTIVA">Inactivas</option>
+          <option value="ACTIVA">Active</option><option value="INACTIVA">Inactive</option>
           <option value="TODAS">All</option></select></label>
       </div>
 
@@ -154,7 +154,7 @@ export function FinancialAccountsPage({ business, accounts }: {
           <div className="financial-details">
             <div><small>Reference holder</small><strong>{account.holder || 'Not provided'}</strong></div>
             <div><small>Alias</small><strong>{account.alias || 'Not provided'}</strong></div>
-            <div><small>{account.kind === 'BANCARIA' ? 'CBU' : 'CVU'} (oculto)</small>
+            <div><small>{account.kind === 'BANCARIA' ? 'CBU' : 'CVU'} (masked)</small>
               <strong>{maskedAccountIdentifier(account.identifier)}</strong></div>
             <div><small>Means of collection</small><strong>{financialChannelLabels[account.channel]}</strong></div>
           </div>
@@ -168,7 +168,7 @@ export function FinancialAccountsPage({ business, accounts }: {
               <button type="button" className="button button-secondary" onClick={() => showForm(account.id)}>
                 Edit</button>
               {!account.isPrimary && <button type="button" className="button button-secondary"
-                disabled={busy} onClick={() => void setMain(account)}>Main Dial</button>}
+                disabled={busy} onClick={() => void setMain(account)}>Set as primary</button>}
             </>}
             <button type="button" disabled={busy} className="button button-secondary"
               onClick={() => setConfirmId(confirmId === account.id ? null : account.id)}>
@@ -247,7 +247,7 @@ function FinancialAccountForm({ account, onSave, onCancel }: {
         </select></label>
         <label className="form-field"><span>Bank or wallet *</span>
           <input maxLength={80} required value={institution} onChange={e => setInstitution(e.target.value)}
-            placeholder={kind === 'BANCARIA' ? 'E.g.: Bank Example' : 'Example: Billetera'}/></label>
+            placeholder={kind === 'BANCARIA' ? 'E.g.: Bank Example' : 'Example: Wallet provider'}/></label>
         <label className="form-field"><span>Means of reference collection *</span><select value={channel}
           onChange={e => setChannel(e.target.value as FinancialAccountChannel)}>
           {Object.entries(financialChannelLabels).filter(([value]) =>
@@ -263,20 +263,20 @@ function FinancialAccountForm({ account, onSave, onCancel }: {
         <label className="form-field"><span>{kind === 'BANCARIA' ? 'CBU' : 'CVU'} (optional)</span>
           <input inputMode="numeric" maxLength={22} value={identifier} autoComplete="off"
             onChange={e => setIdentifier(e.target.value)} placeholder="22 digits invented"/></label>
-        <label className="form-field"><span>Moneda</span>
-          <input value="Pesos argentinos (ARS)" disabled readOnly/></label>
+        <label className="form-field"><span>Currency</span>
+          <input value="Argentine pesos (ARS)" disabled readOnly/></label>
       </div>
       <label className="form-field"><span>Internal comments (optional)</span>
         <textarea rows={2} maxLength={350} value={notes} onChange={e => setNotes(e.target.value)}
           placeholder="Administrative reference without passwords or private data"/></label>
       <p className="cash-form-hint"><Icon name="shield" size={17}/>
-        Enter an example alias (6 to 20 characters) or a {kind === 'BANCARIA' ? 'CBU' : 'CVU'} invented 22 digits. this workspace validates only the format: does not confirm that there is an account or that it belongs to the company.
+        Enter an alias of 6 to 20 characters or a 22-digit {kind === 'BANCARIA' ? 'CBU' : 'CVU'}. Orbit checks the format only.
  </p>
       {error && <p className="form-message error" role="alert">{error}</p>}
       <div className="form-actions"><button type="button" className="button button-secondary"
         onClick={onCancel} disabled={busy}>Cancel</button>
         <button type="submit" className="button button-primary" disabled={busy}>
-          <Icon name="shield" size={17}/>{busy ? 'Guardando…' : (account ? "Save Changes" : "Register account")}
+          <Icon name="shield" size={17}/>{busy ? 'Saving…' : (account ? "Save Changes" : "Register account")}
         </button>
       </div>
     </form>

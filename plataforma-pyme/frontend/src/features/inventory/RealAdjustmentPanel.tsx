@@ -250,7 +250,7 @@ export function RealAdjustmentPanel({
     </label>
     <label>Location with storage
      <select value={locationId} disabled={busy} onChange={e=>changeSite(e.target.value)}>
-      <option value="">Elegir sede</option>
+      <option value="">Select a location</option>
       {sites.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}
      </select>
     </label>
@@ -264,7 +264,7 @@ export function RealAdjustmentPanel({
     </label>
     <label>{isCount?'Counted amount (final balance)':isInitial?'Opening quantity':'Quantity to '+(mode==='AJUSTE_SALIDA'?'quitar':'add')}
      <input inputMode="decimal" maxLength={18} value={quantity} disabled={busy} onChange={e=>setQuantity(e.target.value)}
-       placeholder={isCount?'Ej.: 0 o 12,500':'Ej.: 1 o 0,500'}/>
+       placeholder={isCount?'E.g. 0 or 12.500':'E.g. 1 or 0.500'}/>
     </label>
    </div>
    <div className="real-transfer-balance">

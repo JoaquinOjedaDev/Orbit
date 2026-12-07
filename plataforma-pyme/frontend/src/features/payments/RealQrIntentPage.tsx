@@ -638,7 +638,7 @@ export function RealQrIntentPage({
           {receipt ? <div>
               <p>Receipt: <code>{recordReference(receipt.id)}</code></p>
               <p>Total: <strong>{pesos(receipt.total_cents)}</strong> · Medium: Mercado Pago QA</p>
-              <p>Renglones: {receipt.lines.length} · Inventory movements: {receipt.balances_after.length} updated balances</p>
+              <p>Line items: {receipt.lines.length} · Inventory movements: {receipt.balances_after.length} updated balances</p>
               <details className="e3-qr-receipt">
                 <summary>See full QA voucher</summary>
                 <div className="e3-qr-receipt-body" aria-label="Detail of the QA voucher">
@@ -654,7 +654,7 @@ export function RealQrIntentPage({
                   <p>Subtotal <strong>{pesos(receipt.subtotal_cents)}</strong></p>
                   <p>Discount <strong>−{pesos(receipt.discount_cents)}</strong></p>
                   <p className="e3-qr-receipt-grand">Total QA sale <strong>{pesos(receipt.total_cents)}</strong></p>
-                  <p><strong>Medio:</strong> Mercado Pago QA (without actual accreditation)</p>
+                  <p><strong>Method:</strong> Mercado Pago QA (without actual accreditation)</p>
                   <button type="button" className="real-auth-secondary" onClick={()=>
                     onNavigate('/real/empresas/'+businessId+'/ventas')}>View sales history</button>
                 </div>
@@ -675,7 +675,7 @@ export function RealQrIntentPage({
                 EXHIBITION_DECISIONS_UI && e.action === 'APROBAR' ? 'APPROVAL RECORDED' :
                 EXHIBITION_DECISIONS_UI && e.action === 'RECHAZAR' ? 'DECLINE RECORDED' :
                 EXHIBITION_DECISIONS_UI && e.action === 'FINALIZAR' ? 'SALE RECORDED' : e.action}</strong> · {EXHIBITION_UI && e.action === 'CREAR' ? 'REFERENCE NOT PAYABLE' : englishLabel(e.from_status) + ' → ' + qrStatusPresentation(e.to_status).title}
-              <small>{new Date(e.created_at).toLocaleString('en-GB')} · Evento {e.sequence}</small>
+              <small>{new Date(e.created_at).toLocaleString('en-GB')} · Event {e.sequence}</small>
             </li>)}</ol>}
         </div>
         <h2>{EXHIBITION_UI ? 'Detail of the operation displayed' : 'Detail of the sale'}</h2>

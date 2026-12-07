@@ -23,7 +23,7 @@ type Draft = Omit<CatalogCreate,'price_cents'|'reference_cost_cents'> & {price:s
 const emptyDraft:Draft={name:'',kind:'REVENTA',category:'General',sku:null,unit:'UNIDAD',description:'',
   observations:'',sellable:true,price:'',cost:''}
 const formatMoney=(n:number|null)=>n===null?'Not provided':'$ '+centsToPesos(n)
-const label=(kind:string)=>({ELABORADO:'Elaborado',REVENTA:'Reventa',INSUMO:'Material',SERVICIO:'Service'}[kind]??kind)
+const label=(kind:string)=>({ELABORADO:'Made in-house',REVENTA:'Resale item',INSUMO:'Material',SERVICIO:'Service'}[kind]??kind)
 
 export function RealCatalogPage({token,userId,businessId,onNavigate,onUnauthorized}:Props) {
   const gateway=useMemo(()=>createCatalogGateway(token,businessId),[token,businessId])
@@ -363,7 +363,7 @@ export function RealCatalogPage({token,userId,businessId,onNavigate,onUnauthoriz
         {!editing&&<RealPhotoDraftPicker title="Photographs of the new article or service" files={createPhotos}
           onChange={setCreatePhotos} maximum={8} disabled={busy}/>}
         <div className="real-auth-actions e3-commerce-form-actions">
-          <button type="submit" className="real-auth-primary" disabled={busy||uncertain}>{busy?'Guardando…':'Save Item'}</button>
+          <button type="submit" className="real-auth-primary" disabled={busy||uncertain}>{busy?'Saving…':'Save Item'}</button>
           <button type="button" className="real-auth-secondary" disabled={busy} onClick={closeSubview}>Cancel</button>
         </div>
       </form>

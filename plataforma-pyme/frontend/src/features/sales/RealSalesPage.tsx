@@ -288,7 +288,7 @@ export function RealSalesPage({ token, userId, userDisplayName, businessId, onNa
     <section aria-label="Confirmed sales">
       <div className="real-sales-list-title"><h2>Confirmed sales</h2>
         <small>{status === 'ready'
-          ? rows.length + ' cargadas · ' + (hasMore ? 'Listado parcial' : 'End of list consulted')
+          ? rows.length + ' loaded · ' + (hasMore ? 'More results available' : 'End of list consulted')
           : status === 'error' ? 'Query Error' : 'Loading...'}</small>
       </div>
       {status === 'loading' && <p role="status">Checking authorized sales from FastAPI...</p>}
@@ -336,7 +336,7 @@ export function RealSalesPage({ token, userId, userDisplayName, businessId, onNa
         </div>
       </header>
       {receipt.payments.some(payment=>['MERCADO_PAGO_DEMO_QA','MERCADO_PAGO_QR_TEST'].includes(payment.method)) &&
-        <p role="note"><strong>SALE QA · Mercado Pago.</strong> Test operation: Fictious or official QR TEST. It does not represent accredited production money.</p>}
+        <p role="note"><strong>SALE QA · Mercado Pago.</strong> This receipt records a test transaction. It does not confirm a transfer of funds.</p>}
       <section className="real-sales-receipt e3-sales-receipt" aria-label="REAL sales check">
       <div className="real-sales-receipt-head">
         <div><span className="real-auth-eyebrow">REAL Historical Check</span><h2>Confirmed sale</h2></div>

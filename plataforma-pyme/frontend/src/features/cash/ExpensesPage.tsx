@@ -96,7 +96,7 @@ export function ExpensesPage({ business, locations, expenses, snapshot }: {
           <label className="form-field"><span>Description *</span><input type="text" maxLength={140} required value={description}
             onChange={(e) => setDescription(e.target.value)} placeholder="E.g.: Bags, hire post, freight..."/></label>
           <label className="form-field"><span>Amount (ARS) *</span><input type="text" inputMode="decimal" required value={amount}
-            onChange={(e) => setAmount(e.target.value)} placeholder="Ej.: 12500,00"/></label>
+            onChange={(e) => setAmount(e.target.value)} placeholder="E.g. 12500,00"/></label>
           <label className="form-field"><span>Declared means of payment *</span><select value={paymentMethod}
             onChange={(e) => { setPaymentMethod(e.target.value as ExpensePaymentMethod); setFinancialAccountId('') }}>
             {Object.entries(expensePaymentLabels).map(([value, label]) => <option value={value} key={value}>{label}</option>)}
@@ -106,7 +106,7 @@ export function ExpensesPage({ business, locations, expenses, snapshot }: {
             <select value={financialAccountId} onChange={event => setFinancialAccountId(event.target.value)}>
               <option value="">Unassociated account</option>
               {accounts.filter(a => accountSupportsDeclaredPayment(a, paymentMethod)).map(a =>
-                <option key={a.id} value={a.id}>{a.label} · {a.kind === 'BANCARIA' ? 'Banco' : 'Billetera'}{a.isPrimary ? ' · Principal' : ''}</option>)}
+                <option key={a.id} value={a.id}>{a.label} · {a.kind === 'BANCARIA' ? 'Bank account' : 'Virtual wallet'}{a.isPrimary ? ' · Primary' : ''}</option>)}
             </select>
             {paymentMethod === 'TRANSFERENCIA' && <small>You can also declare a transfer from a virtual wallet.</small>}
           </label>}
@@ -152,7 +152,7 @@ export function ExpensesPage({ business, locations, expenses, snapshot }: {
       {filtered.length ? <div className="cash-entry-list">{filtered.slice(0, visibleCount).map((entry) => <article key={entry.id} className="cash-entry">
         <span className="feature-icon blue"><Icon name="wallet"/></span>
         <div><strong>{entry.description}</strong><small>{entry.paidOn} · {expenseCategories[entry.category]} · {expensePaymentLabels[entry.paymentMethod]}</small>
-          <small>{locations.find(l => l.id === entry.locationId)?.name ?? 'Gasto general'} · {entry.cashSessionId ? 'Cash-in-cash' : 'No box movement'} · {new Date(entry.createdAt).toLocaleString('en-GB')}</small>
+          <small>{locations.find(l => l.id === entry.locationId)?.name ?? 'General expense'} · {entry.cashSessionId ? 'Cash session' : 'Outside cash session'} · {new Date(entry.createdAt).toLocaleString('en-GB')}</small>
           {entry.financialAccountLabelSnapshot && <small>Account of origin declared: {entry.financialAccountLabelSnapshot}</small>}
           {entry.notes && <small>{entry.notes}</small>}</div>
         <strong>{moneyDisplay(entry.amountCents)}</strong>

@@ -166,7 +166,7 @@ export function CatalogPage({
 
     <section className="catalog-summary" aria-label="Catalogue summary">
       <div><span className="feature-icon blue"><Icon name="package"/></span><small>Registered files</small><strong>{items.length}</strong></div>
-      <div><span className="feature-icon mint"><Icon name="shield"/></span><small>Activas</small><strong>{active}</strong></div>
+      <div><span className="feature-icon mint"><Icon name="shield"/></span><small>Active</small><strong>{active}</strong></div>
       <div><span className="feature-icon violet"><Icon name="briefcase"/></span><small>Services</small><strong>{serviceCount}</strong></div>
     </section>
 
@@ -208,13 +208,13 @@ export function CatalogPage({
             </select>
           </label>
           <label className="form-field"><span>Own SKU (optional)</span>
-            <input maxLength={32} autoComplete="off" value={draft.sku} onChange={(e) => setDraft((x) => ({ ...x, sku: e.target.value }))} placeholder="Ej.: ART-001" />
+            <input maxLength={32} autoComplete="off" value={draft.sku} onChange={(e) => setDraft((x) => ({ ...x, sku: e.target.value }))} placeholder="E.g. ART-001" />
           </label>
           <label className="form-field"><span>List price (ARS, optional)</span>
-            <input inputMode="decimal" maxLength={14} autoComplete="off" value={draft.priceText} onChange={(e) => setDraft((x) => ({ ...x, priceText: e.target.value }))} placeholder="Ej.: 1500,50" />
+            <input inputMode="decimal" maxLength={14} autoComplete="off" value={draft.priceText} onChange={(e) => setDraft((x) => ({ ...x, priceText: e.target.value }))} placeholder="E.g. 1500,50" />
           </label>
           <label className="form-field"><span>Reference cost (ARS, optional)</span>
-            <input inputMode="decimal" maxLength={14} autoComplete="off" value={draft.costText} onChange={(e) => setDraft((x) => ({ ...x, costText: e.target.value }))} placeholder="Ej.: 800,00" />
+            <input inputMode="decimal" maxLength={14} autoComplete="off" value={draft.costText} onChange={(e) => setDraft((x) => ({ ...x, costText: e.target.value }))} placeholder="E.g. 800,00" />
           </label>
           <div className="catalog-sellable">
             <label><input type="checkbox" checked={draft.sellable} onChange={(e) => setDraft((x) => ({ ...x, sellable: e.target.checked }))}/>

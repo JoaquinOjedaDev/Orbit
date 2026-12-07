@@ -240,8 +240,8 @@ export function RealLocationsPage({ token, userId, businessId, onNavigate, onUna
       </div>
       <div className="e3-ops-summary" aria-label="Summary of locations">
         <div className="e3-ops-stat"><span>Total headquarters</span><strong>{rows.length}</strong></div>
-        <div className="e3-ops-stat"><span>Activas</span><strong>{activeCount}</strong></div>
-        <div className="e3-ops-stat"><span>Pausadas</span><strong>{rows.length - activeCount}</strong></div>
+        <div className="e3-ops-stat"><span>Active</span><strong>{activeCount}</strong></div>
+        <div className="e3-ops-stat"><span>Paused</span><strong>{rows.length - activeCount}</strong></div>
         <div className="e3-ops-stat"><span>Headquarters</span><strong className="e3-ops-stat-name">{rows.find((loc) => loc.is_primary)?.name ?? 'Undefined'}</strong></div>
       </div>
       <RealSetupGuide suggestion={setupSuggestion} businessId={businessId} onNavigate={onNavigate}/>
@@ -250,7 +250,7 @@ export function RealLocationsPage({ token, userId, businessId, onNavigate, onUna
           <input type="search" aria-label="Find Locations" placeholder="Search by name, type or address" value={search} onChange={(e) => setSearch(e.target.value)}/></label>
         <label className="e3-ops-filter-label">Status
           <select aria-label="Filter Locations by State" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as typeof statusFilter)}>
-            <option value="TODAS">All</option><option value="ACTIVA">Activas</option><option value="PAUSADA">Pausadas</option>
+            <option value="TODAS">All</option><option value="ACTIVA">Active</option><option value="PAUSADA">Paused</option>
           </select>
         </label>
       </div>}
@@ -274,7 +274,7 @@ export function RealLocationsPage({ token, userId, businessId, onNavigate, onUna
           {loc.map_url && <a className="e3-ops-map-link" href={loc.map_url} target="_blank" rel="noopener noreferrer">See Map location</a>}
           {authorized && <div className="real-auth-actions e3-ops-card-actions">
             <button className="real-auth-secondary" type="button" disabled={busy || uncertain} onClick={() => openEdit(loc)}>Edit</button>
-            <button className="real-auth-secondary" type="button" disabled={busy || uncertain} onClick={() => void mutateLocation(loc, 'status')}>{loc.status === 'ACTIVA' ? 'Pausar' : 'Reactivate'}</button>
+            <button className="real-auth-secondary" type="button" disabled={busy || uncertain} onClick={() => void mutateLocation(loc, 'status')}>{loc.status === 'ACTIVA' ? 'Pause' : 'Reactivate'}</button>
             {loc.status === 'ACTIVA' && !loc.is_primary && <button className="real-auth-secondary" type="button" disabled={busy || uncertain} onClick={() => void mutateLocation(loc, 'primary')}>Make Main</button>}
             <button className="real-auth-secondary" type="button" disabled={busy} onClick={() => void openAssignments(loc)}>Asignaciones</button>
           </div>}
@@ -296,7 +296,7 @@ export function RealLocationsPage({ token, userId, businessId, onNavigate, onUna
             <label className="real-ops-check"><input type="checkbox" checked={draft.can_store} onChange={(e) => setDraft((old) => ({ ...old, can_store:e.target.checked }))}/> Allow inventory</label>
           </div>
           <div className="real-auth-actions e3-ops-form-actions">
-            <button className="real-auth-primary" type="submit" disabled={busy || uncertain}>{busy ? 'Guardando…' : 'Save to PostgreSQL'}</button>
+            <button className="real-auth-primary" type="submit" disabled={busy || uncertain}>{busy ? 'Saving…' : 'Save to PostgreSQL'}</button>
             <button className="real-auth-secondary" type="button" onClick={closeSubview} disabled={busy}>Cancel</button>
           </div>
         </form>

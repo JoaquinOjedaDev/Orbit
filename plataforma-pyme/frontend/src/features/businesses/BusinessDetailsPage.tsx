@@ -21,9 +21,9 @@ type FieldDefinition = {
 }
 const editableFields: FieldDefinition[] = [
   { key: 'name', label: 'Trade name', icon: 'building', tone: 'blue', max: 80 },
-  { key: 'category', label: 'Rubro', icon: 'briefcase', tone: 'mint', max: 120 },
+  { key: 'category', label: 'Business category', icon: 'briefcase', tone: 'mint', max: 120 },
   { key: 'taxId', label: 'CUIT (optional)', icon: 'receipt', tone: 'violet', max: 15 },
-  { key: 'slogan', label: 'Eslogan', icon: 'book', tone: 'orange', max: 120 },
+  { key: 'slogan', label: 'Tagline', icon: 'book', tone: 'orange', max: 120 },
   { key: 'description', label: 'Presentation / commercial biography', icon: 'book', tone: 'blue', max: 350, multiline: true, wide: true },
 ]
 
@@ -131,7 +131,7 @@ export function BusinessDetailsPage({
                 {error && <p className="form-message error" role="alert">{error}</p>}
                 <div className="business-edit-actions">
                   <button type="button" className="button button-secondary" onClick={cancelEdit} disabled={busy}>Cancel</button>
-                  <button type="submit" className="button button-primary" disabled={busy}>{busy ? 'Guardando…' : 'Save'}</button>
+                  <button type="submit" className="button button-primary" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button>
                 </div>
               </form>}
             </div>

@@ -236,7 +236,7 @@ export function RealBusinessesPage({
   function fields(value: NewBusiness, update: (field: keyof NewBusiness, value: string) => void) {
     return <>
       <label>Trade name<input required minLength={2} maxLength={120} autoComplete="organization" value={value.name} onChange={(e) => update('name', e.target.value)}/></label>
-      <label>Rubro<input required minLength={2} maxLength={120} placeholder="E.g.: trade, gastronomy, consultancy" value={value.category} onChange={(e) => update('category', e.target.value)}/></label>
+      <label>Business category<input required minLength={2} maxLength={120} placeholder="E.g.: trade, gastronomy, consultancy" value={value.category} onChange={(e) => update('category', e.target.value)}/></label>
       <label>Activity<select value={value.activity_kind} onChange={(e) => update('activity_kind', e.target.value)}>
         {activityKinds.map((item) => <option key={item} value={item}>{item === 'MIXTO' ? 'Products and services' : item === 'PRODUCTOS' ? 'Products' : 'Services'}</option>)}
       </select></label>
@@ -331,7 +331,7 @@ export function RealBusinessesPage({
           </div>
           <dl className="e3-detail-facts">
             <div><dt>Trade name</dt><dd>{selected.name}</dd></div>
-            <div><dt>Rubro</dt><dd>{selected.category}</dd></div>
+            <div><dt>Business category</dt><dd>{selected.category}</dd></div>
             <div><dt>Activity</dt><dd>{selected.activity_kind === 'MIXTO' ? 'Products and services' : selected.activity_kind === 'PRODUCTOS' ? 'Products' : 'Services'}</dd></div>
             <div><dt>Your role</dt><dd>{englishLabel(selected.membership.role)}</dd></div>
             <div><dt>Membership status</dt><dd>{englishLabel(selected.membership.status)}</dd></div>
@@ -351,7 +351,7 @@ export function RealBusinessesPage({
           <form className="real-auth-form e3-detail-edit-form" aria-label="Company Editing Form" onSubmit={(e) => void updateCompany(e)}>
             {fields(changes, (field, value) => setChanges((old) => ({ ...old, [field]: value })))}
             <div className="real-auth-actions">
-              <button className="real-auth-primary" type="submit" disabled={busy}>{busy ? 'Guardando…' : 'Save changes'}</button>
+              <button className="real-auth-primary" type="submit" disabled={busy}>{busy ? 'Saving…' : 'Save changes'}</button>
               <button className="real-auth-secondary" type="button" disabled={busy} onClick={() => {
                 setEditing(false)
                 setChanges({ name: selected.name, category: selected.category, activity_kind: selected.activity_kind })

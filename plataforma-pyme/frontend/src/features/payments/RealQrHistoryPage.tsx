@@ -45,7 +45,7 @@ export function RealQrHistoryPage({ token, businessId, onNavigate, onUnauthorize
     <header className="e3-qr-history-head">
       <div>
         <span className="e3-qr-history-eyebrow">{EXHIBITION_UI ? 'Operations · QR not payable' : "Operations · Mercado Pago "}</span>
-        <h1>{EXHIBITION_UI ? 'Exhibiciones QR' : 'QR collections'}</h1>
+        <h1>{EXHIBITION_UI ? 'QR references' : 'QR collections'}</h1>
         <p>{EXHIBITION_UI ? 'See the exhibition references saved in PostgreSQL. They are not collections or sales. Permissions apply by company and user.' : 'Check attempts saved in PostgreSQL, its status and test vouchers. Permissions are applied from your company\'s API.'}</p>
       </div>
       <div className="e3-qr-history-actions">
@@ -63,7 +63,7 @@ export function RealQrHistoryPage({ token, businessId, onNavigate, onUnauthorize
       <button type="button" className="real-auth-secondary"
         disabled={loading} onClick={()=>setRefreshKey(x=>x+1)}>Update List</button>
     </div>
-    {loading && <p role="status">{EXHIBITION_UI ? 'Consultando exhibiciones…' : 'Checking QR collections...'}</p>}
+    {loading && <p role="status">{EXHIBITION_UI ? 'Loading QR references…' : 'Checking QR collections...'}</p>}
     {error && <div className="real-auth-message real-auth-error" role="alert">
       {error}
       <button type="button" className="real-auth-secondary" onClick={()=>setRefreshKey(x=>x+1)}>Retry Consultation</button>
@@ -105,11 +105,11 @@ export function RealQrHistoryPage({ token, businessId, onNavigate, onUnauthorize
       </div>}
     <nav className="e3-qr-history-pagination" aria-label={EXHIBITION_UI ? "Paging of QR displays" : "Pagination of QR collections"}>
       <button type="button" className="real-auth-secondary"
-        disabled={loading || page===0} onClick={()=>setPage(p=>p-1)}>Anterior</button>
+        disabled={loading || page===0} onClick={()=>setPage(p=>p-1)}>Previous</button>
       <span aria-live="polite">Page {page+1}</span>
       <button type="button" className="real-auth-secondary"
         disabled={loading || Boolean(error) || rows.length<QR_HISTORY_PAGE_SIZE}
-        onClick={()=>setPage(p=>p+1)}>Siguiente</button>
+        onClick={()=>setPage(p=>p+1)}>Next</button>
     </nav>
   </section>
 }

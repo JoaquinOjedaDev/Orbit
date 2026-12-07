@@ -427,7 +427,7 @@ function SaleForm({ business, items, locations, movements, sessions, accounts, o
             onChange={event => patchPayment(payment.key, { financialAccountId: event.target.value })}>
             <option value="">Unassociated account</option>
             {accounts.filter(a => accountSupportsDeclaredPayment(a, payment.method)).map(a =>
-              <option key={a.id} value={a.id}>{a.label} · {a.kind === 'BANCARIA' ? 'Banco' : 'Billetera'}{a.isPrimary ? ' · Principal' : ''}</option>)}
+              <option key={a.id} value={a.id}>{a.label} · {a.kind === 'BANCARIA' ? 'Bank account' : 'Virtual wallet'}{a.isPrimary ? ' · Primary' : ''}</option>)}
           </select>
           {payment.method === 'TRANSFERENCIA' && <small>You can choose a bank account or virtual wallet with an alias/CVU declared.</small>}
         </label>}

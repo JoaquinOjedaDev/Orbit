@@ -331,7 +331,7 @@ export function RealAuthApp() {
           </div>
           <dl className="real-auth-profile e3-profile-grid">
             <div><dt>Name</dt><dd>{session.user.display_name}</dd></div>
-            <div><dt>Correo</dt><dd>{session.user.email}</dd></div>
+            <div><dt>Email</dt><dd>{session.user.email}</dd></div>
             <div><dt>Phone</dt><dd>{session.user.contact_phone || 'Not provided'}</dd></div>
             <div><dt>Status of your account</dt><dd><span className="e3-status-pill">{englishLabel(session.user.status)}</span></dd></div>
           </dl>
@@ -365,7 +365,7 @@ export function RealAuthApp() {
           <form className="real-auth-form" onSubmit={(event) => void onLogin(event)}>
             <label>Email<input required type="email" autoComplete="username" value={loginInput.email} onChange={(e) => setLoginInput((old) => ({ ...old, email: e.target.value }))}/></label>
             <label>Password<input required type="password" minLength={1} maxLength={1024} autoComplete="current-password" value={loginInput.password} onChange={(e) => setLoginInput((old) => ({ ...old, password: e.target.value }))}/></label>
-            <button type="submit" className="real-auth-primary" disabled={busy}>{busy ? 'Validating with FastAPI...' : 'Ingresar'}</button>
+            <button type="submit" className="real-auth-primary" disabled={busy}>{busy ? 'Validating with FastAPI...' : 'Sign in'}</button>
           </form>
           <button type="button" className="real-auth-link" onClick={() => go('/real/registro')}>Create a new account</button>
         </> : null}

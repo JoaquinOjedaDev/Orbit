@@ -135,7 +135,7 @@ export function LocationsPage({ business, locations }: { business: DemoBusiness;
 
     <section className="locations-summary" aria-label="Summary of locations">
       <div><span className="feature-icon blue"><Icon name="pin"/></span><small>Total locations</small><strong>{locations.length}</strong></div>
-      <div><span className="feature-icon mint"><Icon name="building"/></span><small>Activas</small><strong>{activeCount}</strong></div>
+      <div><span className="feature-icon mint"><Icon name="building"/></span><small>Active</small><strong>{activeCount}</strong></div>
       <div><span className="feature-icon violet"><Icon name="shield"/></span><small>Main</small><strong className="location-primary-name">{primary?.name ?? 'Unallocated'}</strong></div>
     </section>
 
@@ -170,7 +170,7 @@ export function LocationsPage({ business, locations }: { business: DemoBusiness;
         </label>
         <div className="location-map-form">
           <label className="form-field"><span>Google Maps Link (optional)</span>
-            <input type="url" maxLength={2048} autoComplete="off" value={draft.mapUrl} onChange={(event) => setDraft((x) => ({ ...x, mapUrl: event.target.value }))} placeholder="https://maps.app.goo.gl/… o https://www.google.com/maps/…" />
+            <input type="url" maxLength={2048} autoComplete="off" value={draft.mapUrl} onChange={(event) => setDraft((x) => ({ ...x, mapUrl: event.target.value }))} placeholder="https://maps.app.goo.gl/… or https://www.google.com/maps/…" />
           </label>
           <p className="form-hint">To save a precise point: open Maps, select the location and choose "Share → Copy Link". Paste that link above. If you just complete the address, we will offer a search, not a verified location.</p>
           <a className="location-map-find" href={mapsSearchUrl(draft.address) ?? 'https://www.google.com/maps'} target="_blank" rel="noopener noreferrer">
@@ -185,7 +185,7 @@ export function LocationsPage({ business, locations }: { business: DemoBusiness;
         <p className="form-hint">A location can have both or none of these capabilities. No stock or box is created automatically.</p>
         <div className="form-actions">
           <button type="button" className="button button-secondary" onClick={cancel} disabled={busy}>Cancel</button>
-          <button type="submit" className="button button-primary" disabled={busy}>{busy ? 'Guardando…' : editingLocation ? 'Save changes' : "Create Location"}</button>
+          <button type="submit" className="button button-primary" disabled={busy}>{busy ? 'Saving…' : editingLocation ? 'Save changes' : "Create Location"}</button>
         </div>
       </form>
     </section>}
@@ -205,7 +205,7 @@ export function LocationsPage({ business, locations }: { business: DemoBusiness;
           <DemoPhoto imageKey={demoImageKey('location', business.id, location.id)} alt={'Photo of ' + location.name}
             fallback={<Icon name={typeIcon(location.kind)} size={22}/>} className="feature-icon blue demo-photo-list"/>
           <div><h3>{location.name}</h3><p>{locationKindLabels[location.kind]}</p></div>
-          <span className={'location-status ' + (location.status === 'ACTIVA' ? 'active' : 'paused')}>{location.status === 'ACTIVA' ? 'Active' : 'Pausada'}</span>
+          <span className={'location-status ' + (location.status === 'ACTIVA' ? 'active' : 'paused')}>{location.status === 'ACTIVA' ? 'Active' : 'Paused'}</span>
         </div>
         <div className="location-tags">
           {location.isPrimary && <span className="small-pill">Main</span>}
@@ -233,7 +233,7 @@ export function LocationsPage({ business, locations }: { business: DemoBusiness;
           <button type="button" className="button button-secondary" onClick={() => startEdit(location)} disabled={busy}>Edit</button>
           {!location.isPrimary && location.status === 'ACTIVA' && <button type="button" className="button button-secondary" onClick={() => markPrimary(location.id)} disabled={busy}>Make Main</button>}
           <button type="button" className="button button-secondary" onClick={() => { setPendingStatusId(location.id); setNotice(''); setError('') }} disabled={busy}>
-            {location.status === 'ACTIVA' ? 'Pausar' : 'Reactivate'}
+            {location.status === 'ACTIVA' ? 'Pause' : 'Reactivate'}
           </button>
         </div>
         {pendingStatusId === location.id && <div className="location-confirm">

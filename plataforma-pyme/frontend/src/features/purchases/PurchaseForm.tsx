@@ -1,3 +1,4 @@
+import { englishLabel } from '../../app/labels.ts'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Icon } from '../../app/Icon'
@@ -151,9 +152,9 @@ export function PurchaseForm({
             </select>
           </label>
           <label className="form-field"><span>Number of vouchers or reference (optional)</span>
-            <input maxLength={70} value={draft.reference} onChange={(e) => setDraft((d) => ({ ...d, reference: e.target.value }))} placeholder="Ej.: FACT-A-001 / ticket"/>
+            <input maxLength={70} value={draft.reference} onChange={(e) => setDraft((d) => ({ ...d, reference: e.target.value }))} placeholder="E.g. FACT-A-001 / ticket"/>
           </label>
-          <label className="form-field"><span>Moneda</span><input readOnly value="ARS · Pesos argentinos "/></label>
+          <label className="form-field"><span>Currency</span><input readOnly value="ARS · Argentine pesos"/></label>
         </div>
       </section>
 
@@ -193,14 +194,14 @@ export function PurchaseForm({
               </label>
               <label className="form-field"><span>Quantity *</span>
                 <input required inputMode="decimal" maxLength={13} value={line.quantityText}
-                  onChange={(e) => updateLine(line.id, { quantityText: e.target.value })} placeholder="1 o 0,500"/>
+                  onChange={(e) => updateLine(line.id, { quantityText: e.target.value })} placeholder="1 or 0.500"/>
               </label>
               <label className="form-field"><span>Unit</span>
-                <input readOnly value={unit === 'CONCEPTO' ? 'Custom item' : unit}/>
+                <input readOnly value={englishLabel(unit)}/>
               </label>
               <label className="form-field"><span>Unit cost (ARS) *</span>
                 <input required inputMode="decimal" value={line.costText} maxLength={14}
-                  onChange={(e) => updateLine(line.id, { costText: e.target.value })} placeholder="Ej.: 1250,50"/>
+                  onChange={(e) => updateLine(line.id, { costText: e.target.value })} placeholder="E.g. 1250,50"/>
               </label>
               <div className="purchase-line-subtotal"><span>Subtotal</span><strong>{lineValue === null ? 'Pending' : moneyDisplay(lineValue)}</strong></div>
             </div>
@@ -237,7 +238,7 @@ export function PurchaseForm({
       <div className="form-actions">
         <button type="button" className="button button-secondary" disabled={saving} onClick={onCancel}>Cancel</button>
         <button type="submit" className="button button-primary" disabled={saving}>
-          <Icon name="receipt" size={17}/> {saving ? 'Guardando…' : containsPhysicalGoods ? 'Save purchase and choose location' : "Register purchase "}
+          <Icon name="receipt" size={17}/> {saving ? 'Saving…' : containsPhysicalGoods ? 'Save purchase and choose location' : "Register purchase "}
         </button>
       </div>
     </form>

@@ -176,7 +176,7 @@ export function SupplierForm({
       {error && <p className="form-message error" role="alert">{error}</p>}
       <div className="form-actions">
         <button type="button" className="button button-secondary" onClick={onCancel} disabled={saving}>Cancel</button>
-        <button type="submit" className="button button-primary" disabled={saving}>{saving ? 'Guardando…' : supplier ? 'Save Provider' : "Add Provider"}</button>
+        <button type="submit" className="button button-primary" disabled={saving}>{saving ? 'Saving…' : supplier ? 'Save Provider' : "Add Provider"}</button>
       </div>
     </form>
   </section>

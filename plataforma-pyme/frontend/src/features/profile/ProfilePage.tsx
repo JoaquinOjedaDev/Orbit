@@ -84,7 +84,7 @@ export function ProfilePage({
               <div className="profile-avatar-editor-fields">
                 <label className="form-field">
                   <span>Avatar / Initials (optional)</span>
-                  <input maxLength={4} value={avatarInitials} autoComplete="off" onChange={(event) => { setAvatarInitials(event.target.value); setNotice('') }} placeholder="Ej.: AB" />
+                  <input maxLength={4} value={avatarInitials} autoComplete="off" onChange={(event) => { setAvatarInitials(event.target.value); setNotice('') }} placeholder="E.g. AB" />
                 </label>
                 <p className="form-hint">Up to 4 letters. If you don't choose photo, we will use the initials of the visible name.</p>
               </div>
@@ -96,7 +96,7 @@ export function ProfilePage({
             </label>
             <label className="form-field">
               <span>local mail (optional)</span>
-              <input type="email" maxLength={120} autoComplete="off" value={email} onChange={(event) => { setEmail(event.target.value); setNotice('') }} placeholder="usuario@demo.invalid" />
+              <input type="email" maxLength={120} autoComplete="off" value={email} onChange={(event) => { setEmail(event.target.value); setNotice('') }} placeholder="name@example.com" />
             </label>
             <label className="form-field">
               <span>Telephone / contact (optional)</span>
@@ -105,7 +105,7 @@ export function ProfilePage({
             <p className="form-hint">Your profile is saved in this browser and shared across your companies.</p>
             {error && <p className="form-message error" role="alert">{error}</p>}
             {notice && <p className="form-message success" role="status">{notice}</p>}
-            <div className="form-actions"><button type="submit" className="button button-primary" disabled={busy}>{busy ? 'Guardando…' : "Save my profile"}</button></div>
+            <div className="form-actions"><button type="submit" className="button button-primary" disabled={busy}>{busy ? 'Saving…' : "Save my profile"}</button></div>
           </form>
         </section>
 
@@ -125,7 +125,7 @@ export function ProfilePage({
             <p className="form-hint">Only a job description for this membership. It does not grant permissions, cash access or authorization of operations.</p>
             {jobError && <p className="form-message error" role="alert">{jobError}</p>}
             {jobNotice && <p className="form-message success" role="status">{jobNotice}</p>}
-            <div className="form-actions"><button type="submit" className="button button-primary" disabled={!currentBusiness || jobBusy}>{jobBusy ? 'Guardando…' : "Save function"}</button></div>
+            <div className="form-actions"><button type="submit" className="button button-primary" disabled={!currentBusiness || jobBusy}>{jobBusy ? 'Saving…' : "Save function"}</button></div>
           </form>
         </section>
       </div>

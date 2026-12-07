@@ -203,7 +203,7 @@ export function InventoryPage({
                 fallback={<Icon name="package" size={20}/>}
                 className="inventory-stock-photo inventory-stock-icon"/>
               <div className="inventory-stock-description">
-                <strong>{item.name}</strong><small>{item.sku ? 'SKU: ' + item.sku + ' · ' : ''}{item.kind === 'INSUMO' ? 'Material' : item.kind === 'ELABORADO' ? 'Made in-house' : 'Reventa'}</small>
+                <strong>{item.name}</strong><small>{item.sku ? 'SKU: ' + item.sku + ' · ' : ''}{item.kind === 'INSUMO' ? 'Material' : item.kind === 'ELABORADO' ? 'Made in-house' : 'Resale item'}</small>
               </div>
               <div className="inventory-stock-location"><Icon name="pin" size={15}/>{location.name}{location.status === 'PAUSADA' ? ' · Pausada' : ''}</div>
               <div className={'inventory-stock-quantity ' + (milli > 0 ? 'positive' : 'zero')}>
