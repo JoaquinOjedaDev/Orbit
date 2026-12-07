@@ -374,7 +374,7 @@ export function RealAuthApp() {
       <aside className="real-auth-aside">
         <h2>One platform, different businesses</h2>
         <p>Your identity, companies, locations, equipment, catalog, suppliers and purchases are consulted from FastAPI and PostgreSQL. Stock and movements are confirmed in backend; REAL sales history is checked without creating operations or accrediting payments.</p>
-        <div className="real-auth-state">This view does not access `demoStore`, accounts, cash or fictitious stock.</div>
+        <div className="real-auth-state">Company access is managed through your account.</div>
       </aside>
     </main>
     {!session && <footer className="real-auth-footer">REAL Mode · Token only in memory · Identity and operations by company</footer>}

@@ -13,10 +13,10 @@ test('QR público tiene etiqueta inequívoca NO PAGABLE y botón para exhibir', 
   assert.match(pos, /Display QR · NOT PAYABLE/)
   assert.match(pos, /Generate display QR/i)
   assert.match(qr, /EXHIBITION · NOT PAYABLE/)
-  assert.match(qr, /without a payment provider/)
+  assert.match(qr, /cannot accept payments/)
   assert.match(qr, /does not generate orders/i)
   assert.match(history, /QR Exhibitions/)
-  assert.match(history, /no payment or sale/)
+  assert.match(history, /Non-payable QR reference/)
 })
 
 test('La ruta pública no consulta ni exige conexión con Mercado Pago', () => {

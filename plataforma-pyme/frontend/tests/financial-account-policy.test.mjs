@@ -36,7 +36,7 @@ test('billetera sin CVU puede usar sólo alias ficticio', () => {
 test('no permite registrar cuentas sin alias ni CBU/CVU de referencia', () => {
   assert.throws(() => normalizeFinancialAccountInput({
     ...bank, alias: '', identifier: '',
-  }), /alias or a fictitious CBU/i)
+  }), /alias or CBU/i)
 })
 
 test('el canal de una cuenta bancaria es sólo transferencia declarada', () => {

@@ -85,7 +85,7 @@ export function BusinessDetailsPage({
       <DemoPhoto imageKey={demoImageKey('business', business.id, 'logo')} alt={'Logo of ' + business.name}
         fallback={business.initials} className={'company-emblem ' + business.accent}/>
       <div className="company-summary-copy">
-        <div className="company-summary-title"><h2>{business.name}</h2><span className="small-pill">{business.source === 'created' ? "Created locally" : 'Sample company'}</span></div>
+        <div className="company-summary-title"><h2>{business.name}</h2></div>
         <p>{business.slogan || business.description || business.category}</p>
         <span className="company-summary-category"><Icon name="briefcase" size={16}/>{kindLabels[business.kind]}</span>
       </div>
@@ -125,7 +125,7 @@ export function BusinessDetailsPage({
                 <label htmlFor={'business-edit-' + field.key} className="sr-only">{field.label}</label>
                 {field.multiline
                   ? <textarea id={'business-edit-' + field.key} value={draft} onChange={(event) => setDraft(event.target.value)} maxLength={field.max} rows={4} autoFocus />
-                  : <input id={'business-edit-' + field.key} value={draft} onChange={(event) => setDraft(event.target.value)} maxLength={field.max} required={field.key === 'name'} minLength={field.key === 'name' ? 2 : undefined} autoFocus placeholder={field.key === 'taxId' ? '11 fictitious digits (optional)' : 'Enter a value'} />}
+                  : <input id={'business-edit-' + field.key} value={draft} onChange={(event) => setDraft(event.target.value)} maxLength={field.max} required={field.key === 'name'} minLength={field.key === 'name' ? 2 : undefined} autoFocus placeholder={field.key === 'taxId' ? '11 digits (optional)' : 'Enter a value'} />}
                 <span className="business-char-count">{draft.length} / {field.max}</span>
                 {field.key === 'taxId' && <p className="form-hint">Only . Do not carry a real CUIT; the format is validated, not the fiscal identity.</p>}
                 {error && <p className="form-message error" role="alert">{error}</p>}
@@ -143,7 +143,7 @@ export function BusinessDetailsPage({
         <section className="form-panel">
           <div className="business-aside-heading"><span className="feature-icon violet"><Icon name="book" size={21}/></span><div><h2>Documentos</h2><p>Recording of company documentation.</p></div></div>
           <span className="small-pill amber-pill">Coming soon</span>
-          <p className="business-aside-description">There is still no file loading or documentary storage. No figures or fictitious documents are shown.</p>
+          <p className="business-aside-description">Document uploads are not available.</p>
         </section>
         <section className="form-panel">
           <div className="business-aside-heading"><span className="feature-icon mint"><Icon name="shield" size={21}/></span><div><h2>Your link to the company</h2><p>Work and administrative responsibility are different data.</p></div></div>

@@ -218,7 +218,7 @@ export function createQrIntentGateway(token: string, businessId: string, transpo
       eventKey: string): Promise<{ intent: QrIntent; sale: SaleReceipt | null; replayed: boolean }> {
       if (!UUID_PATTERN.test(intentId) || !UUID_V4_PATTERN.test(eventKey) ||
           !['ACEPTAR','RECHAZAR'].includes(action))
-        throw new TypeError('Invalid fictional QR decision')
+        throw new TypeError('Invalid QR outcome')
       const raw = await api.request<unknown>(
         path + '/' + intentId + '/exhibition-decision', {
           method: 'POST', body: { action }, idempotencyKey: eventKey,
@@ -250,7 +250,7 @@ export function createQrIntentGateway(token: string, businessId: string, transpo
                      line.quantity_milli !== intent.lines[i].quantity_milli ||
                      line.unit_price_cents !== intent.lines[i].unit_price_cents ||
                      line.line_total_cents !== intent.lines[i].line_total_cents)) {
-          throw Error('Fictifical sale incompatible with QR')
+          throw Error('The sale does not match the QR reference')
         }
         return { intent, sale, replayed: raw.replayed }
       } catch { throw new ApiTransportError('invalid-response', true) }

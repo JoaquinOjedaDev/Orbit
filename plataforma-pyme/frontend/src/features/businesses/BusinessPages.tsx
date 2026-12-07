@@ -66,7 +66,7 @@ export function CreateBusinessPage({ navigate, profile }: { navigate: Navigate; 
       <aside className="form-aside">
         <span className="feature-icon mint"><Icon name="shield" size={25}/></span>
         <h2>Initial liability</h2>
-        <p>In the prototype, the profile "{profile.displayName}» will be the historical founder and initial administrative holder of this company.</p>
+        <p>{profile.displayName} will be the founder and owner of this company.</p>
         <div className="form-aside-note"><Icon name="users" size={19}/><span>Only one active membership is generated. Invitation to collaborators and transfer of title remain pending.</span></div>
       </aside>
     </div>

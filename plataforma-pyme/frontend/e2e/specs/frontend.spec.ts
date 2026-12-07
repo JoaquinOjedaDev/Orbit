@@ -64,7 +64,7 @@ test('company isolation and QR persistence, cancellation, and single approval wi
     await page.locator('.sales-payment-row').first().locator('select').first().selectOption('MERCADO_PAGO_DECLARADO')
     await page.getByLabel('Amount applied ARS').fill('1500')
     await page.getByRole('button', { name: 'Generate QR' }).click()
-    await expect(page.getByRole('region', { name: 'local QR collection intent' })).toContainText('Outstanding (no charge)')
+    await expect(page.getByRole('region', { name: 'local QR collection intent' })).toContainText('Pending')
   }
 
   await createQr()
@@ -73,7 +73,7 @@ test('company isolation and QR persistence, cancellation, and single approval wi
   // The new request survives reload and stays isolated from the other company's sample requests.
   await page.reload()
   await newQrRows().getByRole('button', { name: 'See QR' }).click()
-  await expect(page.getByRole('region', { name: 'local QR collection intent' })).toContainText('Outstanding (no charge)')
+  await expect(page.getByRole('region', { name: 'local QR collection intent' })).toContainText('Pending')
   await page.goto('/b/comercio-demo/ventas')
   await expect(page.getByRole('heading', { name: 'QR payments' })).toBeVisible()
   await expect(newQrRows()).toHaveCount(0)
@@ -85,7 +85,7 @@ test('company isolation and QR persistence, cancellation, and single approval wi
   await expect(salesTotal()).toHaveText(String(baselineSales))
 
   await createQr()
-  await page.getByRole('button', { name: 'Simulate approval (no actual charge)' }).click()
+  await page.getByRole('button', { name: 'Record sale' }).click()
   await expect(page.getByRole('heading', { name: 'Sales receipt' })).toBeVisible()
   await expect(salesTotal()).toHaveText(String(baselineSales + 1))
   await page.reload()

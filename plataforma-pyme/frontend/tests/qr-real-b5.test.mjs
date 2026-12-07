@@ -75,7 +75,7 @@ test('B5 valida paginación y rechaza IDs duplicados o respuestas demasiado gran
 })
 
 test('B5 estados de negocio nunca confunden aprobación ficticia con venta QA finalizada',()=>{
-  assert.match(qrStatusPresentation('APROBADA_DEMO').description,/still no sale/i)
+  assert.match(qrStatusPresentation('APROBADA_DEMO').description,/awaiting confirmation/i)
   assert.match(qrStatusPresentation('FINALIZADA').description,/internal sale/i)
   assert.match(qrStatusPresentation('REQUIERE_REVISION').description,/No stock was deducted/i)
   assert.equal(qrNeedsRecovery('INDETERMINADA'),true)

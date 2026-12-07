@@ -70,8 +70,8 @@ export function TeamPage({
       } else {
         await demoGateway.simulateInvitationResponse(business.id, invitation.id, action)
         setNotice(action === 'ACEPTAR'
-          ? 'Simulated acceptance: a fictitious member was created in this company, without real account or server permissions.'
-          : 'Simulated rejection: no membership was created.')
+          ? 'Invitation accepted. Member added to this workspace.'
+          : 'Invitation declined.')
       }
       setResponseId(null)
     } catch (err) {
@@ -107,7 +107,7 @@ export function TeamPage({
       <div className="form-panel-header"><span className="feature-icon violet"><Icon name="plus"/></span><div><h2>Prepare an invitation</h2><p>It is registered in this workspace, but it is not sent to a real mail.</p></div></div>
       <form className="demo-form" onSubmit={createInvitation}>
         <div className="team-form-grid">
-          <label className="form-field"><span>Sample recipient email *</span>
+          <label className="form-field"><span>Recipient email *</span>
             <input type="email" maxLength={120} required value={email} autoComplete="off" onChange={(event) => setEmail(event.target.value)} placeholder="staff@example.invalid"/>
           </label>
           <label className="form-field"><span>Proposed role *</span>
@@ -117,7 +117,7 @@ export function TeamPage({
             </select>
           </label>
         </div>
-        <p className="form-hint">You cannot invite a "owner" or transfer ownership from this form. The invitation expires at 7 days (date of local); the answer will also be simulated.</p>
+        <p className="form-hint">Invitations expire after seven days. The owner role cannot be assigned through an invitation.</p>
         <div className="form-actions">
           <button type="button" className="button button-secondary" onClick={() => setShowForm(false)} disabled={busy}>Cancel</button>
           <button type="submit" className="button button-primary" disabled={busy}>{busy ? 'Saving...' : "Register invitation"}</button>
@@ -139,7 +139,7 @@ export function TeamPage({
             <div className="team-person-status"><span className="small-pill">Owner</span><small>Company owner</small></div>
           </article>
 
-          {members.length === 0 && <div className="team-empty"><Icon name="users" size={23}/><span>There are no collaborators active yet. You can register an invitation and simulate a response to test this route.</span></div>}
+          {members.length === 0 && <div className="team-empty"><Icon name="users" size={23}/><span>No other members yet. Add an invitation to build your team.</span></div>}
 
           {members.map((member) => <article className="team-person" key={member.id}>
             <span className="team-avatar team-avatar-guest"><Icon name="user" size={21}/></span>
@@ -162,13 +162,13 @@ export function TeamPage({
                 </div>
                 <div className="team-invitation-meta"><span>Created: {new Date(invitation.createdAt).toLocaleDateString('en-GB')}</span><span>Expires: {new Date(invitation.expiresAt).toLocaleDateString('en-GB')}</span></div>
                 {status === 'PENDIENTE' && <div className="team-invitation-actions">
-                  <button type="button" className="button button-secondary" onClick={() => setResponseId(responseId === invitation.id ? null : invitation.id)} disabled={busy}>Simulate response</button>
+                  <button type="button" className="button button-secondary" onClick={() => setResponseId(responseId === invitation.id ? null : invitation.id)} disabled={busy}>Record response</button>
                   <button type="button" className="button button-secondary" onClick={() => updateInvitation(invitation, 'CANCELAR')} disabled={busy}>Cancel invitation</button>
                 </div>}
                 {status === 'PENDIENTE' && responseId === invitation.id && <div className="team-response-box">
-                  <p>Local simulation: Choose a fictitious response from the recipient. <strong>No mail will be sent or real access granted.</strong></p>
-                  <div><button type="button" className="button button-primary" onClick={() => updateInvitation(invitation, 'ACEPTAR')} disabled={busy}>{busy ? 'Processing…' : 'Simulate acceptance'}</button>
-                  <button type="button" className="button button-secondary" onClick={() => updateInvitation(invitation, 'RECHAZAR')} disabled={busy}>Simulate rejection</button>
+                  <p>Record the response to this invitation.</p>
+                  <div><button type="button" className="button button-primary" onClick={() => updateInvitation(invitation, 'ACEPTAR')} disabled={busy}>{busy ? 'Processing…' : 'Accept invitation'}</button>
+                  <button type="button" className="button button-secondary" onClick={() => updateInvitation(invitation, 'RECHAZAR')} disabled={busy}>Decline invitation</button>
                   <button type="button" className="button button-secondary" onClick={() => setResponseId(null)} disabled={busy}>Back</button></div>
                 </div>}
               </article>
@@ -188,7 +188,7 @@ export function TeamPage({
         <section className="form-panel">
           <div className="business-aside-heading"><span className="feature-icon orange"><Icon name="book" size={22}/></span><div><h2>Request by link or QR</h2><p>Another incorporation circuit.</p></div></div>
           <span className="small-pill amber-pill">Coming soon</span>
-          <p className="business-aside-description">A future link will allow you to request access, but it will never automatically give a membership. No fake links or QRs are displayed.</p>
+          <p className="business-aside-description">Request access by link or QR when available.</p>
         </section>
       </aside>
     </div>

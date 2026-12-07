@@ -103,7 +103,7 @@ export function FinancialAccountsPage({ business, accounts }: {
       <div><span className="feature-icon violet"><Icon name="wallet"/></span><small>Billeteras</small><strong>{walletCount}</strong></div>
     </section>
     <div className="informational-note"><Icon name="shield" size={19}/><span>
-      <strong>Local directory, not financial connection.</strong> Use only fictitious data. aliases and CBU/CVU are not verified or sent to banks or wallets. No warehouse passwords, tokens, cards or real financial information.
+      These references are saved in this browser. Bank and wallet connections are unavailable.
       <strong> Box</strong> is a separate physical cash register; this screen does not calculate balances or credit charges. A virtual wallet can also be selected for transfers declared by alias or CVU, without external connection.
     </span></div>
     <div className="financial-principal-note">
@@ -256,11 +256,11 @@ function FinancialAccountForm({ account, onSave, onCancel }: {
         </select></label>
         <label className="form-field"><span>Reference holder (optional)</span>
           <input maxLength={90} value={holder} onChange={e => setHolder(e.target.value)}
-            placeholder="Only fictitious name for "/></label>
-        <label className="form-field"><span>Fictional alias (optional)</span>
+            placeholder="Account holder name"/></label>
+        <label className="form-field"><span>Alias (optional)</span>
           <input maxLength={20} value={alias} onChange={e => setAlias(e.target.value)}
             placeholder="E.g.: shop.cobros." autoComplete="off"/></label>
-        <label className="form-field"><span>{kind === 'BANCARIA' ? 'CBU' : 'CVU'} fictitious (optional)</span>
+        <label className="form-field"><span>{kind === 'BANCARIA' ? 'CBU' : 'CVU'} (optional)</span>
           <input inputMode="numeric" maxLength={22} value={identifier} autoComplete="off"
             onChange={e => setIdentifier(e.target.value)} placeholder="22 digits invented"/></label>
         <label className="form-field"><span>Moneda</span>

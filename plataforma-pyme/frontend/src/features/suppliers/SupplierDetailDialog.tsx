@@ -124,7 +124,7 @@ export function SupplierDetailDialog({
       </section>
       <section className="supplier-detail-box supplier-detail-related">
         <h3><Icon name="shopping" size={19}/> Purchases and related products</h3>
-        <p>There are no purchases or relationships with implemented articles yet. No amounts or fictitious transactions are shown.</p>
+        <p>Purchases from this supplier will appear here.</p>
       </section>
       <footer className="catalog-detail-footer">
         <div className="catalog-detail-dates"><span>Created: {new Date(supplier.createdAt).toLocaleDateString('en-GB')}</span><span>Last edition: {new Date(supplier.updatedAt).toLocaleDateString('en-GB')}</span></div>

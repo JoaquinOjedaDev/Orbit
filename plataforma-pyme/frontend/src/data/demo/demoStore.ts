@@ -1270,7 +1270,7 @@ export const demoGateway = {
   async createFinancialAccount(businessId: string, input: FinancialAccountInput): Promise<DemoFinancialAccount> {
     activeBusiness(businessId)
     if (listDemoFinancialAccounts(state, businessId).length >= 100) {
-      throw new Error('The prototype supports up to 100 reference accounts per company.')
+      throw new Error('This workspace supports up to 100 reference accounts per company.')
     }
     const fields = normalizeFinancialAccountInput(input)
     uniqueFinancialAccount(businessId, fields)
@@ -1602,7 +1602,7 @@ export const demoGateway = {
     if (intent.status === 'CANCELADO') throw new Error('The intention was cancelled, and another one is to try again.')
     if (intent.status === 'SIMULADO_APROBADO') {
       const sale = intent.saleId ? state.salesById[intent.saleId] : undefined
-      if (!sale || sale.businessId !== businessId) throw new Error('No simulated sale associated was found.')
+      if (!sale || sale.businessId !== businessId) throw new Error('The linked sale could not be found.')
       return sale
     }
     // registerSale valida stock, ubicación, cuentas y montos nuevamente. El ID
@@ -1749,7 +1749,7 @@ export const demoGateway = {
   async createSupplier(businessId: string, input: SupplierInput): Promise<DemoSupplier> {
     activeBusiness(businessId)
     if (listDemoSuppliers(state, businessId).length >= 200) {
-      throw new Error('The prototype supports up to 200 suppliers per company.')
+      throw new Error('This workspace supports up to 200 suppliers per company.')
     }
     const fields = normalizeSupplierInput(input)
     supplierUniqueness(businessId, fields.name)
@@ -1892,7 +1892,7 @@ export const demoGateway = {
   async createLocation(businessId: string, input: LocationInput): Promise<DemoLocation> {
     activeBusiness(businessId)
     const current = Object.values(state.locationsById).filter((location) => location.businessId === businessId)
-    if (current.length >= 100) throw new Error('The prototype supports up to 100 locations per company.')
+    if (current.length >= 100) throw new Error('This workspace supports up to 100 locations per company.')
     const fields = normalizeLocationInput(input)
     const location: DemoLocation = {
       ...fields, id: 'demo-location-' + crypto.randomUUID(), businessId,
@@ -2009,7 +2009,7 @@ export const demoGateway = {
     if (description.length > 350) throw new Error('The description supports up to 350 characters.')
     if (slogan.length > 120) throw new Error('The slogan supports up to 120 characters.')
     if (taxId.length > 0 && !/^\d{11}$|^\d{2}-\d{8}-\d$/.test(taxId)) {
-      throw new Error('The test CUIT must have 11 digits, with optional scripts.')
+      throw new Error('The CUIT must have 11 digits, with optional hyphens.')
     }
     const updated: DemoBusiness = { ...current, name, category, description, slogan, taxId, initials: name.slice(0, 1).toUpperCase() }
     notify({ ...state, businessesById: { ...state.businessesById, [businessId]: updated } })

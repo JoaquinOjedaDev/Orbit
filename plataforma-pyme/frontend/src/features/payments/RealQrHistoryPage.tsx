@@ -56,7 +56,7 @@ export function RealQrHistoryPage({ token, businessId, onNavigate, onUnauthorize
       </div>
     </header>
     <p className="e3-qr-history-disclaimer" role="note">
-      {EXHIBITION_UI ? <><strong>NOT PAYABLE EXHIBITION.</strong> These codes do not generate payment market orders, nor accreditations, nor sales, nor stock movements.</> : <><strong>mode.</strong> These QRs do not allow paying or accrediting real money. An "Approved" state only reflects the laboratory; the QA sale is confirmed separately.</>}
+      {EXHIBITION_UI ? <><strong>NOT PAYABLE EXHIBITION.</strong> These codes do not generate payment market orders, nor accreditations, nor sales, nor stock movements.</> : <>These QR references cannot accept payments. The sale is confirmed separately.</>}
     </p>
     <div className="e3-qr-history-toolbar">
       <h2>{EXHIBITION_UI ? 'History of exhibitions' : 'History of attempts'}</h2>
@@ -89,7 +89,7 @@ export function RealQrHistoryPage({ token, businessId, onNavigate, onUnauthorize
               <div className="e3-qr-history-info">
                 <strong className="e3-qr-history-amount">{pesos(qr.total_cents)}</strong>
                 <span className="e3-qr-history-reference">{qr.reference}</span>
-                <span className="e3-qr-history-description">{EXHIBITION_UI ? 'Sample reference, no payment or sale' : state.description}</span>
+                <span className="e3-qr-history-description">{EXHIBITION_UI ? 'Non-payable QR reference' : state.description}</span>
               </div>
               <div className="e3-qr-history-side">
                 <span className={'e3-qr-state-pill e3-qr-tone-'+state.tone}>{EXHIBITION_UI ? (qr.status === 'CANCELADA' ? 'Closed display' : qr.status === 'EXPIRADA' ? 'Exhibition expired' : 'Display QR') : state.title}</span>

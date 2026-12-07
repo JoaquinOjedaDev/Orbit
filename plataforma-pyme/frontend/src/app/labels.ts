@@ -12,8 +12,8 @@ const labels: Record<string, string> = {
   PAQUETE: 'Pack', CAJA: 'Box', CONCEPTO: 'Custom item',
   AJUSTE_ENTRADA: 'Stock increase', AJUSTE_SALIDA: 'Stock decrease', AJUSTE_CONTEO: 'Count adjustment',
   TRASLADO: 'Transfer', TRANSFER: 'Transfer', COUNT: 'Stock count', BATCH_COUNT: 'Batch count',
-  ESPERANDO_PAGO: 'Awaiting payment', APROBADA_DEMO: 'Simulated approval', FINALIZADA: 'Finalized',
-  SIMULADO_APROBADO: 'Simulated approval', REQUIERE_REVISION: 'Review required',
+  ESPERANDO_PAGO: 'Awaiting payment', APROBADA_DEMO: 'Approval recorded', FINALIZADA: 'Finalized',
+  SIMULADO_APROBADO: 'Recorded', REQUIERE_REVISION: 'Review required',
   PREPARANDO: 'Preparing', INDETERMINADA: 'Uncertain', VENCIDA: 'Expired',
 }
 

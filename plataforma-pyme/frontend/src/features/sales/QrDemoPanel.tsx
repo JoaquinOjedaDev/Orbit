@@ -29,7 +29,7 @@ export function QrDemoPanel({ intent, business, onApproved, onCanceled, onClose 
         onCanceled()
       }
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not complete QR simulation.')
+      setError(caught instanceof Error ? caught.message : 'Could not update the QR record.')
     } finally { setBusy(false) }
   }
 
@@ -40,12 +40,12 @@ export function QrDemoPanel({ intent, business, onApproved, onCanceled, onClose 
     </div>
     <div className="qr-demo-content">
       <div className="qr-demo-visual">
-        <svg viewBox="0 0 29 29" role="img" aria-label="Illustrative graphic pattern, not a scanning QR or payment link">
+        <svg viewBox="0 0 29 29" role="img" aria-label="Non-payable QR preview">
           <rect width="29" height="29" fill="#ffffff"/>
           {cells.map(cell => <rect key={cell.x + '-' + cell.y} x={cell.x} y={cell.y} width="1" height="1" fill="#163b6d"/>)}
         </svg>
-        <strong>ILLUSTRATION</strong>
-        <small>Not Scannable · No Transfer of Money</small>
+        <strong>QR PREVIEW</strong>
+        <small>Not payable</small>
       </div>
       <div className="qr-demo-info">
         <span className={'qr-demo-state ' + (intent.status === 'PENDIENTE' ? 'pending' : intent.status === 'CANCELADO' ? 'cancelled' : 'approved')}>{qrStatusLabels[intent.status]}</span>
@@ -56,13 +56,13 @@ export function QrDemoPanel({ intent, business, onApproved, onCanceled, onClose 
         <p>Internal reference: <code>{recordReference(intent.id)}</code></p>
         <div className="informational-note">
           <Icon name="shield" size={18}/>
-          <span><strong>Only local simulation.</strong> This sample QR cannot accept payments. Pending requests leave sales and stock unchanged. Simulated approval records a sale.</span>
+          <span>Record sale saves the transaction and updates inventory. Payments are recorded as declared.</span>
         </div>
         {error && <p className="form-message error" role="alert">{error}</p>}
         {intent.status === 'PENDIENTE' && <div className="form-actions qr-demo-actions">
           <button type="button" className="button button-secondary" disabled={busy} onClick={() => void act('cancel')}>Cancel Intent</button>
           <button type="button" className="button button-primary" disabled={busy} onClick={() => void act('approve')}>
-            <Icon name="shield" size={16}/>{busy ? 'Processing…' : 'Simulate approval (no actual charge)'}
+            <Icon name="shield" size={16}/>{busy ? 'Processing…' : 'Record sale'}
           </button>
         </div>}
         {intent.status === 'SIMULADO_APROBADO' && <p className="cash-form-hint linked"><Icon name="receipt" size={17}/> A single sale was registered. It can be consulted in the sales history.</p>}

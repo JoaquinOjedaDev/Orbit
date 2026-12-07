@@ -76,7 +76,7 @@ export function ProfilePage({
     <div className="form-layout">
       <div className="profile-edit-column">
         <section className="form-panel">
-          <div className="form-panel-header"><span className="feature-icon blue"><Icon name="user" /></span><div><h2>personal data</h2><p>You can change your name, avatar and test contact means.</p></div></div>
+          <div className="form-panel-header"><span className="feature-icon blue"><Icon name="user" /></span><div><h2>personal data</h2><p>Update your name, avatar and contact information.</p></div></div>
           <form onSubmit={savePersonalData} className="demo-form">
             <div className="profile-avatar-editor">
               <DemoPhoto imageKey={demoImageKey('profile')} alt="Image from your profile" fallback={previewInitials}
@@ -100,9 +100,9 @@ export function ProfilePage({
             </label>
             <label className="form-field">
               <span>Telephone / contact (optional)</span>
-              <input type="tel" maxLength={30} autoComplete="off" value={contactPhone} onChange={(event) => { setContactPhone(event.target.value); setNotice('') }} placeholder="Fictional number to test the interface" />
+              <input type="tel" maxLength={30} autoComplete="off" value={contactPhone} onChange={(event) => { setContactPhone(event.target.value); setNotice('') }} placeholder="Contact number" />
             </label>
-            <p className="form-hint">This profile is unique to all companies. Don't enter real personal data: the prototype uses local storage without authentication.</p>
+            <p className="form-hint">Your profile is saved in this browser and shared across your companies.</p>
             {error && <p className="form-message error" role="alert">{error}</p>}
             {notice && <p className="form-message success" role="status">{notice}</p>}
             <div className="form-actions"><button type="submit" className="button button-primary" disabled={busy}>{busy ? 'Guardando…' : "Save my profile"}</button></div>
@@ -139,7 +139,7 @@ export function ProfilePage({
         {currentBusiness && <div className="profile-membership-summary">
           <small>EN {currentBusiness.name.toUpperCase()}</small>
           <strong>{memberships[currentBusiness.id]?.jobTitle || 'Function not indicated'}</strong>
-          <span>Administrative holder (simulation)</span>
+          <span>Company owner</span>
         </div>}
         <div className="form-aside-note"><Icon name="shield" size={18}/><span>Changes stay in this browser. Shared access and server permissions are not connected.</span></div>
       </aside>

@@ -17,6 +17,7 @@ import type { InventoryMovement } from '../../data/demo/inventoryPolicy'
 import { SaleCatalogPicker } from './SaleCatalogPicker'
 import { accountSupportsDeclaredPayment } from '../../data/demo/financialAccountPolicy'
 import type { DemoFinancialAccount } from '../../data/demo/financialAccountPolicy'
+import { qrStatusLabels } from '../../data/demo/qrDemoPolicy'
 import type { DemoQrIntent } from '../../data/demo/qrDemoPolicy'
 import { QrDemoPanel } from './QrDemoPanel'
 
@@ -85,7 +86,7 @@ export function SalesPage({ business, items, locations, movements, sales, sessio
     </section>
     <div className="informational-note">
       <Icon name="shield" size={19}/>
-      <span><strong>Local simulation.</strong> Payments are recorded as declared by the operator, not verified in banks or in Mercado Pago. A sale takes stock only once. Cash collections are included in a cash register only when there is an open day for that location.</span>
+      <span>Payments are recorded as declared. Cash payments appear in the cash session open at that location.</span>
     </div>
     {notice && <p className="form-message success" role="status">{notice}</p>}
 
@@ -97,7 +98,7 @@ export function SalesPage({ business, items, locations, movements, sales, sessio
       onApproved={(saleId) => {
         setQrDetailId(null)
         setDetailId(saleId)
-        setNotice("SIMULATE approval completed. A single sale was created; no real money was received.")
+        setNotice("Sale recorded and inventory updated.")
       }}
       onCanceled={() => {
         setNotice("QR intent cancelled. No sale or stock was recorded.")
@@ -113,7 +114,7 @@ export function SalesPage({ business, items, locations, movements, sales, sessio
         {qrIntents.slice(0, visibleQrCount).map((intent) => <div className="qr-demo-entry" key={intent.id}>
           <div>
             <strong>{moneyDisplay(intent.amountCents)}</strong>
-            <small>{new Date(intent.createdAt).toLocaleString('en-GB')} · {intent.status === 'PENDIENTE' ? 'Pending' : intent.status === 'CANCELADO' ? 'Canceled' : 'Approved (simulated)'}</small>
+            <small>{new Date(intent.createdAt).toLocaleString('en-GB')} · {qrStatusLabels[intent.status]}</small>
           </div>
           <button type="button" className="button button-secondary"
             onClick={() => { setQrDetailId(intent.id); setDetailId(null); setCreating(false) }}>
@@ -136,7 +137,7 @@ export function SalesPage({ business, items, locations, movements, sales, sessio
       {shown.length === 0 ? <div className="sales-empty">
         <Icon name="receipt" size={34}/>
         <h3>{sales.length ? 'No results for that search' : 'No registered sales yet'}</h3>
-        <p>{sales.length ? 'Try another search.' : 'Register a test sale of goods or services from the "New Sale" button.'}</p>
+        <p>{sales.length ? 'Try another search.' : 'Select New sale to record your first sale.'}</p>
       </div> : <div className="sales-list">
         {shown.slice(0, visibleCount).map((sale) => <article className="sales-list-row" key={sale.id}>
           <span className="feature-icon blue"><Icon name="receipt" size={20}/></span>

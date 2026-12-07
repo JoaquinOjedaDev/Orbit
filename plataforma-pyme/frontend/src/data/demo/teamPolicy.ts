@@ -16,7 +16,7 @@ export const INVITATION_VALIDITY_DAYS = 7
 export function normalizeInviteInput(emailInput: string, role: InviteRole): { email: string; role: InviteRole } {
   const email = emailInput.trim().toLowerCase()
   if (email.length > 120 || email.length < 6 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    throw new Error('Enter a valid format email. For testing use a fictitious domain .invalid.')
+    throw new Error('Enter a valid email address.')
   }
   if (role !== 'ENCARGADO' && role !== 'TRABAJADOR') {
     throw new Error('You can only invite with role Manager or Worker.')

@@ -27,10 +27,10 @@ const EXHIBITION_DECISIONS_UI = EXHIBITION_UI &&
 const LAB_UI_ENABLED = !EXHIBITION_UI && import.meta.env.VITE_PYME_ENABLE_QR_DEMO_LAB === '1'
 const FINALIZE_QA_ENABLED = LAB_UI_ENABLED && import.meta.env.VITE_PYME_ENABLE_QR_FINALIZATION_QA === '1'
 const ACTIONS: { action: QrSimAction; label: string }[] = [
-  { action: 'APROBAR', label: 'Simulate approval' },
-  { action: 'RECHAZAR', label: 'Simulate rejection' },
-  { action: 'EXPIRAR', label: 'Simulate maturity' },
-  { action: 'INDETERMINAR', label: 'Simulate uncertain result' },
+  { action: 'APROBAR', label: 'Record approval' },
+  { action: 'RECHAZAR', label: 'Record decline' },
+  { action: 'EXPIRAR', label: 'Mark expired' },
+  { action: 'INDETERMINAR', label: 'Mark uncertain' },
 ]
 const pesos = (c: number) => new Intl.NumberFormat('en-AR', {
   style: 'currency', currency: 'ARS',
@@ -303,8 +303,8 @@ export function RealQrIntentPage({
         (exhibitionUnknown && (!retry || !exhibitionChecked))) return
     if (!retry) {
       const question = action === 'ACEPTAR'
-        ? 'SIMULAR acceptance of this QR? A fictitious sale will be recorded and the local stock will be discounted. Money will not move.'
-        : 'IMMUATE rejection? This QR will be closed without sale or stock movement.'
+        ? 'Record this sale and update stock? The QR cannot accept payments.'
+        : 'Decline this QR request? Sales and stock will stay unchanged.'
       if (!window.confirm(question)) return
       exhibitionPending.current = { action, key: crypto.randomUUID() }
     }
@@ -392,14 +392,14 @@ export function RealQrIntentPage({
     </div>
 
     <p className="e3-qr-warning" role="note">
-      {EXHIBITION_UI ? <><strong>EXHIBITION · NOT PAYABLE.</strong> Synthetic Orbit QR code. It is not linked to Mercado Pago and cannot accept payments. {EXHIBITION_DECISIONS_UI ? 'Acceptance or rejection is simulated exclusively from the administrative buttons.' : 'It does not generate orders, collections, sales or stock movements.'}</>
+      {EXHIBITION_UI ? <><strong>EXHIBITION · NOT PAYABLE.</strong> This QR reference cannot accept payments. {EXHIBITION_DECISIONS_UI ? 'Managers can record the outcome below.' : 'It does not generate orders, collections, sales or stock movements.'}</>
         : sharedQa?.enabled
         ? sharedOrder
           ? <><strong>MARKET PAYMENT · TEST STATE QR.</strong> Order assigned to our only box. Check the remote payment before selling.</>
           : <><strong>BOX QA SHARE.</strong> Create the order for this sale before displaying the collectable QR.</>
         : officialOrder
           ? <><strong>OFFICE ORDER · ONLY IN THE TEST ENVIRONMENT.</strong> This QR comes from Orders API and can be tested with trial buyer accounts. Do not use it to collect real funds. The QA sale is recorded separately after conciliation.</>
-          : <><strong>SIMULATION · NOT COBRABLE.</strong> the workspace QR only contains a fictitious reference. It is not a Payment Market order nor does it receive real money.</>}
+          : <><strong>QR REFERENCE · NOT PAYABLE.</strong> Record the outcome in Orbit.</>}
     </p>
     {!EXHIBITION_UI && !officialOrder && !sharedOrder && !sharedQa?.enabled && presentation && <div className={'e3-qr-explainer e3-qr-tone-'+presentation.tone} role="status">
       <strong>{presentation.title}</strong>
@@ -414,7 +414,7 @@ export function RealQrIntentPage({
           {EXHIBITION_UI ? 'EXHIBITION · NOT PAYABLE' : sharedOrder ? 'TEST shared box · '+sharedOrder.status : officialOrder ? 'Mercado Pago TEST · '+officialOrder.status : presentation?.title ?? 'QR status'}
         </div>
         {EXHIBITION_UI
-          ? <img src={intent.qr_png_data_uri} alt="Synthetic display QR code, not payable and without a payment provider" className="e3-qr-image" width="320" height="320"/>
+          ? <img src={intent.qr_png_data_uri} alt="Non-payable QR preview" className="e3-qr-image" width="320" height="320"/>
           : sharedOrder?.qr_png_data_uri
           ? <img src={sharedOrder.qr_png_data_uri} alt="C.L.R. Static single box TEST with associated order" className="e3-qr-image" width="320" height="320"/>
           : officialOrder?.qr_png_data_uri
@@ -423,7 +423,7 @@ export function RealQrIntentPage({
               className="e3-qr-image" width="320" height="320"/>
           : !officialOrder && !sharedQa?.enabled
             ? <img src={intent.qr_png_data_uri}
-                alt="Fictificant ID QR , not collectable"
+                alt="Non-payable QR reference"
                 className="e3-qr-image" width="320" height="320"/>
             : <p role="status">No collectable order: prepare a TEST charge for this sale.</p>}
         <strong className="e3-qr-not-payable">
@@ -450,19 +450,19 @@ export function RealQrIntentPage({
         </div>
         {EXHIBITION_DECISIONS_UI && isManager && displayStatus === 'ESPERANDO_PAGO' &&
           <div className="e3-qr-finalize" aria-label="Fictuous decision of QR">
-            <strong>Internal Simulation · No real money</strong>
-            <p>These buttons do not charge for Mercado Pago. An acceptance records a fictitious sale; rejection does not discount stock.</p>
+            <strong>Record QR outcome</strong>
+            <p>Recording the sale updates inventory. Declining closes the QR request.</p>
             {!exhibitionUnknown ? <div className="e3-qr-buttons">
               <button type="button" className="real-auth-primary" disabled={busy}
                 onClick={() => void decideExhibition('ACEPTAR')}>
-                {busy ? 'Processing…' : 'Simulate acceptance'}
+                {busy ? 'Processing…' : 'Record sale'}
               </button>
               <button type="button" className="real-auth-secondary" disabled={busy}
                 onClick={() => void decideExhibition('RECHAZAR')}>
-                Simulate rejection
+                Record decline
               </button>
             </div> : <>
-              <p role="alert">Uncertain result. Consult QR before repeating the simulation.</p>
+              <p role="alert">The outcome is uncertain. Check the QR status before retrying.</p>
               <button type="button" className="real-auth-secondary" disabled={busy}
                 onClick={() => void refresh()}>Check original status</button>
               {exhibitionChecked && exhibitionPending.current &&
@@ -474,7 +474,7 @@ export function RealQrIntentPage({
           </div>}
         {EXHIBITION_DECISIONS_UI && intent.status === 'RECHAZADA' &&
           <p className="e3-qr-warning" role="status">
-            <strong>Fictional rejection registered.</strong> No sale was created or stock discounted.
+            <strong>Decline recorded.</strong> No sale was created or stock discounted.
           </p>}
       </div>
       <div className="e3-qr-details">
@@ -531,7 +531,7 @@ export function RealQrIntentPage({
             <h2>Market Official payment · TEST</h2>
             <span className="e3-qr-test-pill">WITHOUT PRODUCTION</span>
           </div>
-          <p>Separates the fictitious QR from an official test order. The amount and items remain frozen from the POS; credentials are used exclusively in FastAPI.</p>
+          <p>Create a separate test order using the saved amount and items.</p>
           {officialConnection && !officialConnection.enabled &&
             <p role="note">The backend is not yet configured to connect with the TEST provider. remains available without that connection.</p>}
           {officialConnection?.enabled && officialConnection.status!=='ACTIVA' &&
@@ -591,9 +591,9 @@ export function RealQrIntentPage({
               <p role="alert">The order is refunded in TEST. Check the voucher and inventory compensation if there was a sale.</p>}
           </>}
         </section>}
-        {!sharedQa?.enabled && !officialOrder && LAB_UI_ENABLED && isManager && <div className="e3-qr-lab" aria-label="Fiction collection laboratory">
-          <h2>QR Laboratory · Tests only</h2>
-          <p><strong>This lab does NOT validate a payment Mercado Pago.</strong> Only changes the workspace status of the attempt and records an audited event. It does not create sales or modify stock.</p>
+        {!sharedQa?.enabled && !officialOrder && LAB_UI_ENABLED && isManager && <div className="e3-qr-lab" aria-label="QR outcome controls">
+          <h2>Record QR outcome</h2>
+          <p>These controls record an outcome without confirming payment, recording a sale or changing stock.</p>
           {intent.status === 'ESPERANDO_PAGO' || intent.status === 'INDETERMINADA'
             ? <div className="e3-qr-lab-actions">
               {!uncertain && ACTIONS.filter(row =>
@@ -613,12 +613,12 @@ export function RealQrIntentPage({
                 </button>
               </>}
             </div>
-            : <p role="status">The attempt is already resolved; new transitions cannot be simulated.</p>}
+            : <p role="status">This request is closed.</p>}
         </div>}
         {!sharedQa?.enabled && !officialOrder && FINALIZE_QA_ENABLED && isManager && intent.status === 'APROBADA_DEMO' &&
           <section className="e3-qr-finalize" aria-label="Register sale QA">
             <h2>Confirm test sale</h2>
-            <p>Payment was approved by the simulator only. This button records ONE sale in PostgreSQL QA and accounts stock transactionally, without moving real money.</p>
+            <p>Confirmation records the sale once and updates stock. The QR cannot receive funds.</p>
             <button type="button" className="real-auth-primary" disabled={busy || saleOutcomeUnknown}
               onClick={()=>void finalizeDemoSale()}>
               {busy ? 'Saving...' : 'Register sale QA and discount stock'}
@@ -633,7 +633,7 @@ export function RealQrIntentPage({
         {intent.status === 'REQUIERE_REVISION' &&
           <p className="e3-qr-warning" role="alert"><strong>It requires revision:</strong> The stock, headquarters or catalog must be checked. There was no partial debit.</p>}
         {intent.status === 'FINALIZADA' && <section className="e3-qr-finalize" aria-label="QA sale confirmed">
-          <h2>{EXHIBITION_DECISIONS_UI ? 'Fictificate acceptance registered' : 'Test sale confirmed'}</h2>
+          <h2>{EXHIBITION_DECISIONS_UI ? 'Sale recorded' : 'Test sale confirmed'}</h2>
           <p><strong>QA registration, not real money.</strong> The voucher is linked to this QR. You cannot register another sale with the same intent.</p>
           {receipt ? <div>
               <p>Receipt: <code>{recordReference(receipt.id)}</code></p>
@@ -644,7 +644,7 @@ export function RealQrIntentPage({
                 <div className="e3-qr-receipt-body" aria-label="Detail of the QA voucher">
                   <p><strong>Date:</strong> {new Date(receipt.created_at).toLocaleString('en-GB')}</p>
                   <p><strong>Sales ID:</strong> <code>{recordReference(receipt.id)}</code></p>
-                  <p><strong>Fictifical reference:</strong> <code>{receipt.payments[0]?.reference}</code></p>
+                  <p><strong>QR reference:</strong> <code>{receipt.payments[0]?.reference}</code></p>
                   <div className="e3-qr-receipt-lines">
                     {receipt.lines.map(line=><div className="e3-qr-receipt-line" key={line.id}>
                       <span>{line.description_snapshot} · {qty(line.quantity_milli)} {line.unit_snapshot} × {pesos(line.unit_price_cents)}</span>
@@ -668,13 +668,13 @@ export function RealQrIntentPage({
         </button>}
         <div className="e3-qr-history">
           <h2>History of events</h2>
-          <p>{EXHIBITION_DECISIONS_UI ? 'History of exhibition and fictional decisions. No event credits money.' : EXHIBITION_UI ? 'History of exhibition references. It does not represent payments, approvals or sales.' : 'Server records, sorted by sequence. No event represents external accreditation.'}</p>
+          <p>{EXHIBITION_DECISIONS_UI ? 'History of QR references and recorded outcomes.' : EXHIBITION_UI ? 'History of exhibition references. It does not represent payments, approvals or sales.' : 'Server records, sorted by sequence. No event represents external accreditation.'}</p>
           {events.length === 0 ? <p>There are no events registered for this attempt yet.</p> :
             <ol>{events.map(e=><li key={e.id}>
               <strong>{EXHIBITION_UI && e.action === 'CREAR' ? 'GENERATION EXHIBITION' : EXHIBITION_UI && e.action === 'CANCELAR' ? 'CLOSING EXHIBITION' :
-                EXHIBITION_DECISIONS_UI && e.action === 'APROBAR' ? 'SIMULAR ACCEPTANCE' :
-                EXHIBITION_DECISIONS_UI && e.action === 'RECHAZAR' ? 'SIMULAR RECHAZO' :
-                EXHIBITION_DECISIONS_UI && e.action === 'FINALIZAR' ? 'FICTICIA SALE' : e.action}</strong> · {EXHIBITION_UI && e.action === 'CREAR' ? 'REFERENCE NOT PAYABLE' : e.from_status + ' → ' + e.to_status}
+                EXHIBITION_DECISIONS_UI && e.action === 'APROBAR' ? 'APPROVAL RECORDED' :
+                EXHIBITION_DECISIONS_UI && e.action === 'RECHAZAR' ? 'DECLINE RECORDED' :
+                EXHIBITION_DECISIONS_UI && e.action === 'FINALIZAR' ? 'SALE RECORDED' : e.action}</strong> · {EXHIBITION_UI && e.action === 'CREAR' ? 'REFERENCE NOT PAYABLE' : englishLabel(e.from_status) + ' → ' + qrStatusPresentation(e.to_status).title}
               <small>{new Date(e.created_at).toLocaleString('en-GB')} · Evento {e.sequence}</small>
             </li>)}</ol>}
         </div>
@@ -701,9 +701,9 @@ export function RealQrIntentPage({
         </div>
         {intent.notes && <p className="e3-qr-note"><strong>Internal Note:</strong> {intent.notes}</p>}
         <p className="e3-qr-footnote">{EXHIBITION_UI
-          ? (EXHIBITION_DECISIONS_UI ? 'Non-payable and disconnected QR from Mercado Pago. Only fictitious acceptance by button can register an internal sale and discount stock; rejection only closes the QR.' :
-              'Informational only display. Name, quantity, price and amounts are a PostgreSQL snapshot. The QR contains only a fictitious reference, cannot be paid and does not generate sale or inventory movement. To register a sale use the POS\'s stated payments.')
-          : 'The images are currently viewed from the catalogue; name, quantity, price and amounts belong to the original snapshot. B3\'s lab records fictitious results. Closing B4, available only in disposable QA, creates an internal sale; Mercado Pago does not credit funds.'}</p>
+          ? (EXHIBITION_DECISIONS_UI ? 'The QR cannot accept payments. Record the sale to update stock, or decline to close the request.' :
+              'The QR shows the saved items and total. It cannot accept payment. To register a sale use the POS\'s stated payments.')
+          : 'The items and amounts come from the original record. Confirm the sale separately to update stock.'}</p>
       </div>
     </div>}
   </section>

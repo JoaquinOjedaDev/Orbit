@@ -1,6 +1,6 @@
 /**
  * E1-D1 — Intención visual QR (no escaneable, sin API financiera).
- * No representa pago verificado. No crea una Sale hasta la simulación explícita.
+ * A sale is created only when the operator records it.
  */
 import { normalizeSaleInput, saleAmounts } from './salePolicy.ts'
 import type { SaleInput } from './salePolicy.ts'
@@ -20,8 +20,8 @@ export type DemoQrIntent = {
 }
 
 export const qrStatusLabels: Record<QrDemoStatus, string> = {
-  PENDIENTE: 'Outstanding (no charge)',
-  SIMULADO_APROBADO: 'SIMULATED Approved (no real money)',
+  PENDIENTE: 'Pending',
+  SIMULADO_APROBADO: 'Recorded',
   CANCELADO: 'Canceled',
 }
 

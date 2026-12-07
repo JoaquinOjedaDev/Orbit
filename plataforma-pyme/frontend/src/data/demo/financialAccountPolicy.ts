@@ -69,7 +69,7 @@ export function normalizeFinancialAccountInput(input: FinancialAccountInput): Fi
   const holder = safeText(input.holder, 'Reference holder', 90)
   const notes = safeText(input.notes, 'Notes', 350)
   const alias = safeText(input.alias, 'Alias', 20).toLowerCase()
-  const identifier = safeText(input.identifier, 'Sample bank or wallet identifier', 22).replace(/\s/g, '')
+  const identifier = safeText(input.identifier, 'Bank or wallet reference', 22).replace(/\s/g, '')
   if (alias && !/^[a-z0-9][a-z0-9.-]{4,18}[a-z0-9]$/.test(alias)) {
     throw new Error('The example alias must have 6 to 20 characters: letters, numbers, points or dashes.')
   }
@@ -77,7 +77,7 @@ export function normalizeFinancialAccountInput(input: FinancialAccountInput): Fi
     throw new Error('The example CBU/CVU must contain 22 digits without spaces.')
   }
   if (!alias && !identifier) {
-    throw new Error('Please indicate at least one alias or a fictitious CBU/CVU to identify the account.')
+    throw new Error('Enter an alias or CBU/CVU to identify the account.')
   }
   return { label, kind: input.kind, channel: input.channel, institution, holder, alias, identifier, notes }
 }

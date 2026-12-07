@@ -105,7 +105,27 @@ export function withMonthlyHistory(snapshot: DemoSnapshot, businesses: DemoBusin
       if (account.alias.endsWith('.demo')) account.alias = domains[company].replaceAll('-', '') + '.pay'
       if (['Harbor Coffee', 'Northside Goods', 'Bright Studio'].includes(account.holder)) account.holder = business.name
     }
-    // Clean only system-generated prose. Technical IDs and wire enums are deliberately stable.
+    // Upgrade the original bundled copy without changing notes entered by the user.
+    const oldCopy = new Map([
+      ['Sample item for exploring the complete business workflow.', 'Available at ' + business.name + '.'],
+      ['Fictional demo data.', ''],
+      ['Fictional data.', ''],
+      ['Sample supplier. No messages or payments are sent.', 'Contact the supplier for lead times.'],
+      ['Simulated QR approval. No real payment.', 'QR payment recorded.'],
+      ['Sample customer sale.', 'Customer sale.'],
+      ['Fictional operating expense.', 'Daily operating cost.'],
+    ])
+    for (const supplier of Object.values(next.suppliersById)) {
+      if (supplier.businessId !== businessId || !managed(supplier.id)) continue
+      if (supplier.address === 'Fictional wholesale depot') {
+        supplier.address = ['14 Roastery Lane', '28 Cedar Avenue', '11 Foundry Lane'][company]
+      }
+      for (const promotion of supplier.promotions) {
+        if (promotion.benefit === 'Sample offer: 5% off orders above ARS 150,000. Not applied automatically.') {
+          promotion.benefit = '5% off orders above ARS 150,000. Apply at purchase.'
+        }
+      }
+    }
     for (const map of [next.catalogItemsById, next.suppliersById, next.purchasesById,
       next.salesById, next.expensesById, next.financialAccountsById, next.qrIntentsById]) {
       for (const row of Object.values(map)) {
@@ -114,7 +134,7 @@ export function withMonthlyHistory(snapshot: DemoSnapshot, businesses: DemoBusin
           if (field in row) {
             const record = row as unknown as Record<string, unknown>
             if (typeof record[field] === 'string') {
-              record[field] = record[field].replace(/\bdemo\b\s*/gi, '').replace(/\s+\./g, '.').trim()
+              record[field] = oldCopy.get(record[field]) ?? record[field]
             }
           }
         }
@@ -126,7 +146,9 @@ export function withMonthlyHistory(snapshot: DemoSnapshot, businesses: DemoBusin
       }
     }
     for (const intent of Object.values(next.qrIntentsById).filter(row => row.businessId === businessId && managed(row.id))) {
-      if (intent.input.notes.includes('QR DEMO')) intent.input.notes = 'QR checkout saved locally.'
+      if (intent.input.notes === 'Sample QR simulation. No real payment.') {
+        intent.input.notes = 'QR payment reference.'
+      }
       for (const payment of intent.input.payments) {
         if (payment.financialAccountLabelSnapshot === 'Demo Wallet') payment.financialAccountLabelSnapshot = 'Mercado Pago Wallet'
       }

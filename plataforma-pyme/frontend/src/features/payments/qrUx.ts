@@ -9,14 +9,14 @@ export type QrStatusPresentation = {
 }
 const LABELS: Record<QrStatus, QrStatusPresentation> = {
   ESPERANDO_PAGO: {
-    title: 'Pending simulation', tone: 'pending',
-    description: 'The test code is generated, but no approvals have been registered yet.',
-    nextStep: 'Simulate the result in the authorized laboratory or cancel this attempt.',
+    title: 'Pending', tone: 'pending',
+    description: 'A QR reference is ready. The outcome is pending.',
+    nextStep: 'Record an outcome or cancel this request.',
   },
   APROBADA_DEMO: {
-    title: 'Approved in laboratory', tone: 'pending',
-    description: 'The lab indicated a fictitious approval. There is still no sale or debit of inventory.',
-    nextStep: 'If you work on a disposable QA base, you will register the trial sale.',
+    title: 'Approval recorded', tone: 'pending',
+    description: 'Approval has been recorded. The sale is awaiting confirmation.',
+    nextStep: 'Confirm the sale to update inventory.',
   },
   FINALIZADA: {
     title: 'QA sale confirmed', tone: 'success',
@@ -25,26 +25,26 @@ const LABELS: Record<QrStatus, QrStatusPresentation> = {
   },
   REQUIERE_REVISION: {
     title: 'Review required', tone: 'warning',
-    description: 'The fictitious approval could not become an internal sale. No stock was deducted.',
+    description: 'The sale could not be recorded. No stock was deducted.',
     nextStep: 'Check catalogue, location and availability; do not re-generate a sale from this QR.',
   },
   INDETERMINADA: {
-    title: 'Resultado incierto', tone: 'warning',
-    description: 'The laboratory has not yet had a definitive result.',
-    nextStep: 'Check status and events before re-simulating.',
+    title: 'Outcome uncertain', tone: 'warning',
+    description: 'The outcome is still unresolved.',
+    nextStep: 'Check status and events before retrying.',
   },
   RECHAZADA: {
-    title: 'Rejected in laboratory', tone: 'neutral',
-    description: 'The simulation ended up being rejected.',
+    title: 'Declined', tone: 'neutral',
+    description: 'The outcome was recorded as declined.',
     nextStep: 'For another operation, create a new QR from the POS.',
   },
   CANCELADA: {
-    title: 'QR cancelado', tone: 'neutral',
+    title: 'QR canceled', tone: 'neutral',
     description: 'The attempt was cancelled.',
     nextStep: 'For another operation, create a new QR from the POS.',
   },
   EXPIRADA: {
-    title: 'QR vencido', tone: 'neutral',
+    title: 'QR expired', tone: 'neutral',
     description: "The deadline for this workspace QR ended without a valid approval.",
     nextStep: 'For another operation, create a new QR from the POS.',
   },

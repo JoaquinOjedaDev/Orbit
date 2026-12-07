@@ -7,15 +7,15 @@ import { withMonthlyHistory } from './monthlyHistory.ts'
 // Keep these IDs stable so existing browser data and bookmarks remain usable.
 export const sampleBusinesses: DemoBusiness[] = [
   { id: 'walos-demo', name: 'Harbor & Finch Coffee', category: 'Coffee roasting and café', kind: 'PRODUCTOS',
-    description: 'A fictional neighborhood café selling roasted coffee, pastries, and brewing supplies.',
+    description: 'A neighborhood café selling roasted coffee, pastries, and brewing supplies.',
     slogan: 'Good coffee, every day.', taxId: '', initials: 'HF', accent: 'mint', source: 'fixture',
     founderUserId: 'demo-user', administrativeOwnerUserId: 'demo-user' },
   { id: 'comercio-demo', name: 'Northline Outfitters', category: 'Home and outdoor retail', kind: 'PRODUCTOS',
-    description: 'A fictional independent shop with everyday homewares and outdoor essentials.',
+    description: 'An independent shop with everyday homewares and outdoor essentials.',
     slogan: 'Useful things, thoughtfully chosen.', taxId: '', initials: 'NO', accent: 'blue', source: 'fixture',
     founderUserId: 'demo-user', administrativeOwnerUserId: 'demo-user' },
   { id: 'servicios-demo', name: 'Juniper & Ink', category: 'Design and print services', kind: 'MIXTO',
-    description: 'A fictional creative studio combining design services with printed products.',
+    description: 'A creative studio combining design services with printed products.',
     slogan: 'From first idea to finished print.', taxId: '', initials: 'JI', accent: 'violet', source: 'fixture',
     founderUserId: 'demo-user', administrativeOwnerUserId: 'demo-user' },
 ]
@@ -77,8 +77,8 @@ function withStarterRecords(snapshot: DemoSnapshot, now: Date): DemoSnapshot {
       id: id('demo-catalog-'), businessId, name, kind: kind ?? (index === 0 ? 'ELABORADO' : 'REVENTA'),
       category: kind === 'SERVICIO' ? 'Creative services' : kind === 'INSUMO' ? 'Materials' : business.category,
       sku: ['HC', 'NG', 'BS'][index] + '-' + String(number + 1).padStart(3, '0'),
-      unit: kind === 'SERVICIO' ? 'SERVICIO' : 'UNIDAD', description: 'Sample item for exploring the complete business workflow.',
-      observations: 'Fictional demo data.', sellable: kind !== 'INSUMO', priceCents: kind === 'INSUMO' ? null : priceCents,
+      unit: kind === 'SERVICIO' ? 'SERVICIO' : 'UNIDAD', description: 'Available at ' + business.name + '.',
+      observations: '', sellable: kind !== 'INSUMO', priceCents: kind === 'INSUMO' ? null : priceCents,
       referenceCostCents: cost, status: 'ACTIVO', createdAt, updatedAt: createdAt,
     }))
     for (const item of items) next.catalogItemsById[item.id] = item
@@ -86,11 +86,11 @@ function withStarterRecords(snapshot: DemoSnapshot, now: Date): DemoSnapshot {
       id: id('demo-supplier-'), businessId, name, offerings: number ? 'Packaging and operating supplies' : business.category,
       contactPerson: number ? 'Taylor Reed' : 'Jordan Ellis', phone: '', whatsapp: '',
       email: 'orders@' + ['summit', 'fieldwork', 'papermill'][index] + (number ? '-supplies' : '') + '.example.invalid',
-      address: 'Fictional wholesale depot', mapsUrl: '', website: '', instagram: '',
+      address: ['14 Roastery Lane', '28 Cedar Avenue', '11 Foundry Lane'][index], mapsUrl: '', website: '', instagram: '',
       paymentMethods: ['TRANSFERENCIA', 'EFECTIVO'] as ('TRANSFERENCIA' | 'EFECTIVO')[],
       promotions: [{ id: id('demo-promo-'), days: [1, 3], paymentMethod: 'TRANSFERENCIA' as const,
-        benefit: 'Sample offer: 5% off orders above ARS 150,000. Not applied automatically.' }],
-      notes: 'Sample supplier. No messages or payments are sent.', status: 'ACTIVO' as const, createdAt, updatedAt: createdAt,
+        benefit: '5% off orders above ARS 150,000. Apply at purchase.' }],
+      notes: 'Contact the supplier for lead times.', status: 'ACTIVO' as const, createdAt, updatedAt: createdAt,
     }))
     for (const supplier of suppliers) next.suppliersById[supplier.id] = supplier
     const bankId = id('demo-financial-account-'), walletId = id('demo-financial-account-')
@@ -152,7 +152,7 @@ function withStarterRecords(snapshot: DemoSnapshot, now: Date): DemoSnapshot {
           financialAccountId: bankId, financialAccountLabelSnapshot: 'Operating Account' }]
       return { id: id('demo-sale-'), requestId: id('demo-sale-request-'), businessId, locationId: shopId,
         lines, subtotalCents: totalCents, discountCents: 0, totalCents, payments: paid,
-        notes: payments === 'wallet' ? 'Simulated QR approval. No real payment.' : 'Sample customer sale.',
+        notes: payments === 'wallet' ? 'QR payment recorded.' : 'Customer sale.',
         createdAt: at(daysAgo, payments === 'wallet' ? 12 : 11), status: 'REGISTRADA_DEMO',
         cashSessionId: payments === 'wallet' ? null : daysAgo ? yesterday.id : today.id }
     }
@@ -165,7 +165,7 @@ function withStarterRecords(snapshot: DemoSnapshot, now: Date): DemoSnapshot {
       locationId: shopId, category: daysAgo ? 'TRANSPORTE' : 'INSUMOS',
       description: daysAgo ? 'Local delivery fee' : 'Daily cleaning supplies', amountCents: 150000,
       paymentMethod: 'EFECTIVO', financialAccountId: null, financialAccountLabelSnapshot: null,
-      notes: 'Fictional operating expense.', cashSessionId: daysAgo ? yesterday.id : today.id, createdAt: at(daysAgo, 13) })
+      notes: 'Daily operating cost.', cashSessionId: daysAgo ? yesterday.id : today.id, createdAt: at(daysAgo, 13) })
     const oldExpense = expense(1), newExpense = expense(0)
     for (const entry of [oldExpense, newExpense]) next.expensesById[entry.id] = entry
     const expected = yesterday.openingCashCents + priorSale.totalCents - oldExpense.amountCents
@@ -197,7 +197,7 @@ function withStarterRecords(snapshot: DemoSnapshot, now: Date): DemoSnapshot {
         quantityMilli: 1000, unitPriceCents: physical[0].priceCents! }], discountCents: 0,
         payments: [{ method: 'MERCADO_PAGO_DECLARADO', amountCents: physical[0].priceCents!,
           financialAccountId: walletId, financialAccountLabelSnapshot: 'Demo Wallet' }],
-        notes: 'Sample QR simulation. No real payment.' }
+        notes: 'QR payment reference.' }
       next.qrIntentsById[intentId] = { id: intentId, requestId: id('demo-qr-request-'),
         saleRequestId: status === 'SIMULADO_APROBADO' ? qrSale.requestId : id('demo-sale-request-'),
         businessId, input, amountCents: physical[0].priceCents!, status,

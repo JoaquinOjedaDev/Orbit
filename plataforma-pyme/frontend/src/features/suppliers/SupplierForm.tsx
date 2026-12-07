@@ -114,7 +114,7 @@ export function SupplierForm({
             <input type="email" maxLength={120} value={draft.email} onChange={(e) => set('email', e.target.value)} placeholder="ventas@ejemplo.invalid"/>
           </label>
           <label className="form-field"><span>Address or reference (optional)</span>
-            <input maxLength={160} value={draft.address} onChange={(e) => set('address', e.target.value)} placeholder="Fictificate supplier reference"/>
+            <input maxLength={160} value={draft.address} onChange={(e) => set('address', e.target.value)} placeholder="Supplier address"/>
           </label>
           <label className="form-field"><span>Google Maps Link (optional)</span>
             <input type="url" maxLength={2048} value={draft.mapsUrl} onChange={(e) => set('mapsUrl', e.target.value)} placeholder="https://maps.app.goo.gl/..."/>
