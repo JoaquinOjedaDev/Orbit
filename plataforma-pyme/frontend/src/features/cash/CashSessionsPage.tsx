@@ -109,14 +109,14 @@ export function CashSessionsPage({ business, locations, sessions, sales, expense
             : 'The opening records the initial physical background. Digital media is independent.'}
         </p>
         <div className="form-actions"><button type="submit" disabled={busy || Boolean(openAtSelected)} className="button button-primary">
-          <Icon name="plus" size={17}/>{busy ? 'Guardando…' : "Open Box"}
+          <Icon name="plus" size={17}/>{busy ? 'Saving…' : "Open Box"}
         </button></div>
       </form>
     </section>
 
     <section className="form-panel cash-history">
       <div className="business-section-heading"><div><Icon name="wallet" size={21}/><h2>Open days</h2></div>
-        <span>{openSessions.length} activas</span></div>
+        <span>{openSessions.length} active</span></div>
       {openSessions.length ? <div className="cash-session-grid">{openSessions.map(session => {
         const summary = totals(session)
         return <article key={session.id} className="cash-session-card">
@@ -178,7 +178,7 @@ export function CashSessionsPage({ business, locations, sessions, sales, expense
           }
         })()}
         <div className="form-actions"><button type="submit" className="button button-primary" disabled={busy}>
-          <Icon name="shield" size={17}/>{busy ? 'Cerrando…' : "Confirm closing and saving cash count"}
+          <Icon name="shield" size={17}/>{busy ? 'Closing…' : "Confirm closing and saving cash count"}
         </button></div>
       </form>
     </section>}

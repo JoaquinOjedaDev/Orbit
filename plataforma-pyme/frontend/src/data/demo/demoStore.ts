@@ -1142,7 +1142,7 @@ function load(): DemoSnapshot {
         if (!validQrDemoIntent(rawQr) || !state.businessesById[rawQr.businessId] ||
             state.qrIntentsById[rawQr.id] || seenRequests.has(rawQr.requestId) ||
             seenSaleRequests.has(rawQr.saleRequestId) ||
-            (counts.get(rawQr.businessId) ?? 0) >= 100) continue
+            (counts.get(rawQr.businessId) ?? 0) >= 300) continue
         const loc = rawQr.input.locationId ? state.locationsById[rawQr.input.locationId] : null
         if (loc && loc.businessId !== rawQr.businessId) continue
         if (rawQr.input.locationId !== null && !loc) continue
@@ -1552,8 +1552,8 @@ export const demoGateway = {
         Object.values(state.salesById).some(s => s.requestId === saleRequestId)) {
       throw new Error('This sales identifier is already booked.')
     }
-    if (listDemoQrIntents(state, businessId).length >= 100) {
-      throw new Error("Limit of 100 QR intentions per company.")
+    if (listDemoQrIntents(state, businessId).length >= 300) {
+      throw new Error('Limit of 300 QR payment requests per company.')
     }
     const normalized = normalizeQrSaleInput(input)
     const location = normalized.locationId ? locationOfBusiness(businessId, normalized.locationId) : null

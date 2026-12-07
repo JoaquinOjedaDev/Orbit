@@ -98,7 +98,7 @@ export function DemoImagePicker({ imageKey, label }: { imageKey: string; label: 
       <div className="demo-image-picker-buttons">
         <button type="button" className="button button-secondary demo-image-picker-label" disabled={busy}
           onClick={() => fileRef.current?.click()}>
-          <Icon name="plus" size={16}/>{busy ? 'Processing…' : 'Elegir imagen'}
+          <Icon name="plus" size={16}/>{busy ? 'Processing…' : 'Choose image'}
         </button>
         <input ref={fileRef} disabled={busy} type="file" accept="image/jpeg,image/png,image/webp"
           className="demo-image-picker-file" tabIndex={-1} onChange={(event) => void upload(event)}/>

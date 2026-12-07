@@ -31,6 +31,7 @@ export function ExpensesPage({ business, locations, expenses, snapshot }: {
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [query, setQuery] = useState('')
+  const [visibleCount, setVisibleCount] = useState(100)
   const [methodFilter, setMethodFilter] = useState('TODOS')
   const accounts = listDemoFinancialAccounts(snapshot, business.id)
   const sum = expenses.reduce((total, entry) => total + entry.amountCents, 0)
@@ -131,7 +132,7 @@ export function ExpensesPage({ business, locations, expenses, snapshot }: {
         <div className="form-actions"><button type="button" disabled={busy} className="button button-secondary"
           onClick={() => setFormOpen(false)}>Cancel</button>
           <button type="submit" className="button button-primary" disabled={busy}>
-            <Icon name="receipt" size={17}/>{busy ? 'Guardando…' : "Register expenditure"}
+            <Icon name="receipt" size={17}/>{busy ? 'Saving…' : "Register expenditure"}
           </button>
         </div>
       </form>
@@ -139,7 +140,7 @@ export function ExpensesPage({ business, locations, expenses, snapshot }: {
 
     <section className="form-panel cash-history">
       <div className="business-section-heading"><div><Icon name="receipt" size={21}/><h2>Expenditure history</h2></div>
-        <span>{filtered.length} de {expenses.length}</span></div>
+        <span>{Math.min(filtered.length, visibleCount)} shown of {filtered.length}</span></div>
       <div className="cash-filters">
         <label className="form-field"><span>Search for concept or description</span><input type="search" value={query}
           onChange={e => setQuery(e.target.value)} placeholder="Find expenses..."/></label>
@@ -148,7 +149,7 @@ export function ExpensesPage({ business, locations, expenses, snapshot }: {
           {Object.entries(expensePaymentLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
         </select></label>
       </div>
-      {filtered.length ? <div className="cash-entry-list">{filtered.slice(0, 100).map((entry) => <article key={entry.id} className="cash-entry">
+      {filtered.length ? <div className="cash-entry-list">{filtered.slice(0, visibleCount).map((entry) => <article key={entry.id} className="cash-entry">
         <span className="feature-icon blue"><Icon name="wallet"/></span>
         <div><strong>{entry.description}</strong><small>{entry.paidOn} · {expenseCategories[entry.category]} · {expensePaymentLabels[entry.paymentMethod]}</small>
           <small>{locations.find(l => l.id === entry.locationId)?.name ?? 'Gasto general'} · {entry.cashSessionId ? 'Cash-in-cash' : 'No box movement'} · {new Date(entry.createdAt).toLocaleString('en-GB')}</small>
@@ -159,7 +160,7 @@ export function ExpensesPage({ business, locations, expenses, snapshot }: {
         <h3>{expenses.length ? 'No results for these filters' : 'No expenses yet'}</h3>
         <p>The company's discharges will appear here, without affecting the inventory.</p>
       </div>}
-      {filtered.length > 100 && <p className="inventory-limit">Showing 100, use the search engine.</p>}
+      {filtered.length > visibleCount && <button type="button" className="button button-secondary" onClick={() => setVisibleCount(count => count + 100)}>Show older expenses</button>}
     </section>
   </>
 }

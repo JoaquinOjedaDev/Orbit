@@ -6,11 +6,14 @@ import { cashSessionTotals } from '../src/data/demo/cashPolicy.ts'
 
 const key = 'assistant-pyme.e1a2.demo.v1'
 let moduleNumber = 0
-async function openDemo(saved) {
+async function openDemo(saved, quotaBytes = Infinity) {
   const values = new Map(saved ? [[key, JSON.stringify(saved)]] : [])
   globalThis.window = { localStorage: {
     getItem: name => values.get(name) ?? null,
-    setItem: (name, value) => values.set(name, value),
+    setItem: (name, value) => {
+      if (2 * (name.length + value.length) > quotaBytes) throw new DOMException('Storage limit reached', 'QuotaExceededError')
+      values.set(name, value)
+    },
   } }
   const module = await import('../src/data/demo/demoStore.ts?test=' + (++moduleNumber))
   return { ...module, saved: () => JSON.parse(values.get(key)) }
@@ -23,20 +26,66 @@ test('three distinct businesses have a complete, linked sample workflow', async 
     ['Harbor & Finch Coffee', 'Northline Outfitters', 'Juniper & Ink'])
   for (const [index, business] of sampleBusinesses.entries()) {
     assert.equal(demo.listDemoLocations(snapshot, business.id).length, 2)
-    assert.equal(demo.listDemoCatalog(snapshot, business.id).length, 12)
+    assert.equal(demo.listDemoCatalog(snapshot, business.id).length, 20)
     assert.equal(demo.listDemoSuppliers(snapshot, business.id).length, 2)
-    assert.equal(demo.listDemoPurchases(snapshot, business.id).length, 8)
-    assert.equal(demo.listDemoSales(snapshot, business.id).length, [153, 123, 93][index])
-    assert.equal(demo.listDemoExpenses(snapshot, business.id).length, 62)
-    assert.equal(demo.listDemoCashSessions(snapshot, business.id).length, 31)
+    assert.equal(demo.listDemoPurchases(snapshot, business.id).length, 17)
+    assert.equal(demo.listDemoSales(snapshot, business.id).length, [453, 363, 273][index])
+    assert.equal(demo.listDemoExpenses(snapshot, business.id).length, 182)
+    assert.equal(demo.listDemoCashSessions(snapshot, business.id).length, 91)
     assert.equal(demo.listDemoFinancialAccounts(snapshot, business.id).length, 2)
     assert.equal(demo.listDemoTeamMembers(snapshot, business.id).length, 3)
     assert.ok(demo.listDemoTeamMembers(snapshot, business.id).every(member => member.displayName?.includes(' ')))
     assert.ok(demo.listDemoQrIntents(snapshot, business.id).length > 3)
-    assert.ok(new Set(demo.listDemoSales(snapshot, business.id).map(sale => sale.createdAt.slice(0, 10))).size >= 30)
+    assert.ok(new Set(demo.listDemoSales(snapshot, business.id).map(sale => sale.createdAt.slice(0, 10))).size >= 90)
     assert.ok(demo.listDemoInventoryMovements(snapshot, business.id).length > 0)
   }
   assert.equal(demo.listDemoCatalog(snapshot, 'unknown-business').length, 0)
+})
+
+test('extending a saved month preserves every prior record and uses its original dates', async () => {
+  const { withMonthlyHistory } = await import('../src/data/demo/monthlyHistory.ts')
+  const current = await openDemo()
+  const month = structuredClone(current.demoStore.getSnapshot())
+  const maps = ['catalogItemsById', 'purchasesById', 'inventoryOperationsById', 'salesById',
+    'expensesById', 'cashSessionsById', 'teamMembersById', 'teamInvitationsById', 'qrIntentsById']
+  for (const map of maps) {
+    for (const id of Object.keys(month[map])) {
+      if (id.includes('00000000-0000-4000-8000-') && Number.parseInt(id.split('-').at(-1), 16) >= 4000000) {
+        delete month[map][id]
+      }
+    }
+  }
+  assert.equal(current.listDemoSales(month, 'walos-demo').length, 153)
+  const product = current.listDemoCatalog(month, 'walos-demo')[0]
+  product.name = 'My seasonal coffee'
+  product.priceCents = 990000
+  const earliest = current.listDemoSales(month, 'walos-demo').at(-1).createdAt.slice(0, 10)
+  const later = new Date()
+  later.setUTCDate(later.getUTCDate() + 10)
+  const expanded = withMonthlyHistory(month, sampleBusinesses, later)
+  for (const map of maps) {
+    for (const [id, row] of Object.entries(month[map])) assert.deepEqual(expanded[map][id], row, id)
+  }
+  const expectedStart = new Date(earliest + 'T00:00:00.000Z')
+  expectedStart.setUTCDate(expectedStart.getUTCDate() - 60)
+  const sales = current.listDemoSales(expanded, 'walos-demo')
+  assert.equal(sales.at(-1).createdAt.slice(0, 10), expectedStart.toISOString().slice(0, 10))
+  assert.equal(new Set(sales.map(row => row.createdAt.slice(0, 10))).size, 91)
+  assert.deepEqual(withMonthlyHistory(expanded, sampleBusinesses, later), expanded)
+})
+
+test('the full quarter saves within browser storage limits and restores all QR and cash records', async () => {
+  const current = await openDemo(undefined, 5 * 1024 * 1024)
+  const snapshot = current.demoStore.getSnapshot()
+  await current.demoGateway.saveProfile({ ...snapshot.profile })
+  const saved = current.saved()
+  assert.ok(2 * (key.length + JSON.stringify(saved).length) < 4.5 * 1024 * 1024)
+  const reloaded = await openDemo(saved, 5 * 1024 * 1024)
+  const after = reloaded.demoStore.getSnapshot()
+  for (const map of ['salesById', 'cashSessionsById', 'qrIntentsById', 'inventoryOperationsById']) {
+    assert.deepEqual(after[map], snapshot[map], map)
+  }
+  assert.ok(reloaded.listDemoQrIntents(after, 'walos-demo').length > 100)
 })
 
 test('stock, cash, payments, and QR records reconcile without cross-company references', async () => {
@@ -57,7 +106,7 @@ test('stock, cash, payments, and QR records reconcile without cross-company refe
       for (const line of sale.lines) assert.equal(snapshot.catalogItemsById[line.catalogItemId].businessId, business.id)
     }
     const closed = demo.listDemoCashSessions(snapshot, business.id).filter(session => session.status === 'CERRADA')
-    assert.equal(closed.length, 30)
+    assert.equal(closed.length, 90)
     for (const session of closed) {
       const totals = cashSessionTotals(session, demo.listDemoSales(snapshot, business.id), demo.listDemoExpenses(snapshot, business.id))
       assert.equal(session.closeSnapshot.differenceCents, 0)
@@ -136,9 +185,9 @@ test('sample purchases and QR payments remain usable and idempotent after reload
   assert.equal(approved.id, replayedSale.id)
   const reloaded = await openDemo(first.saved())
   const after = reloaded.demoStore.getSnapshot()
-  assert.equal(reloaded.listDemoSales(after, businessId).length, 154)
+  assert.equal(reloaded.listDemoSales(after, businessId).length, 454)
   assert.equal(reloaded.inventoryBalanceMilli(after, businessId, itemId, shop.id), stockBefore + 12000 - 1000)
-  assert.equal(reloaded.listDemoSales(after, sampleBusinesses[1].id).length, 123)
+  assert.equal(reloaded.listDemoSales(after, sampleBusinesses[1].id).length, 363)
 })
 
 test('all generated people and records use clean names and preserve closed cash counts', async () => {
@@ -180,7 +229,7 @@ test('all generated people and records use clean names and preserve closed cash 
   const after = upgraded.demoStore.getSnapshot()
   assert.equal(after.profile.displayName, 'Avery Morgan')
   assert.equal(after.businessesById['walos-demo'].name, 'Harbor & Finch Coffee')
-  assert.equal(upgraded.listDemoSales(after, 'walos-demo').length, 153)
+  assert.equal(upgraded.listDemoSales(after, 'walos-demo').length, 453)
   for (const session of immutable) assert.deepEqual(after.cashSessionsById[session.id].closeSnapshot, session.closeSnapshot)
   await upgraded.demoGateway.saveProfile({ displayName: 'Avery Morgan', email: '', avatarInitials: 'AM', contactPhone: '' })
   assert.ok(Buffer.byteLength(JSON.stringify(upgraded.saved()), 'utf8') < 4 * 1024 * 1024)

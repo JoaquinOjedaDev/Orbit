@@ -40,6 +40,7 @@ export function SalesPage({ business, items, locations, movements, sales, sessio
   const [qrDetailId, setQrDetailId] = useState<string | null>(null)
   const [query, setQuery] = useState('')
   const [visibleCount, setVisibleCount] = useState(100)
+  const [visibleQrCount, setVisibleQrCount] = useState(10)
   const [notice, setNotice] = useState('')
   const [formVersion, setFormVersion] = useState(0)
   const selected = sales.find((sale) => sale.id === detailId)
@@ -109,7 +110,7 @@ export function SalesPage({ business, items, locations, movements, sales, sessio
         <span>{qrIntents.filter(intent => intent.status === 'PENDIENTE').length} pending</span>
       </div>
       <div className="qr-demo-entries">
-        {qrIntents.slice(0, 100).map((intent) => <div className="qr-demo-entry" key={intent.id}>
+        {qrIntents.slice(0, visibleQrCount).map((intent) => <div className="qr-demo-entry" key={intent.id}>
           <div>
             <strong>{moneyDisplay(intent.amountCents)}</strong>
             <small>{new Date(intent.createdAt).toLocaleString('en-GB')} · {intent.status === 'PENDIENTE' ? 'Pending' : intent.status === 'CANCELADO' ? 'Canceled' : 'Approved (simulated)'}</small>
@@ -120,6 +121,7 @@ export function SalesPage({ business, items, locations, movements, sales, sessio
           </button>
         </div>)}
       </div>
+      {qrIntents.length > visibleQrCount && <button type="button" className="button button-secondary" onClick={() => setVisibleQrCount(count => count + 20)}>Show older QR payments</button>}
       <p className="qr-demo-muted">A pending or cancelled QR does not appear as a sale or affect inventory.</p>
     </section>}
 
